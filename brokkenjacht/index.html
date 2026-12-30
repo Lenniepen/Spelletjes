@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8">
+<title>Wraffies brokkenjacht</title>
+<link rel="icon" href="../img/icoon-192.png"><link rel="apple-touch-icon" href="../img/icoon-192.png">
+<meta name="claude:search" content="Wraffies brokkenjacht is a Dutch maze-chase arcade game in the spirit of Pac-Man. A light grey plush dog with a grey eye patch, a peach nose and striped knitted ears eats kibble in a woollen maze and catches three cats that run away from it. A bone makes the dog extra fast. There are six different mazes. Nobody can lose, and there is also a calm mode without cats. Arrow keys, swipe or on-screen buttons.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{color-scheme:light;margin:0;background:#e9a83a;color:#40131f;font:400 18px/1.25 "Lilita One","Arial Rounded MT Bold",sans-serif;display:flex;flex-direction:column;align-items:center;gap:8px;padding:8px 10px 10px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:#40131f;background:#fff;border:3px solid #40131f;border-radius:14px;min-height:44px;min-width:44px;padding:4px 14px;cursor:pointer}
+button:active{background:#f5c3b4}
+button:focus-visible{outline:4px solid #1c5a5e;outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{width:100%;max-width:640px;display:flex;align-items:center;gap:8px}
+#info{flex:1;display:flex;flex-wrap:wrap;gap:0 14px;align-items:baseline}
+#punten{font-size:28px;line-height:1.05}
+#vangst{color:#8f2340}
+main{flex:1;width:100%;display:grid;place-items:center;overflow:hidden}
+#kast{position:relative;border:5px solid #40131f;border-radius:22px;overflow:hidden;background:#17494d}
+#kast canvas{display:block}
+#scherm{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;background:#8f2340f2;color:#fff;padding:12px}
+#kop{font-size:34px;line-height:1.05;margin:0;font-weight:400;text-wrap:balance}
+#uitleg{margin:0;max-width:19em;font-size:17px}
+#scherm button{width:min(250px,100%);font-size:21px}
+#met{background:#ffc94d}
+nav{display:none;grid-template:"l u r" 54px "l d r" 54px/1fr 1fr 1fr;gap:6px;width:min(100%,340px)}
+nav button{padding:0;display:grid;place-items:center}
+nav svg{width:26px;height:26px;fill:#40131f}
+@media(pointer:coarse) and (min-height:540px){nav{display:grid}}
+/* liggende tablet of telefoon: knoppen naast het doolhof */
+@media(pointer:coarse) and (orientation:landscape){nav{display:grid;position:fixed;right:12px;bottom:12px;width:min(26vw,300px);grid-template-rows:minmax(54px,18vh) minmax(54px,18vh)}}
+</style>
+<header><div id="info"><span id="punten">0</span><span id="vangst"></span><span id="ronde"></span></div>
+<button id="pauze">Pauze</button><button id="geluid" aria-pressed="true">Geluid aan</button></header>
+<main><div id="kast"><canvas id="c" aria-label="Doolhof met hondje, brokjes, botten en katten"></canvas>
+<div id="scherm"><a href="../" aria-label="Alle spelletjes" style="position:absolute;left:12px;top:12px;width:52px;height:52px;border:3px solid #40131f;border-radius:16px;background:#fff;display:grid;place-items:center"><svg viewBox="0 0 40 40" width="30" aria-hidden="true"><g fill="#e9a83a" stroke="#40131f" stroke-width="3"><rect x="4" y="4" width="13" height="13" rx="3"/><rect x="23" y="4" width="13" height="13" rx="3"/><rect x="4" y="23" width="13" height="13" rx="3"/><rect x="23" y="23" width="13" height="13" rx="3"/></g></svg></a><canvas id="snuit" width="360" height="320" style="width:180px;height:160px" aria-hidden="true"></canvas>
+<h1 id="kop">Wraffies brokkenjacht</h1><p id="uitleg">Pak de katten en eet alle brokjes op. Van een bot wordt Wraffie supersnel!</p>
+<button id="met">Met katten</button><button id="zonder">Rustig, zonder katten</button><button id="verder" hidden>Verder spelen</button><button id="opnieuw" hidden>Opnieuw beginnen</button></div></div></main>
+<nav aria-label="Besturing">
+<button data-d="2" style="grid-area:l" aria-label="Links"><svg viewBox="0 0 20 20"><path d="M16 2v16L3 10z"/></svg></button>
+<button data-d="3" style="grid-area:u" aria-label="Omhoog"><svg viewBox="0 0 20 20"><path d="M2 16h16L10 3z"/></svg></button>
+<button data-d="1" style="grid-area:d" aria-label="Omlaag"><svg viewBox="0 0 20 20"><path d="M2 4h16l-8 13z"/></svg></button>
+<button data-d="0" style="grid-area:r" aria-label="Rechts"><svg viewBox="0 0 20 20"><path d="M4 2v16l13-8z"/></svg></button></nav>
+<script>
+{
+const $=i=>document.getElementById(i),c=$('c'),g=c.getContext('2d');
+// zes doolhoven: linkerhelft + middenkolom, de rest is gespiegeld. # muur, . brokje, o bot, H mand, - poortje, _ leeg
+const DOOLHOVEN=[
+'######## #....... #.##.##. #o##.##. #....... #.##.#.# #....#.. ####.##. ####.... ####.##- _____#HH ####.### ####.... ####.##. #....... #.##.##. #o##.... #.##.#.# #....#.. ########',
+'######## #....... #.#####. #.#...#. #o..#... #.#.#.## #.#.#... #.#.###. #.#..... #.##.##- .....#HH #.##.### #.#..... #.#.#.#. #...#... #.###.#. #o...... #.#.###. #....... ########',
+'######## #...#... #.#.#.#. #o#...#. #.###.#. #....... #.#.###. #.#.###. #.#..... #.##.##- #....#HH #.##.### #.#..... #.#.###. #....... #.###.#. #o#...#. #.#.#.#. #...#... ########',
+'######## #....... #.#.#.#. #o#.#.#. #...#... ###.#.## #....... #.##.##. #.##.... ..##.##- #....#HH ..##.### #.##.... #.##.##. #....... ###.#.## #o..#... #.#.#.#. #....... ########',
+'######## #....#.. #.##.#.# #o##.... #.####.# ...###.# ##...... ##.#.##. ##.#.... ##.#.##- ##...#HH ##.#.### ##.#.... ##.#.##. ##...... ...###.# #o##.... #.##.#.# #....#.. ########',
+'######## #...#... #.#...## #.###.## #o.....# ###.##.. #...##.# #.####.# #.##.... #.##.##- .....#HH #.##.### #.##.... #.##.#.# #....... #.##.#.# #o.#.... ##.#.##. ##...... ########'].map(d=>d.split(' ').map(r=>r+[...r.slice(0,7)].reverse().join('')));
+const W=15,H=20;let KAART=DOOLHOVEN[0],NAARMAND,NAARBUITEN;
+const D=[[1,0],[0,1],[-1,0],[0,-1]],mod=a=>(a+W)%W,rnd=n=>Math.floor(Math.random()*n);
+const cel=(a,b)=>KAART[b]?.[mod(a)]??'#',vrij=(a,b)=>!'#H-'.includes(cel(a,b)),kat=(a,b)=>cel(a,b)!=='#';
+const afstand=(X,Y)=>{const d={[Y*W+X]:0},q=[[X,Y]];for(const [a,b] of q)for(const [i,j] of D){const x=mod(a+i),y=b+j,k=y*W+x;if(kat(x,y)&&!(k in d)){d[k]=d[b*W+a]+1;q.push([x,y])}}return d};
+const STREEP=['#e2a02f','#f0b3ad','#8f2340','#1d5558','#d9dcdc','#6d6670'];
+const VLOER=['#17494d','#3b2f5c','#1f4f34','#5a2a3c','#243b66','#3d3833'],MUUR=[['#b93a55','#e0708a'],['#d98a2b','#ffc163'],['#c2553a','#f09070'],['#2b8a8a','#6cc7c2'],['#d9648a','#f7b0c4'],['#7a9c3a','#bcd672']];
+const LIJN='#40131f',KATTEN=['#f28a35','#a596e0','#f3efe6'];
+let T=24,vloer,eten,over,punten=0,record=0,gepakt=0,ronde=1,rustig=false,staat='menu',klok=0,bang=0,reeks=0,hond,katten=[],tekstjes=[],tijd=0,vorig=0,aan=true,ac;
+try{record=+localStorage.getItem('brokkenjacht')||0}catch(e){}
+
+/* ---------- tekenen ---------- */
+const ovaal=(q,k,x,y,a,b,r=0,rand)=>{q.beginPath();q.ellipse(x,y,a,b,r,0,7);if(rand){q.lineWidth=rand;q.strokeStyle=LIJN;q.stroke()}q.fillStyle=k;q.fill()};
+function strepen(q,x,y,b,h,dik,hoek){q.save();q.translate(x,y);q.rotate(hoek);for(let i=0,p=-h/2;p<h/2;p+=dik,i++){q.fillStyle=STREEP[i%6];q.fillRect(-b/2,p,b,dik+.6)}q.restore()}
+// oor: grijze stof met gestreepte gebreide binnenkant; z = zijde, w = wapperen
+function oor(q,z,w){q.save();q.translate(z*22,-33);q.scale(z,1);q.rotate(w);
+  q.beginPath();q.moveTo(-6,2);q.bezierCurveTo(10,-12,34,6,36,36);q.bezierCurveTo(37,50,18,52,11,40);q.bezierCurveTo(6,30,4,20,-6,2);q.closePath();
+  q.lineWidth=5;q.strokeStyle=LIJN;q.lineJoin='round';q.stroke();q.fillStyle='#8f8884';q.fill();
+  q.save();q.beginPath();q.moveTo(-3,5);q.bezierCurveTo(9,0,26,16,29,35);q.bezierCurveTo(29,44,18,46,13,37);q.bezierCurveTo(8,28,6,18,-3,5);q.clip();strepen(q,14,24,60,66,5.2,-.45);q.restore();q.restore()}
+// Wraffie, ongeveer 100x100 rond (0,0). kant: -1/0/1, loop: fase, bek: 0..1
+function wraffie(q,{kant=0,loop=0,bek=0,dicht=false,blij=0}={}){
+  const s=Math.sin(loop),w=Math.sin(loop*.5)*.12+blij*.25,wit='#eceaec',schaduw='#d3d0d5';
+  q.save();q.lineCap='round';
+  const poot=(x,y,z)=>{ovaal(q,schaduw,x+z,y,8,11,-z*.04,4);ovaal(q,wit,x+z,y+3,7,6.5)};
+  if(kant){const k=-kant;
+    // staart met streepjes
+    q.save();q.translate(k*50,6);q.rotate(k*(.7+Math.sin(loop*1.5)*.35));q.beginPath();q.ellipse(0,-10,5.5,14,0,0,7);q.lineWidth=4;q.strokeStyle=LIJN;q.stroke();q.clip();strepen(q,0,-10,14,30,5,0);q.restore();
+    poot(k*40,36,s*7);poot(k*6,36,-s*7);
+    ovaal(q,wit,k*24,18,32,20,0,5);ovaal(q,'#9d9691',k*31,7,17,8,k*.2);
+    poot(k*32,38,-s*7);poot(-k*3,38,s*7);
+  }else{ovaal(q,wit,0,22,24,22,0,5);poot(-17,38+s*3,0);poot(17,38-s*3,0)}
+  q.translate(kant*7,-6+Math.abs(s)*1.5);
+  oor(q,-1,-w);oor(q,1,-w);
+  ovaal(q,wit,0,-9,33,30,0,5);ovaal(q,wit,0,6,29,19);
+  ovaal(q,'#938a8b',15,-15,12.5,13.5,.2);
+  if(bek>.05){ovaal(q,LIJN,0,17,10,3+bek*8);ovaal(q,'#e8697c',0,19+bek*3,6,1+bek*4)}
+  else{q.lineWidth=2.4;q.strokeStyle='#2b2329';q.beginPath();q.moveTo(0,6);q.lineTo(0,13);q.moveTo(-14,8);q.quadraticCurveTo(-11,16,0,13);q.quadraticCurveTo(11,16,14,8);q.stroke()}
+  ovaal(q,'#f3b79d',0,3,10,8.5);ovaal(q,'#fad3c1',-3,0,3.6,2.4,-.4);
+  for(const x of [-15,15]){if(dicht){q.lineWidth=3;q.strokeStyle='#2b2329';q.beginPath();q.arc(x,-10,5,3.4,6);q.stroke()}
+    else{ovaal(q,'#1d181c',x,-12,5.2,6.4);ovaal(q,'#fff',x-1.6,-14.8,1.9,2.1)}}
+  q.restore()}
+function poes(q,k,{kant=1,loop=0,bang=0,moe=false}={}){
+  const kl=moe?'#ffffff':k,s=Math.sin(loop);
+  q.save();if(kant<0)q.scale(-1,1);q.lineCap=q.lineJoin='round';if(moe)q.globalAlpha=.65;
+  for(const [d,v] of [[13,LIJN],[8,kl]]){q.lineWidth=d;q.strokeStyle=v;q.beginPath();q.moveTo(-28,26);q.quadraticCurveTo(-50,18,-42+s*5,-10);q.stroke()}
+  ovaal(q,kl,-20+s*5,37,7,9,0,4);ovaal(q,kl,14-s*5,37,7,9,0,4);
+  ovaal(q,kl,-6,20,28,20,0,5);
+  if(!bang&&!moe){q.lineWidth=4;q.strokeStyle='#0003';q.beginPath();for(const x of [-24,-14,-4]){q.moveTo(x,4);q.lineTo(x-2,13)}q.stroke()}
+  q.translate(8,-8);
+  q.beginPath();q.moveTo(-24,-8);q.lineTo(-22,-37);q.lineTo(-4,-22);q.lineTo(4,-22);q.lineTo(22,-37);q.lineTo(24,-8);q.closePath();q.lineWidth=5;q.strokeStyle=LIJN;q.stroke();q.fillStyle=kl;q.fill();
+  ovaal(q,kl,0,-3,27,22,0,5);q.fillStyle=kl;q.beginPath();q.moveTo(-20,-12);q.lineTo(-20,-30);q.lineTo(0,-18);q.lineTo(20,-30);q.lineTo(20,-12);q.fill();
+  if(bang||moe){for(const x of [-10,10]){ovaal(q,LIJN,x,-5,5,6);ovaal(q,'#fff',x,-5,2,2.4)}
+    q.lineWidth=3;q.strokeStyle=LIJN;q.beginPath();q.moveTo(-11,10);q.lineTo(-5,6);q.lineTo(0,10);q.lineTo(5,6);q.lineTo(11,10);q.stroke()}
+  else{for(const x of [-10,10]){ovaal(q,'#d8f26b',x,-5,6.5,6);ovaal(q,LIJN,x+1.5,-5,2.2,5.4)}
+    ovaal(q,'#e8697c',0,5,3.4,2.4);q.lineWidth=2.2;q.strokeStyle=LIJN;q.beginPath();q.moveTo(-6,10);q.quadraticCurveTo(-3,13,0,8);q.quadraticCurveTo(3,13,6,10);
+    q.moveTo(16,5);q.lineTo(31,2);q.moveTo(16,8);q.lineTo(31,10);q.moveTo(-16,5);q.lineTo(-31,2);q.moveTo(-16,8);q.lineTo(-31,10);q.stroke()}
+  q.restore()}
+function bot(q,x,y,s,r){q.save();q.translate(x,y);q.rotate(r);q.scale(s,s);for(const [e,k] of [[2.2,LIJN],[0,'#fffaf0']]){q.fillStyle=k;q.fillRect(-10-e,-3.6-e,20+e*2,7.2+e*2);for(const [a,b] of [[-11,-4],[-11,4],[11,-4],[11,4]]){q.beginPath();q.arc(a,b,5+e,0,7);q.fill()}}q.restore()}
+function brok(q,x,y,s){ovaal(q,'#7a3b12',x,y+s*.12,s*1.12,s);ovaal(q,'#e9a83a',x,y,s,s*.86);ovaal(q,'#7a3b12',x,y,s*.3,s*.26)}
+// vaste achtergrond: vloer en wollen muren met stiksel
+function tuin(){
+  const dpr=Math.min(2,devicePixelRatio||1);vloer=document.createElement('canvas');vloer.width=W*T*dpr;vloer.height=H*T*dpr;const q=vloer.getContext('2d');q.scale(dpr,dpr);
+  const n=(ronde-1)%6;q.fillStyle=VLOER[n];q.fillRect(0,0,W*T,H*T);q.fillStyle='#ffffff0b';
+  for(let b=0;b<H;b++)for(let a=0;a<W;a++)if((a+b)%2)q.fillRect(a*T,b*T,T,T);
+  const m=(a,b)=>a>=0&&a<W&&b>=0&&b<H&&KAART[b][a]==='#',P=new Path2D(),V=new Path2D(),t=v=>(v+.5)*T;
+  for(let b=0;b<H;b++)for(let a=0;a<W;a++)if(m(a,b)){P.moveTo(t(a),t(b));P.lineTo(t(a)+.01,t(b));
+    if(m(a+1,b)){P.moveTo(t(a),t(b));P.lineTo(t(a+1),t(b))}if(m(a,b+1)){P.moveTo(t(a),t(b));P.lineTo(t(a),t(b+1))}
+    if(m(a+1,b)&&m(a,b+1)&&m(a+1,b+1))V.rect(t(a),t(b),T,T)}
+  q.lineCap=q.lineJoin='round';
+  const laag=(k,d,y=0)=>{q.save();q.translate(0,y);q.strokeStyle=q.fillStyle=k;q.lineWidth=T*d;q.stroke(P);q.fill(V);q.restore()};
+  laag('#0004',.8,T*.12);laag(LIJN,.8);laag(MUUR[n][0],.62);
+  q.setLineDash([T*.16,T*.2]);q.strokeStyle=MUUR[n][1];q.lineWidth=T*.09;q.stroke(P);q.setLineDash([]);
+  // kattenmand
+  q.fillStyle='#e9a83a';q.strokeStyle=LIJN;q.lineWidth=T*.08;q.beginPath();q.roundRect(5.62*T,10.02*T,3.76*T,.96*T,T*.3);q.fill();q.stroke();
+  for(let i=0;i<12;i++){q.fillStyle=STREEP[i%6];q.fillRect((6.9+i*.1)*T,9.42*T,.105*T,.2*T)}
+}
+function maat(){
+  const m=document.querySelector('main').getBoundingClientRect(),n=Math.max(12,Math.floor(Math.min((m.width-10)/W,(m.height-10)/H)));T=n;
+  const dpr=Math.min(2,devicePixelRatio||1);c.width=W*T*dpr;c.height=H*T*dpr;c.style.width=W*T+'px';c.style.height=H*T+'px';g.setTransform(dpr,0,0,dpr,0,0);
+  const klein=H*T<430;$('snuit').style.cssText=klein?'width:101px;height:90px':'width:180px;height:160px';$('kop').style.fontSize=klein?'25px':'34px';tuin()}
+
+/* ---------- geluid ---------- */
+function toon(f,t=0,d=.08,naar=f,v=.05,soort='triangle'){if(!aan||!ac)return;const o=ac.createOscillator(),k=ac.createGain(),s=ac.currentTime+t;o.type=soort;o.frequency.setValueAtTime(f,s);o.frequency.exponentialRampToValueAtTime(naar,s+d);k.gain.setValueAtTime(v,s);k.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(k).connect(ac.destination);o.start(s);o.stop(s+d+.02)}
+const woef=(t=0)=>{toon(430,t,.11,150,.09,'sawtooth');toon(430,t+.17,.12,140,.09,'sawtooth')};
+const miauw=()=>{toon(520,0,.14,880,.06,'sawtooth');toon(880,.14,.26,380,.06,'sawtooth')};
+
+/* ---------- spel ---------- */
+const plek=e=>[e.x+(e.dir<0?0:D[e.dir][0]*e.p),e.y+(e.dir<0?0:D[e.dir][1]*e.p)];
+function opstelling(){
+  hond={x:7,y:16,p:0,dir:-1,want:-1,kant:0,bek:0};bang=0;
+  katten=rustig?[]:[0,1,2].map(i=>({i,x:6+i,y:10,p:0,dir:-1,kant:1,stand:'mand',wacht:[.3,2,4][i]}));staat='klaar';klok=1.6}
+function vul(){KAART=DOOLHOVEN[(ronde-1)%6];NAARMAND=afstand(7,10);NAARBUITEN=afstand(7,8);over=0;eten=KAART.map(r=>[...r].map(k=>k==='.'?(over++,1):k==='o'?(over++,2):0))}
+function balk(){$('punten').textContent=punten;$('vangst').textContent=rustig?'':gepakt+(gepakt===1?' kat':' katten');if(punten>record){record=punten;try{localStorage.setItem('brokkenjacht',record)}catch(e){}}$('ronde').textContent='Ronde '+ronde}
+function begin(r){rustig=r;punten=0;gepakt=0;ronde=1;vul();tuin();opstelling();balk();dichtdoen();woef()}
+function dichtdoen(){$('scherm').hidden=true;document.activeElement?.blur();window.focus();try{ac??=new AudioContext();ac.resume()}catch(e){}}
+function menu(kop,uitleg,verder){$('kop').textContent=kop;$('uitleg').textContent=uitleg;$('verder').hidden=$('opnieuw').hidden=!verder;$('met').hidden=$('zonder').hidden=!!verder;$('scherm').hidden=false}
+let voorPauze;
+function pauzeer(){if(staat==='menu'||staat==='pauze')return;voorPauze=staat;staat='pauze';menu('Pauze',`Wraffie rust even uit. Je record is ${record} punten.`,true)}
+function hervat(){if(staat!=='pauze')return;staat=voorPauze;dichtdoen()}
+function kies(d){if(staat!=='speel'&&staat!=='klaar')return;hond.want=d;
+  if(staat==='speel'&&hond.p>0&&d===(hond.dir+2)%4){hond.x=mod(hond.x+D[hond.dir][0]);hond.y+=D[hond.dir][1];hond.p=1-hond.p;hond.dir=d;kijk(hond)}}
+const kijk=e=>{e.kant=e.dir===0?1:e.dir===2?-1:e===hond?0:e.kant};
+function beweeg(e,r,kiesRichting,aankomst){
+  while(r>1e-6){if(e.p===0){e.dir=kiesRichting(e);if(e.dir<0)return;kijk(e)}
+    const n=Math.min(r,1-e.p);e.p+=n;r-=n;
+    if(e.p>.9999){e.x=mod(e.x+D[e.dir][0]);e.y+=D[e.dir][1];e.p=0;if(aankomst(e))return}}}
+function hondRichting(h){const kan=d=>d>=0&&vrij(h.x+D[d][0],h.y+D[d][1]);return kan(h.want)?h.want:kan(h.dir)?h.dir:-1}
+function eet(h){const w=eten[h.y][h.x];if(!w)return false;eten[h.y][h.x]=0;over--;punten+=w>1?50:10;h.bek=1;
+  if(w>1){woef();reeks=0;bang=6;tekst('Woef!',h.x,h.y)}
+  else toon(over%2?330:415,0,.07);
+  balk();if(!over){staat='gewonnen';klok=2.8;[523,659,784,1047].forEach((f,i)=>toon(f,i*.14,.2));woef(.7);return true}return false}
+const tekst=(t,x,y)=>tekstjes.push({t,x,y,l:1});
+const langs=(k,m)=>{let b=-1,n=1e9;D.forEach(([i,j],d)=>{const v=m[(k.y+j)*W+mod(k.x+i)];if(v!==undefined&&v<n){n=v;b=d}});return b};
+function katRichting(k){
+  if(k.stand==='naarmand')return langs(k,NAARMAND);
+  if(k.stand==='eruit')return langs(k,NAARBUITEN);
+  let o=[0,1,2,3].filter(d=>vrij(k.x+D[d][0],k.y+D[d][1]));
+  const v=o.filter(d=>k.dir<0||d!==(k.dir+2)%4);if(v.length)o=v;
+  // ver weg: rustig rondlopen; dichtbij: van Wraffie wegrennen (af en toe een vergissing)
+  const a=d=>(k.x+D[d][0]-hond.x)**2+(k.y+D[d][1]-hond.y)**2;
+  if(!dichtbij(k)||Math.random()<Math.max(.08,.3-ronde*.04))return o[rnd(o.length)];
+  return o.reduce((p,d)=>a(d)>a(p)?d:p)}
+const dichtbij=k=>Math.hypot(k.x-hond.x,k.y-hond.y)<5;
+function katAankomst(k){if(k.stand==='naarmand'&&k.x===7&&k.y===10){k.stand='mand';k.wacht=3;k.dir=-1;return true}
+  if(k.stand==='eruit'&&k.x===7&&k.y===8){k.stand='jaag';k.dir=-1}return false}
+function stap(dt){
+  hond.bek=Math.max(0,hond.bek-dt*5);
+  if(staat==='klaar'){if((klok-=dt)<=0)staat='speel';return}
+  if(staat==='gewonnen'){if((klok-=dt)<=0){ronde++;vul();tuin();opstelling();balk()}return}
+  if(staat!=='speel')return;
+  bang=Math.max(0,bang-dt);
+  beweeg(hond,dt*((rustig?4.2:5.2)+(bang>0?1.8:0)),hondRichting,eet);if(staat!=='speel')return;
+  const basis=Math.min(4.6,2.9+ronde*.15);
+  for(const k of katten){
+    if(k.stand==='mand'){if((k.wacht-=dt)<=0)k.stand='eruit';continue}
+    beweeg(k,dt*(k.stand==='naarmand'?9:basis),katRichting,katAankomst);
+    if(k.stand!=='jaag')continue;
+    const [a,b]=plek(hond),[x,y]=plek(k);if(Math.hypot(a-x,b-y)>.65)continue;
+    k.stand='naarmand';gepakt++;hond.bek=1;
+    const n=100*2**(bang>0?Math.min(3,reeks++):0);punten+=n;tekst('+'+n,x,y);miauw();balk()}
+}
+function groot(t){g.save();g.font=T*1.5+'px "Lilita One",sans-serif';g.textAlign='center';g.lineJoin='round';g.lineWidth=T*.35;g.strokeStyle=LIJN;g.strokeText(t,W*T/2,13*T);g.fillStyle='#ffc94d';g.fillText(t,W*T/2,13*T);g.restore()}
+function zet(e,s,teken){const [x,y]=plek(e);for(const o of x>W-1?[0,-W]:x<0?[0,W]:[0]){g.save();g.translate((x+o+.5)*T,(y+.5)*T);g.scale(T*s/100,T*s/100);teken(g);g.restore()}}
+function beeld(){
+  g.drawImage(vloer,0,0,W*T,H*T);
+  for(let b=0;b<H;b++)for(let a=0;a<W;a++){const w=eten[b][a];if(w===1)brok(g,(a+.5)*T,(b+.5)*T,T*.19);if(w===2)bot(g,(a+.5)*T,(b+.5)*T,T/30*(1+Math.sin(tijd*5)*.08),-.5)}
+  for(const k of katten)zet(k,1.35,q=>poes(q,KATTEN[k.i],{kant:k.kant,loop:tijd*14+k.i,moe:k.stand==='naarmand',bang:k.stand==='jaag'&&dichtbij(k)?1:0}));
+  const loopt=staat==='speel'&&hond.dir>=0,feest=staat==='gewonnen';
+  if(bang>0&&loopt&&(bang>1.5||Math.floor(tijd*8)%2)){const [x,y]=plek(hond),[i,j]=D[hond.dir];g.lineCap='round';g.lineWidth=T*.13;[-.38,0,.38].forEach((v,n)=>{const l=.55+.25*Math.sin(tijd*30+n*2);g.strokeStyle=STREEP[n];g.beginPath();g.moveTo((x+.5-i*.75+j*v)*T,(y+.5-j*.75+i*v)*T);g.lineTo((x+.5-i*(.75+l)+j*v)*T,(y+.5-j*(.75+l)+i*v)*T);g.stroke()})}
+  zet(hond,1.6,q=>{if(feest)q.translate(0,-Math.abs(Math.sin(tijd*9))*30);
+    wraffie(q,{kant:hond.kant,loop:loopt||feest?tijd*15:0,bek:feest?.8:hond.bek>.3?.9:0,dicht:tijd%3.4>3.25,blij:feest?1:0})});
+  g.textAlign='center';g.font=T*.75+'px "Lilita One",sans-serif';g.lineJoin='round';
+  for(const t of tekstjes){const x=Math.min(W-1.5,Math.max(1.5,t.x+.5))*T,y=(t.y-.6-(1-t.l))*T;g.lineWidth=T*.2;g.strokeStyle=LIJN;g.strokeText(t.t,x,y);g.fillStyle='#fff';g.fillText(t.t,x,y)}
+  if(staat==='klaar')groot('Klaar?');if(feest)groot('Goed zo, Wraffie!'.length*T*.8>W*T?'Goed zo!':'Goed zo, Wraffie!');
+}
+const sg=$('snuit').getContext('2d');
+function lus(t){const dt=Math.min(.05,(t-vorig)/1000||0);vorig=t;tijd+=dt;
+  if(staat!=='pauze'&&staat!=='menu')stap(dt);
+  for(const x of tekstjes)x.l-=dt;tekstjes=tekstjes.filter(x=>x.l>0);
+  if(!$('scherm').hidden){sg.clearRect(0,0,360,320);sg.save();sg.translate(180,155);sg.scale(2.75,2.75);wraffie(sg,{dicht:tijd%3.4>3.25,loop:Math.sin(tijd)*.6});sg.restore()}
+  else beeld();requestAnimationFrame(lus)}
+
+$('met').onclick=()=>begin(false);$('zonder').onclick=()=>begin(true);$('verder').onclick=hervat;$('opnieuw').onclick=()=>{staat='menu';menu("Wraffies brokkenjacht",$('uitleg').dataset.start)};
+$('pauze').onclick=()=>staat==='pauze'?hervat():pauzeer();
+$('geluid').onclick=e=>{aan=!aan;e.target.textContent=aan?'Geluid aan':'Geluid uit';e.target.setAttribute('aria-pressed',aan);e.target.blur()};
+const TOETS={ArrowRight:0,ArrowDown:1,ArrowLeft:2,ArrowUp:3,KeyD:0,KeyS:1,KeyA:2,KeyW:3};
+addEventListener('keydown',e=>{if(e.code in TOETS){e.preventDefault();kies(TOETS[e.code])}else if(e.code==='KeyP'||e.code==='Escape')$('pauze').onclick()});
+document.querySelectorAll('nav button').forEach(b=>b.onpointerdown=()=>kies(+b.dataset.d));
+let veeg=null;
+addEventListener('pointerdown',e=>{if(!e.target.closest('button'))veeg=[e.clientX,e.clientY]});
+addEventListener('pointermove',e=>{if(!veeg)return;const a=e.clientX-veeg[0],b=e.clientY-veeg[1];if(Math.max(Math.abs(a),Math.abs(b))<20)return;kies(Math.abs(a)>Math.abs(b)?(a>0?0:2):(b>0?1:3));veeg=[e.clientX,e.clientY]});
+for(const n of ['pointerup','pointercancel'])addEventListener(n,()=>veeg=null);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pauzeer()});
+$('uitleg').dataset.start=$('uitleg').textContent;
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({punten,gepakt,ronde,rustig,eten,bezig:staat!=='menu'}));
+const start=d=>{if(d?.bezig){({punten,gepakt=0,ronde,rustig}=d);vul();const n=d.eten?.flat().filter(Boolean).length;if(n&&d.eten.every((r,b)=>r.every((w,a)=>!w||'.o'.includes(KAART[b][a])))){eten=d.eten;over=n}opstelling();pauzeer()}else vul();
+  maat();balk();const ro=new ResizeObserver(maat);ro.observe(document.querySelector('main'));requestAnimationFrame(lus)};
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script></body></html>

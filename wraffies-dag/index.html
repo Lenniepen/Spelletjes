@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8">
+<title>Wraffies dag</title>
+<link rel="icon" href="../img/icoon-192.png"><link rel="apple-touch-icon" href="../img/icoon-192.png">
+<meta name="claude:search" content="Wraffies dag is a wordless 3D game for children of about four to seven. A plush dog spends a day in the garden, park, beach and forest, collecting numbers, colours and letters. Now and then the dog has to pee and starts to wiggle: pausing for the toilet in time makes it faster, waiting too long means a puddle and starting that part again. Ends calmly at bedtime.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@700&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{color-scheme:light;margin:0;background:#3f9fb5;color:#40131f;font:700 18px/1.3 Quicksand,"Comic Sans MS",sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:#40131f;background:#fff;border:3px solid #40131f;border-radius:16px;min-width:44px;min-height:44px;padding:0;cursor:pointer;display:grid;place-items:center}
+button:active{transform:translateY(2px)}
+button:focus-visible{outline:4px solid #ffc94d;outline-offset:2px}
+svg{display:block}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#veld{position:fixed;inset:0}
+#veld canvas{width:100%;height:100%;display:block}
+#thuis{position:fixed;left:10px;top:10px;width:52px;height:52px}
+#thuis svg{width:28px}
+#doel{position:fixed;top:10px;left:72px;right:72px;margin:auto;width:fit-content;max-width:calc(100% - 144px);display:flex;gap:5px;align-items:center;background:#fff;border:3px solid #40131f;border-radius:18px;padding:5px 8px;min-height:52px}
+#doel>svg{width:40px;height:36px;flex:none}
+#doel b{flex:none;width:min(36px,(100vw - 196px)/6);height:40px;border:3px dashed #a99;border-radius:10px;display:grid;place-items:center;font-size:24px;line-height:1;color:#c9bfc1}
+#doel b svg{width:26px;height:26px;opacity:.35}
+#doel b.vol{border:3px solid #40131f;background:#ffc94d;color:#40131f;animation:plop .35s}
+#doel b.vol svg{opacity:1}
+@keyframes plop{40%{transform:scale(1.35)}}
+#blaas{position:fixed;right:12px;top:8px;width:46px;height:58px}
+#blaas.eng{animation:schud .5s infinite}
+@keyframes schud{25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+#keuze{position:fixed;left:0;right:0;bottom:18px;display:flex;justify-content:center;gap:26px;pointer-events:none}
+#keuze button{pointer-events:auto;width:96px;height:96px;border-radius:32px;animation:plop .4s}
+#keuze svg{width:62px}
+#naarwc{background:#bfe6f2}
+#keuze.eng #naarwc{animation:schud .6s infinite}
+#wolk{position:fixed;width:70px;height:54px;margin:-56px 0 0 16px;background:#fff;border:3px solid #40131f;border-radius:50%;display:grid;place-items:center;pointer-events:none}
+#wolk svg{width:32px}
+#wolk::after{content:"";position:absolute;left:-3px;bottom:-10px;width:12px;height:12px;border:3px solid #40131f;border-radius:50%;background:#fff}
+#hand{position:fixed;left:0;top:0;width:58px;pointer-events:none;z-index:15;filter:drop-shadow(0 3px 0 #0004)}
+#hand svg{animation:tik 1s infinite}
+@keyframes tik{50%{transform:translateY(12px)}}
+.laag{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:16px;text-align:center;overflow:auto}
+#kaart{background:linear-gradient(#2f8fa800 40%,#17404ee0)}
+#kaart h1{margin:auto 0 0;font-size:clamp(38px,11vw,64px);line-height:1.05;color:#fff;text-shadow:0 4px 0 #40131f}
+#speel{width:116px;height:116px;border-radius:38px;background:#3f9a52;border-width:4px}
+#speel svg{width:64px}
+#ouder{font-size:15px;padding:0 14px;border-width:2px;margin-bottom:8px}
+#dagbalk{background:#e9a83a}
+.dag{display:flex;gap:clamp(6px,2.5vw,16px)}
+.dag span{width:clamp(48px,15vw,88px);aspect-ratio:1;border:3px dashed #40131f66;border-radius:30%;display:grid;place-items:center}
+.dag span svg{width:64%;opacity:.45}
+.dag .af,.dag .nu{background:#fff;border:3px solid #40131f}.dag .af svg,.dag .nu svg{opacity:1}
+.dag .af{background:#ffe7a3}
+.dag .nu{animation:groei .7s infinite alternate}
+@keyframes groei{to{transform:scale(1.18)}}
+#wc{background:#bfe6f2}
+#wcbeeld{width:min(58vw,34vh)}
+#vakjes{display:flex;gap:10px}
+#vakjes b{width:58px;height:58px;border:3px dashed #40131f77;border-radius:16px;display:grid;place-items:center;font-size:28px;color:#40131f77}
+#vakjes b.vol{border-style:solid;background:#ffc94d;animation:plop .35s}
+#vakjes svg{width:42px}
+#stappen{display:flex;gap:14px}
+#stappen button{width:min(27vw,120px);height:min(27vw,120px);border-radius:28px}
+#stappen svg{width:70%}
+#stappen .weg{visibility:hidden}
+.nee{animation:nee .35s!important}
+@keyframes nee{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+#einde{background:#1c2350ee}
+#einde>svg{width:min(38vw,22vh)}
+#druppels{display:flex;gap:10px;min-height:52px}
+#druppels svg{width:44px}
+#einde div:last-child{display:flex;gap:18px}
+#einde button{width:96px;height:96px;border-radius:30px}
+#einde button svg{width:54px}
+@media(max-height:460px){#wcbeeld{display:none}#speel{width:84px;height:84px}#keuze button{width:76px;height:76px}#keuze{justify-content:flex-end;right:18px}#kaart h1{font-size:36px}.laag{gap:12px}}
+dialog{border:4px solid #40131f;border-radius:22px;background:#fff;color:#40131f;padding:18px;width:min(92vw,420px);font-size:16px}
+dialog::backdrop{background:#40131f99}
+dialog h2{margin:0 0 10px;font-size:24px}
+dialog p{margin:12px 0 6px}
+dialog .rij{display:flex;gap:6px;flex-wrap:wrap}
+dialog button{padding:0 14px;font-size:16px;border-width:2px}
+dialog button[aria-pressed=true]{background:#ffc94d}
+</style>
+<div id="veld"></div>
+<div id="hud" hidden><button id="thuis" aria-label="Stoppen"></button><div id="doel"></div><div id="blaas" aria-hidden="true"></div>
+<div id="keuze" hidden><button id="naarwc" aria-label="Naar de wc"></button><button id="doorspelen" aria-label="Verder spelen"></button></div><div id="wolk" hidden></div></div>
+<div id="hand" hidden></div>
+<div id="kaart" class="laag"><a href="../" aria-label="Alle spelletjes" style="position:absolute;left:12px;top:12px;width:52px;height:52px;border:3px solid #40131f;border-radius:16px;background:#fff;display:grid;place-items:center"><svg viewBox="0 0 40 40" width="30" aria-hidden="true"><g fill="#e9a83a" stroke="#40131f" stroke-width="3"><rect x="4" y="4" width="13" height="13" rx="3"/><rect x="23" y="4" width="13" height="13" rx="3"/><rect x="4" y="23" width="13" height="13" rx="3"/><rect x="23" y="23" width="13" height="13" rx="3"/></g></svg></a><h1>Wraffies dag</h1><button id="speel" aria-label="Spelen"></button><button id="ouder">Voor ouders</button></div>
+<div id="dagbalk" class="laag" hidden><div class="dag"></div></div>
+<div id="wc" class="laag" hidden><svg id="wcbeeld" viewBox="-70 -50 140 130" aria-hidden="true"></svg><div id="vakjes"></div><div id="stappen"></div></div>
+<div id="einde" class="laag" hidden><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M27 4A17 17 0 1 0 36 28A14 14 0 0 1 27 4Z" fill="#ffe7a3"/></svg><div id="druppels"></div><div class="dag"></div><div><button id="stop" aria-label="Naar het begin"></button><button id="nogeens" aria-label="Nog een dag"></button></div></div>
+<dialog id="menu"><h2>Voor ouders</h2>
+<p>Wraffie moet tijdens het spelen soms plassen. Op tijd gaan maakt hem sneller. Te lang wachten geeft een plasje, en dan begint dat stukje van de dag opnieuw.</p>
+<p>Hoe snel moet hij plassen?</p><div class="rij" data-k="tempo"><button data-v="44">Rustig</button><button data-v="30">Gewoon</button><button data-v="22">Vlug</button></div>
+<p>Letters</p><div class="rij" data-k="letters"><button data-v="klein">Klein</button><button data-v="hoofd">Hoofdletters</button></div>
+<p>Geluid</p><div class="rij" data-k="geluid"><button data-v="1">Aan</button><button data-v="">Uit</button></div>
+<p><button id="dicht">Sluiten</button></p></dialog>
+<script src="../lib/three.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),rnd=n=>Math.floor(Math.random()*n),hussel=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+/* ---------- symbolen ---------- */
+const L='stroke="#40131f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+const IC={
+bot:`<svg viewBox="-24 -16 48 32" aria-hidden="true"><path transform="rotate(-20)" d="M-10-5A6 6 0 1 0-17 0A6 6 0 1 0-10 5H10A6 6 0 1 0 17 0A6 6 0 1 0 10-5Z" fill="#fffaf0" ${L}/></svg>`,
+kat:`<svg viewBox="-34 -40 68 68" aria-hidden="true"><path d="M-26 0L-24-34L-6-20H6L24-34L26 0Z" fill="#f28a35" ${L}/><ellipse rx="29" ry="23" fill="#f28a35" ${L}/><circle cx="-11" cy="-3" r="5" fill="#40131f"/><circle cx="11" cy="-3" r="5" fill="#40131f"/><path d="M-7 9Q-3 14 0 7Q3 14 7 9M18 4L33 1M18 8L33 11M-18 4L-33 1M-18 8L-33 11" fill="none" ${L}/></svg>`,
+vis:`<svg viewBox="-38 -26 76 52" aria-hidden="true"><path d="M14 0L34-18V18Z" fill="#e0708a" ${L}/><ellipse cx="-6" rx="28" ry="19" fill="#5ab0e8" ${L}/><path d="M2-13Q10 0 2 13" fill="none" ${L}/><circle cx="-20" cy="-4" r="4" fill="#40131f"/></svg>`,
+huis:`<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20L20 5L36 20H31V35H9V20Z" fill="#ffc94d" ${L}/><path d="M16 35V25H24V35" fill="#b93a55" ${L}/></svg>`,
+start:`<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9 4V36L36 20Z" fill="#fff" ${L}/></svg>`,
+wis:`<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M14 8L5 17L14 26M6 17H25A9 9 0 0 1 25 35H14" fill="none" stroke="#40131f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></svg>`,
+lamp:`<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M14 27C7 21 7 5 20 5S33 21 26 27Z" fill="#ffc94d" ${L}/><path d="M15 32H25M17 37H23" ${L}/></svg>`,
+ster:`<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3L25 15L38 16L28 24L31 37L20 30L9 37L12 24L2 16L15 15Z" fill="#fff2a8" ${L}/></svg>`,
+hand:`<svg viewBox="0 0 44 56" aria-hidden="true"><path d="M15 30V8A5 5 0 0 1 25 8V25L36 28Q41 30 40 36L37 52H16L5 37Q3 31 9 31Z" fill="#fff" ${L}/></svg>`};
+const POT='<path d="M7 5H17V19H7Z" fill="#fff"/><path d="M7 19H34C34 27 29 30 25 31V36H12V30C9 27 7 24 7 19Z" fill="#fff"/>';
+const teken=(b,v='0 0 40 40')=>`<svg viewBox="${v}" aria-hidden="true"><g ${L} fill="none">${b}</g></svg>`;
+Object.assign(IC,{
+wc:teken(POT),
+plas:teken('<g transform="translate(0 3)">'+POT+'</g><path d="M27 2Q32 9 27 11Q22 9 27 2Z" fill="#ffd84d"/><path d="M22 11Q25 16 22 17Q19 16 22 11Z" fill="#ffd84d" stroke-width="2"/>'),
+spoel:teken(POT+'<path d="M12 9V15M9 12.500L12 15.500L15 12.500" stroke-width="2.500"/><path d="M14 23Q18 20 21 23T28 23" stroke="#2b86cf"/><path d="M24 14A6 6 0 1 1 33 14M33 14V8M33 14H27" stroke="#2b86cf"/>'),
+was:teken('<path d="M3 6H20A9 9 0 0 1 29 15V18H21V15H3Z" fill="#d9dee2"/><path d="M11 6V2M7 2H15"/><path d="M25 21V25M21 22V24M29 22V24" stroke="#2b86cf"/><path d="M14 37Q12 28 20 29Q25 26 30 29Q38 28 36 37Z" fill="#eceaec"/><path d="M22 33V37M28 33V37" stroke-width="2"/>'),
+bed:teken('<path d="M3 20H37L33 34H7Z" fill="#d98a2b"/><path d="M8 20Q20 8 32 20Z" fill="#f0b3ad"/><path d="M5 26H35" stroke="#fff3" />'),
+bal:teken('<circle cx="20" cy="20" r="15" fill="#e2412e"/><path d="M8 11Q20 20 8 29M32 11Q20 20 32 29"/>'),
+zon:teken('<g stroke="#d98a2b"><path d="M20 2V7M20 33V38M2 20H7M33 20H38M7 7L11 11M29 29L33 33M7 33L11 29M29 11L33 7"/></g><circle cx="20" cy="20" r="10" fill="#ffc94d"/>'),
+boom:teken('<path d="M17 24H23V37H17Z" fill="#7a4a22"/><circle cx="20" cy="15" r="12" fill="#3f9a52"/>'),
+bloem:teken('<path d="M20 20V37M20 32Q28 32 29 26" stroke="#3f9a52"/><g fill="#f28aa5"><circle cx="20" cy="8" r="5"/><circle cx="13" cy="14" r="5"/><circle cx="27" cy="14" r="5"/><circle cx="16" cy="21" r="5"/><circle cx="24" cy="21" r="5"/></g><circle cx="20" cy="15" r="4" fill="#ffc94d"/>'),
+maan:teken('<path d="M26 4A17 17 0 1 0 36 28A14 14 0 0 1 26 4Z" fill="#ffe7a3"/>'),
+dennen:teken('<path d="M10 24V36M29 22V36" stroke-width="5"/><path d="M10 6L18 27H2Z" fill="#2f7d45"/><path d="M29 3L38 26H20Z" fill="#3f9a52"/>'),
+druppel:teken('<path d="M20 3Q34 20 32 27A12 11 0 0 1 8 27Q6 20 20 3Z" fill="#7cc4f2"/><path d="M14 26L18 30L26 21" stroke="#fff" stroke-width="4"/>')});
+const oor='<g><path d="M-20-32C-36-42-56-22-57 4C-57 18-40 20-34 8C-30-2-28-14-20-32Z" fill="#8f8884" stroke="#40131f" stroke-width="3"/><path d="M-53 2L-36-4" stroke="#e2a02f" stroke-width="5"/><path d="M-51-7L-33-12" stroke="#8f2340" stroke-width="5"/><path d="M-47-16L-30-20" stroke="#1d5558" stroke-width="5"/></g>';
+const KOP=oor+`<g transform="scale(-1 1)">${oor}</g><ellipse cy="4" rx="33" ry="36" fill="#eceaec" ${L}/><ellipse cx="15" cy="-10" rx="12" ry="13" fill="#938a8b"/><ellipse cx="-15" cy="-7" rx="5" ry="6" fill="#1d181c"/><ellipse cx="15" cy="-7" rx="5" ry="6" fill="#1d181c"/><circle cx="-17" cy="-10" r="2" fill="#fff"/><circle cx="13" cy="-10" r="2" fill="#fff"/><path d="M0 13V22M-15 16Q-12 26 0 22Q12 26 15 16" fill="none" stroke="#2b2329" stroke-width="2.6" stroke-linecap="round"/><ellipse cy="10" rx="11" ry="9" fill="#f3b79d"/>`;
+$('thuis').innerHTML=$('stop').innerHTML=IC.huis;$('speel').innerHTML=$('nogeens').innerHTML=IC.start;$('naarwc').innerHTML=IC.wc;$('doorspelen').innerHTML=IC.bal;$('hand').innerHTML=IC.hand;$('wolk').innerHTML=IC.wc;
+$('blaas').innerHTML=`<svg viewBox="0 0 40 50"><defs><clipPath id="dr"><path d="M20 3Q37 25 35 34A15 13 0 0 1 5 34Q3 25 20 3Z"/></clipPath></defs><path d="M20 3Q37 25 35 34A15 13 0 0 1 5 34Q3 25 20 3Z" fill="#fff"/><rect id="peil" x="0" y="50" width="40" height="50" fill="#ffd23f" clip-path="url(#dr)"/><path d="M20 3Q37 25 35 34A15 13 0 0 1 5 34Q3 25 20 3Z" fill="none" ${L}/></svg>`;
+
+let stand={tempo:30,letters:'klein',geluid:true,geleerd:false};
+try{Object.assign(stand,JSON.parse(localStorage.getItem('wraffies-dag')||'{}'))}catch(e){}
+const bewaar=()=>{try{localStorage.setItem('wraffies-dag',JSON.stringify(stand))}catch(e){}};
+let ac;const wek=()=>{try{ac??=new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}};
+function toon(f,t=0,d=.12,naar=f,v=.07,soort='triangle'){if(!stand.geluid||!ac)return;const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+t;o.type=soort;o.frequency.setValueAtTime(f,s);o.frequency.exponentialRampToValueAtTime(naar,s+d);g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d+.02)}
+const woef=(t=0)=>{toon(430,t,.11,150,.09,'sawtooth');toon(430,t+.17,.12,140,.09,'sawtooth')};
+function plons(){if(!stand.geluid||!ac)return;const n=ac.sampleRate*.5,b=ac.createBuffer(1,n,ac.sampleRate),k=b.getChannelData(0);for(let i=0;i<n;i++)k[i]=(Math.random()*2-1)*(1-i/n)**2;const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=b;f.type='lowpass';f.frequency.value=900;g.gain.value=.3;s.connect(f).connect(g).connect(ac.destination);s.start()}
+const tinkel=()=>{for(let i=0;i<9;i++)toon(1300+rnd(700),i*.09,.07,1000,.04,'sine')};
+
+/* ---------- 3D ---------- */
+const veld=$('veld');let R,scene,cam,hond,D3=!!window.THREE,tijd=0,vorig=0,bolG;
+const mats={},mat=k=>mats[k]??=new THREE.MeshStandardMaterial({color:k,roughness:1});
+const bol=(ouder,m,a,b,c,x,y,z)=>{const o=new THREE.Mesh(bolG,typeof m==='string'?mat(m):m);o.scale.set(a,b,c);o.position.set(x,y,z);o.castShadow=true;ouder.add(o);return o};
+function doek(w,h,f){const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'));const t=new THREE.CanvasTexture(c);t.anisotropy=4;return t}
+function maakHond(){
+  const h=new THREE.Group(),wit='#f1eff1',grijs='#8f8785',S=['#e2a02f','#f0b3ad','#8f2340','#1d5558','#e4e4e2','#6d6670'];
+  const streep=new THREE.MeshStandardMaterial({roughness:1,map:doek(8,240,g=>{for(let i=0;i<20;i++){g.fillStyle=S[i%6];g.fillRect(0,i*12,8,12)}})});
+  bol(h,wit,.52,.46,.72,0,.66,-.2);bol(h,'#a19a95',.43,.3,.5,0,.86,-.36);
+  h.poten=[[-.3,.3],[.3,.3],[-.32,-.6],[.32,-.6]].map(([x,z])=>{const p=new THREE.Group();p.position.set(x,.5,z);bol(p,wit,.18,.3,.19,0,-.2,0);bol(p,wit,.2,.15,.25,0,-.36,.06);h.add(p);return p});
+  h.staart=new THREE.Group();h.staart.position.set(0,.85,-.85);bol(h.staart,streep,.1,.32,.1,0,.24,0);h.staart.rotation.x=-.5;h.add(h.staart);
+  const k=h.kop=new THREE.Group();k.position.set(0,1.42,.3);k.rotation.x=-.38;h.add(k);
+  bol(k,wit,.72,.65,.62,0,0,0);bol(k,wit,.46,.33,.36,0,-.19,.42);
+  bol(k,'#938a8b',.25,.28,.12,.3,.12,.5).rotation.y=.5;
+  h.ogen=[[-.28,.6],[.29,.645]].map(([x,z])=>{const o=new THREE.Group();o.position.set(x,.08,z);bol(o,'#1d181c',.095,.125,.06,0,0,0);bol(o,'#ffffff',.033,.036,.02,-.03,.05,.052);k.add(o);return o});
+  bol(k,'#f3b79d',.17,.14,.1,0,-.05,.76);
+  for(const x of [-.1,.1]){const m=new THREE.Mesh(new THREE.TorusGeometry(.1,.019,6,14,Math.PI),mat('#2b2329'));m.position.set(x,-.24,.765);m.rotation.z=Math.PI;k.add(m)}
+  h.oren=[-1,1].map(s=>{const o=new THREE.Group();o.position.set(s*.5,.42,-.02);bol(o,grijs,.27,.52,.1,s*.12,-.42,0);bol(o,streep,.2,.42,.07,s*.12,-.44,.055);o.zet=w=>o.rotation.z=s*(.55+w);o.zet(0);k.add(o);return o});
+  h.scale.setScalar(.46);return h}
+function boom(x,z,s=1){const b=new THREE.Group();const st=new THREE.Mesh(new THREE.CylinderGeometry(.07,.1,.5,8),mat('#7a4a22'));st.position.y=.25;st.castShadow=true;b.add(st);
+  bol(b,'#3f9a52',.36,.34,.36,0,.68,0);bol(b,'#57b368',.26,.25,.26,.14,.95,.05);bol(b,'#ffc94d',.07,.07,.07,.2,.72,.3);bol(b,'#e0708a',.07,.07,.07,-.15,.62,.32);b.position.set(x,0,z);b.scale.setScalar(s);return b}
+function botje(){const b=new THREE.Group(),m='#fffaf0';const s=new THREE.Mesh(new THREE.CylinderGeometry(.075,.075,.42,10),mat(m));s.rotation.z=Math.PI/2;s.castShadow=true;b.add(s);for(const x of [-.22,.22])for(const y of [-.08,.08])bol(b,m,.11,.11,.11,x,y,0);return b}
+function blok(l,i){const k=['#b93a55','#1c7a7f','#7a5fb5'][i%3];
+  const t=doek(128,128,g=>{g.fillStyle='#fff6e0';g.fillRect(0,0,128,128);g.strokeStyle=k;g.lineWidth=12;g.strokeRect(6,6,116,116);g.fillStyle=k;g.font='700 92px Quicksand,"Comic Sans MS",sans-serif';g.textAlign='center';g.textBaseline='alphabetic';g.fillText(l,64,l===l.toLowerCase()&&!/[bdfhklti]/.test(l)?86:96)});
+  const vlak=new THREE.MeshStandardMaterial({map:t,roughness:1}),z=mat('#f0d9a8');const o=new THREE.Mesh(new THREE.BoxGeometry(.6,.6,.3),[z,z,z,z,vlak,z]);o.castShadow=true;o.rotation.x=-.45;return o}
+let RX=3.2,RZ=4.4,eiland,rand,hemel,zon,decor,spullen=[],wcHuis,mand,plasje;
+const KLEUR={rood:'#e2412e',geel:'#ffc830',blauw:'#2b86cf',groen:'#3f9a52'};
+function balletje(k){const b=new THREE.Group();const t=doek(128,64,g=>{g.fillStyle=KLEUR[k];g.fillRect(0,0,128,64);g.fillStyle='#fff';g.fillRect(0,27,128,10)});const m=new THREE.Mesh(bolG,new THREE.MeshStandardMaterial({map:t,roughness:.8}));m.scale.setScalar(.38);m.rotation.set(.5,0,.35);m.castShadow=true;b.add(m);return b}
+function doos(o,k,a,b,c,x,y,z){const m=new THREE.Mesh(new THREE.BoxGeometry(a,b,c),typeof k==='string'?mat(k):k);m.position.set(x,y,z);m.castShadow=true;o.add(m);return m}
+function maakWc(){const h=new THREE.Group();doos(h,'#5ab0e8',1.15,1.35,.95,0,.68,0);
+  const dak=new THREE.Mesh(new THREE.ConeGeometry(1.02,.6,4),mat('#b93a55'));dak.position.y=1.65;dak.rotation.y=Math.PI/4;dak.castShadow=true;h.add(dak);
+  doos(h,'#fff6e0',.66,1,.06,0,.52,.48);const t=doek(128,160,g=>{g.fillStyle='#fff6e0';g.fillRect(0,0,128,160);g.strokeStyle='#40131f';g.fillStyle='#fff';g.lineWidth=8;g.lineJoin='round';g.beginPath();g.rect(30,34,28,42);g.fill();g.stroke();g.beginPath();g.moveTo(30,76);g.lineTo(104,76);g.quadraticCurveTo(100,106,78,110);g.lineTo(78,126);g.lineTo(44,126);g.lineTo(44,108);g.quadraticCurveTo(30,98,30,76);g.closePath();g.fill();g.stroke()});
+  const p=new THREE.Mesh(new THREE.PlaneGeometry(.62,.8),new THREE.MeshStandardMaterial({map:t,roughness:1}));p.position.set(0,.56,.515);h.add(p);bol(h,'#ffc94d',.05,.05,.05,.24,.4,.53);h.scale.setScalar(1.15);return h}
+function maakMand(){const m=new THREE.Group();const r=new THREE.Mesh(new THREE.TorusGeometry(.8,.2,12,30),mat('#d98a2b'));r.rotation.x=Math.PI/2;r.position.y=.2;r.castShadow=true;m.add(r);bol(m,'#f0b3ad',.78,.14,.78,0,.14,0);return m}
+function parasol(x,z){const p=new THREE.Group();const s=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,1.5,8),mat('#fff6e0'));s.position.y=.75;p.add(s);const t=doek(128,8,g=>{for(let i=0;i<8;i++){g.fillStyle=i%2?'#fff':'#e2412e';g.fillRect(i*16,0,16,8)}});const c=new THREE.Mesh(new THREE.ConeGeometry(.85,.45,24),new THREE.MeshStandardMaterial({map:t,roughness:1}));c.position.y=1.5;c.castShadow=true;p.add(c);p.rotation.z=.15;p.position.set(x,0,z);return p}
+function start3d(){
+  R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(2,devicePixelRatio||1));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;veld.append(R.domElement);
+  scene=new THREE.Scene();scene.background=new THREE.Color('#3f9fb5');cam=new THREE.PerspectiveCamera(32,1,.1,100);
+  hemel=new THREE.HemisphereLight('#ffffff','#8fb8b0',.72);scene.add(hemel);
+  zon=new THREE.DirectionalLight('#fff3dc',.55);zon.position.set(-4,9,5);zon.castShadow=true;zon.shadow.mapSize.set(1024,1024);Object.assign(zon.shadow.camera,{left:-7,right:7,top:7,bottom:-7});zon.shadow.bias=-.002;scene.add(zon);
+  bolG=new THREE.SphereGeometry(1,28,20);
+  const t=doek(128,64,g=>{g.fillStyle='#4aa9be';g.fillRect(0,0,128,64);g.strokeStyle='#8fd3df';g.lineWidth=4;g.lineCap='round';for(const [x,y] of [[10,18],[74,50]]){g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+11,y-11,x+22,y);g.quadraticCurveTo(x+33,y+11,x+44,y);g.stroke()}});
+  t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(26,52);const zee=new THREE.Mesh(new THREE.PlaneGeometry(60,60),new THREE.MeshStandardMaterial({map:t,roughness:1}));zee.rotation.x=-Math.PI/2;zee.position.y=-.5;scene.add(zee);scene.zee=t;
+  const stik=doek(1024,1024,g=>{g.fillStyle='#fff';g.fillRect(0,0,1024,1024);g.fillStyle='#0000000d';for(let y=0;y<10;y++)for(let x=0;x<10;x++)if((x+y)%2)g.fillRect(x*102.4,y*102.4,102.4,102.4);g.strokeStyle='#fffffff0';g.lineWidth=9;g.lineCap='round';g.setLineDash([20,24]);g.beginPath();g.arc(512,512,482,0,7);g.stroke()});
+  eiland=new THREE.Mesh(new THREE.CircleGeometry(1,64),new THREE.MeshStandardMaterial({map:stik,roughness:1}));eiland.rotation.x=-Math.PI/2;eiland.receiveShadow=true;scene.add(eiland);
+  rand=new THREE.Mesh(new THREE.CylinderGeometry(1,1.03,.5,64),new THREE.MeshStandardMaterial({roughness:1}));rand.position.y=-.255;scene.add(rand);
+  decor=new THREE.Group();scene.add(decor);wcHuis=maakWc();scene.add(wcHuis);mand=maakMand();mand.visible=false;scene.add(mand);
+  plasje=new THREE.Mesh(new THREE.CircleGeometry(1,32),new THREE.MeshStandardMaterial({color:'#ffe26b',roughness:.3}));plasje.rotation.x=-Math.PI/2;plasje.position.y=.012;plasje.visible=false;scene.add(plasje);
+  hond=maakHond();hond.scale.setScalar(.6);scene.add(hond);
+  new ResizeObserver(kader).observe(veld);kader();requestAnimationFrame(lus)}
+function kader(){
+  const w=veld.clientWidth,h=veld.clientHeight;if(!w||!h)return;const staand=w/h<.95,ox=RX,oz=RZ;[RX,RZ]=staand?[3.2,4.6]:[5.6,3.3];
+  for(const o of [...spullen,...decor.children,hond,mand,wcHuis,plasje]){o.position.x*=RX/ox;o.position.z*=RZ/oz}
+  if(doelpunt){doelpunt.x*=RX/ox;doelpunt.z*=RZ/oz}
+  eiland.scale.set(RX,RZ,1);rand.scale.set(RX,1,RZ);R.setSize(w,h,false);cam.aspect=w/h;
+  const top=1-2*(h<460?20:84)/h,v=new THREE.Vector3();
+  for(let a=6;a<45;a+=.25){cam.clearViewOffset();cam.position.set(0,a*.76,a*.65);cam.lookAt(0,0,0);cam.updateMatrixWorld();cam.updateProjectionMatrix();
+    let l=0,o=-9,u=9;for(let i=0;i<16;i++){const c=Math.cos(i*Math.PI/8),s=Math.sin(i*Math.PI/8);v.set(c*RX,s<-.5?1.3:-.3,s*RZ).project(cam);l=Math.max(l,Math.abs(v.x));o=Math.max(o,v.y);u=Math.min(u,v.y)}
+    if(l<.97&&o-u<top+.97){const s=(top-.97)/2-(o+u)/2;cam.setViewOffset(w,h,0,s*h/2,w,h);cam.updateProjectionMatrix();break}}}
+
+/* ---------- de dag ---------- */
+const WOORDEN=['bot','kat','vis','zon','bal'];
+const DAG=[
+{icoon:'bloem',grond:'#8fce7a',maak(){return {pil:'',wil:['1','2','3','4','5'],toon:5,extra:[]}}},
+{icoon:'bal',grond:'#a9dc8a',maak(){const k=hussel(Object.keys(KLEUR)),w=k[0];return {bal:w,wil:[w,w,w,w],toon:0,extra:[k[1],k[1],k[2],k[2],k[3]]}}},
+{icoon:'zon',grond:'#f6dd9c',maak(){const w=WOORDEN[rnd(WOORDEN.length)];return {pil:IC[w],wil:[...w],toon:3,extra:hussel([...'emprsuk'].filter(l=>!w.includes(l))).slice(0,3)}}},
+{icoon:'dennen',grond:'#5fa862',maak(){return {pil:'',wil:['6','5','4','3','2','1'],toon:2,extra:[]}}},
+{icoon:'maan',grond:'#6f8fc4',nacht:true,maak(){return {pil:'',wil:['wc','bed'],toon:2,extra:[]}}}];
+let staat='menu',nr=0,O=null,idx=0,blaas=0,fase=0,turbo=false,druppels=0,doelpunt=null,bijAankomst=null,tweens=[],snippers=[],beurt=0,schudT=0,vorigeWoord,duur=30,slaapt=false,wolkTot=0;
+const wacht=(d,f=()=>{})=>new Promise(k=>tweens.push({t:0,d,f,k}));
+const hoofd=l=>stand.letters==='hoofd'?l.toUpperCase():l;
+const toonWil=(k,i)=>k==='wc'||k==='bed'?IC[k]:O.bal?'':hoofd(k);
+function balk(){$('doel').innerHTML=(O.bal?IC.bal.replace('#e2412e',KLEUR[O.bal]):O.pil)+O.wil.map((k,i)=>`<b class="${i<idx?'vol':''}">${i<idx?(O.bal?i+1:toonWil(k)):i<O.toon?toonWil(k):''}</b>`).join('')}
+function dagrij(e,tot,nu){e.innerHTML=DAG.map((d,i)=>`<span class="${i<tot?'af':i===nu?'nu':''}">${IC[d.icoon]}</span>`).join('')}
+function ruimSpullen(){for(const o of spullen)scene.remove(o);spullen=[]}
+function strooi(){ // legt alles neer, los van elkaar, van Wraffie en van het wc-huisje
+  ruimSpullen();if(DAG[nr].nacht)return;const dicht=[[hond.position.x,hond.position.z,1.3],[wcHuis.position.x,wcHuis.position.z+.4,1.5],...decor.children.map(d=>[d.position.x,d.position.z-.7,1.55])];
+  for(const k of hussel([...O.wil,...O.extra])){let x,z,m=1.35,n=0;
+    do{const a=Math.random()*7,r=Math.sqrt(Math.random())*.84;x=Math.cos(a)*r*RX;z=Math.sin(a)*r*RZ;if(++n%60===0)m*=.93}while(dicht.some(([p,q,e])=>Math.hypot(p-x,q-z)<Math.min(e,e*m/1.35)));
+    dicht.push([x,z,1.35]);const o=O.bal?balletje(k):blok(hoofd(k),rnd(3));if(!O.bal)o.scale.setScalar(1.2);o.sleutel=k;o.position.set(x,.42,z);scene.add(o);spullen.push(o)}}
+function inrichten(){
+  const S=DAG[nr];while(decor.children.length)decor.remove(decor.children[0]);
+  eiland.material.color.set(S.grond);rand.material.color.set(S.grond).multiplyScalar(.72);
+  hemel.intensity=S.nacht?.72:.72;zon.intensity=S.nacht?.3:.55;hemel.color.set(S.nacht?'#a9b8ff':'#ffffff');
+  const p=(u,v)=>[u*RX,v*RZ],zet=(u,v,s)=>decor.add(boom(...p(u,v),s));
+  if(nr===0){zet(.62,-.7,1.5);zet(.9,-.2,1.2)}if(nr===1){zet(.3,-.88,1.5);zet(.68,-.62,1.7);zet(-.93,.1,1.2)}
+  if(nr===2){decor.add(parasol(...p(.6,-.62)));decor.add(parasol(...p(-.9,.12)))}
+  if(nr===3)for(const [u,v] of [[.1,-.93],[.42,-.82],[.72,-.58],[.93,-.2],[-.95,.05],[-.88,.38]])zet(u,v,1.7);
+  if(nr===4){zet(.9,-.25,1.4);for(let i=0;i<26;i++){const a=i*.7,r=1.12+(i%5)*.13;const s=bol(decor,new THREE.MeshBasicMaterial({color:'#ffe7a3'}),.05,.05,.05,Math.cos(a)*r*RX,.1+(i%4)*.35,Math.sin(a)*r*RZ);s.castShadow=false}}
+  wcHuis.position.set(-.55*RX,0,-.62*RZ);mand.visible=!!S.nacht;mand.position.set(.42*RX,0,.05*RZ)}
+function thuiszetten(){hond.position.set(0,0,.5*RZ);hond.rotation.set(0,0,0);hond.position.y=0;doelpunt=bijAankomst=null}
+async function deel(i){
+  const b=++beurt;nr=i;staat='intro';slaapt=false;turbo=false;tweens=[];keuzeWeg();$('hud').hidden=true;$('kaart').hidden=$('einde').hidden=$('wc').hidden=true;$('dagbalk').hidden=false;
+  dagrij(document.querySelector('#dagbalk .dag'),i,i);inrichten();thuiszetten();O=DAG[i].maak();idx=0;plasje.visible=false;strooi();balk();
+  duur=stand.tempo*(.85+Math.random()*.3);if(DAG[i].nacht)blaas=Math.max(blaas,.55);
+  [523,587,659].forEach((f,k)=>toon(f,k*.14,.16));await wacht(1.5);if(b!==beurt)return;
+  $('dagbalk').hidden=true;$('hud').hidden=false;staat='speel';fase=0;woef()}
+function keuzeWeg(){$('keuze').hidden=true;$('wolk').hidden=true;$('hand').hidden=true}
+function keuzeOp(eng){$('keuze').hidden=false;$('keuze').className=eng?'eng':'';if(!stand.geleerd){const r=$('naarwc').getBoundingClientRect();$('hand').hidden=false;$('hand').style.transform=`translate(${r.left+38}px,${Math.min(innerHeight-70,r.top+44)}px)`}}
+function loopNaar(x,z,f){doelpunt={x,z};bijAankomst=f}
+const naarWc=()=>{if(staat!=='speel')return;toon(620,0,.08);$('hand').hidden=true;loopNaar(wcHuis.position.x,wcHuis.position.z+1.25,wcIn)};
+function pak(o){
+  if(o.sleutel===O.wil[idx]){idx++;spullen=spullen.filter(x=>x!==o);toon([392,440,494,523,587,659][idx-1]||659,0,.22);balk();
+    const a=o.position.clone(),s=o.scale.x;wacht(.45,t=>{o.position.y=a.y+t*2.2;o.scale.setScalar(s*(1-t*.8))}).then(()=>scene.remove(o));if(idx===O.wil.length)deelKlaar()}
+  else{toon(210,0,.2,150);schudT=.5;const x=o.rotation.z;wacht(.45,t=>o.rotation.z=x+Math.sin(t*19)*.35*(1-t))}}
+async function deelKlaar(){const b=beurt;staat='klaar';keuzeWeg();doelpunt=null;[523,659,784,1047].forEach((f,i)=>toon(f,i*.12,.2));woef(.5);confetti();await wacht(1.9);if(b===beurt)deel(nr+1)}
+function confetti(k=['#e2a02f','#f0b3ad','#8f2340','#1d5558','#ffffff'],n=45){for(let i=0;i<n;i++){const o=bol(scene,k[i%k.length],.07,.07,.07,hond.position.x,1,hond.position.z),a=Math.random()*7;o.v=[Math.cos(a)*3*Math.random(),2.5+Math.random()*4,Math.sin(a)*3*Math.random()];o.l=1.5;snippers.push(o)}}
+
+/* ---------- de wc: plassen, doorspoelen, handen wassen ---------- */
+const STAP=['plas','spoel','was'];let stapNr=0,optijd=false;
+function wcIn(){
+  if(blaas<.25&&!DAG[nr].nacht){schudT=.5;toon(260,0,.15,200);return}
+  staat='wc';optijd=blaas>=.45;keuzeWeg();stapNr=0;$('wc').hidden=false;$('hud').hidden=true;
+  $('wcbeeld').innerHTML=`<g transform="translate(0 -4)">${KOP}</g><path d="M-34 38H34C34 58 24 62 20 64V78H-20V64C-24 62-34 58-34 38Z" fill="#fff" ${L}/>`;
+  $('vakjes').innerHTML=STAP.map((_,i)=>`<b>${i+1}</b>`).join('');
+  $('stappen').innerHTML=hussel(STAP).map(s=>`<button data-s="${s}" aria-label="${{plas:'Plassen',spoel:'Doorspoelen',was:'Handen wassen'}[s]}">${IC[s]}</button>`).join('');if(!stand.geleerd)setTimeout(wcHand,350)}
+function wcHand(){if(staat!=='wc'||stapNr>2)return;const r=document.querySelector(`[data-s=${STAP[stapNr]}]`).getBoundingClientRect();$('hand').hidden=false;$('hand').style.transform=`translate(${r.left+r.width/2-10}px,${Math.min(innerHeight-70,r.top+r.height*.6)}px)`}
+async function wcStap(k){
+  if(staat!=='wc')return;wek();if(k.dataset.s!==STAP[stapNr]){k.classList.remove('nee');void k.offsetWidth;k.classList.add('nee');toon(210,0,.2,150);return}
+  const v=$('vakjes').children[stapNr];v.innerHTML=IC[STAP[stapNr]];v.className='vol';k.className='weg';[tinkel,plons,()=>{plons();tinkel()}][stapNr]();stapNr++;
+  if(stapNr<3){if(!stand.geleerd)wcHand();return}
+  const b=beurt;$('hand').hidden=true;stand.geleerd=true;bewaar();await wacht(.9);if(b!==beurt)return;
+  $('wc').hidden=true;$('hud').hidden=false;blaas=0;fase=0;duur=stand.tempo*(.9+Math.random()*.3);turbo=true;if(optijd)druppels++;
+  hond.position.set(wcHuis.position.x,0,wcHuis.position.z+1.25);confetti(['#7cc4f2','#ffffff'],20);woef();[659,784,988].forEach((f,i)=>toon(f,i*.09,.14));
+  if(DAG[nr].nacht&&!idx){idx=1;balk()}staat='speel'}
+
+/* ---------- te laat ---------- */
+async function ongeluk(){
+  const b=beurt;staat='ongeluk';keuzeWeg();doelpunt=null;tinkel();plasje.visible=true;plasje.position.set(hond.position.x,.012,hond.position.z+.15);
+  await wacht(1.1,t=>plasje.scale.set(.2+t*.75,.15+t*.55,1));if(b!==beurt)return;toon(330,0,.25,240);await wacht(1.1);if(b!==beurt)return;
+  plons();for(const o of [...spullen])wacht(.4,t=>o.scale.setScalar(1.2*(1-t)+.01));idx=0;balk();
+  await wacht(.7,t=>plasje.scale.set(.95*(1-t)+.01,.7*(1-t)+.01,1));if(b!==beurt)return;plasje.visible=false;
+  thuiszetten();hond.position.y=.9;blaas=0;fase=0;duur=stand.tempo*(.9+Math.random()*.3);turbo=false;strooi();await wacht(.3,t=>hond.position.y=.9*(1-t));if(b!==beurt)return;staat='speel'}
+
+/* ---------- slapen ---------- */
+async function naarBed(){
+  if(!idx){schudT=.7;toon(260,0,.2,190);wolkTot=tijd+2.5;return}
+  const b=beurt;staat='klaar';idx=2;balk();const x=mand.position.x,z=mand.position.z,p=hond.position.clone();await wacht(.5,t=>hond.position.set(p.x+(x-p.x)*t,Math.sin(t*3.14)*.6+.12*t,p.z+(z-p.z)*t));if(b!==beurt)return;hond.rotation.y=0;slaapt=true;
+  [659,587,523,494,440,392].forEach((f,i)=>toon(f,i*.42,.6,f,.05,'sine'));const h=hemel.intensity;await wacht(3.6,t=>hemel.intensity=h*(1-t*.3));if(b!==beurt)return;
+  staat='einde';$('hud').hidden=true;$('einde').hidden=false;dagrij(document.querySelector('#einde .dag'),5);$('druppels').innerHTML=IC.druppel.repeat(druppels)}
+function menu(){beurt++;staat='menu';tweens=[];slaapt=false;keuzeWeg();ruimSpullen();for(const i of ['hud','einde','wc','dagbalk'])$(i).hidden=true;$('kaart').hidden=false;nr=0;blaas=0;if(D3){plasje.visible=false;inrichten();thuiszetten();hond.position.z=.1*RZ}}
+const nieuweDag=()=>{wek();druppels=0;blaas=0;deel(0)};
+
+/* ---------- tekenlus ---------- */
+function lus(t){
+  const dt=Math.min(.05,(t-vorig)/1000||0);vorig=t;tijd+=dt;
+  for(const w of [...tweens]){w.t+=dt/w.d;w.f(Math.min(1,w.t));if(w.t>=1){tweens=tweens.filter(x=>x!==w);w.k()}}
+  for(const s of snippers){s.l-=dt;s.v[1]-=8*dt;s.position.x+=s.v[0]*dt;s.position.y+=s.v[1]*dt;s.position.z+=s.v[2]*dt;if(s.l<=0)scene.remove(s)}snippers=snippers.filter(s=>s.l>0);
+  let loopt=false;
+  if(staat==='speel'){
+    blaas+=dt/duur;if(DAG[nr].nacht)blaas=Math.min(blaas,.8);
+    const f=blaas>=.78?2:blaas>=.5?1:0;if(f>fase){toon(f>1?700:520,0,.12,f>1?900:640);toon(f>1?700:520,.16,.12,f>1?900:640);keuzeOp(f>1)}fase=f;
+    if(blaas>=1)ongeluk();
+    else if(doelpunt){const dx=doelpunt.x-hond.position.x,dz=doelpunt.z-hond.position.z,d=Math.hypot(dx,dz),s=dt*(turbo?5.2:3.3)*(fase>1?.75:1);
+      let v=(Math.atan2(dx,dz)-hond.rotation.y)%(2*Math.PI);if(v>Math.PI)v-=2*Math.PI;if(v<-Math.PI)v+=2*Math.PI;hond.rotation.y+=v*Math.min(1,dt*12);
+      if(d<=s){hond.position.x=doelpunt.x;hond.position.z=doelpunt.z;const g=bijAankomst;doelpunt=bijAankomst=null;g?.()}else{hond.position.x+=dx/d*s;hond.position.z+=dz/d*s;loopt=true}}}
+  if(!loopt&&staat!=='klaar'){const r=hond.rotation;r.y=Math.atan2(Math.sin(r.y),Math.cos(r.y))*(1-Math.min(1,dt*7))}
+  const eng=staat==='speel'?fase:0,blij=staat==='klaar'&&!slaapt||staat==='menu',f=Math.sin(tijd*(turbo?22:15));
+  hond.poten.forEach((p,i)=>{p.rotation.x=slaapt?-1.2:loopt?(i===0||i===3?1:-1)*f*.6:0;p.rotation.z=eng&&!loopt?(i%2?-1:1)*(.3+Math.sin(tijd*16)*.12):0});
+  hond.rotation.z=eng?Math.sin(tijd*(eng>1?26:13))*(eng>1?.16:.08):0;hond.rotation.x=0;
+  if(schudT>0)schudT-=dt;hond.kop.rotation.y=schudT>0?Math.sin(schudT*26)*.45:0;hond.kop.rotation.x=slaapt?.35:-.38;
+  const sip=staat==='ongeluk';hond.oren.forEach(o=>o.zet(sip?-.3:loopt?Math.abs(f)*.4:Math.sin(tijd*2)*.05));hond.staart.rotation.z=slaapt?0:Math.sin(tijd*(loopt||blij?18:7))*.5;
+  hond.kop.position.y=(slaapt?1.05:1.42)+Math.sin(tijd*(slaapt?1.6:3))*.025;hond.ogen.forEach(o=>o.scale.y=slaapt||tijd%3.6>3.45?.12:sip?.55:1);
+  if(staat==='klaar'&&!slaapt&&!DAG[nr].nacht)hond.position.y=Math.abs(Math.sin(tijd*8))*.5;else if(staat==='speel')hond.position.y=loopt?Math.abs(f)*.1:0;
+  hond.visible=staat!=='wc';
+  for(const o of spullen)o.position.y=.42+Math.sin(tijd*2.5+o.position.x*2)*.05;
+  wcHuis.scale.setScalar(1.15*(1+(eng||(DAG[nr].nacht&&staat==='speel'&&!idx)?Math.abs(Math.sin(tijd*5))*.08:0)));
+  if(turbo&&loopt&&Math.random()<dt*24){const o=bol(scene,['#e2a02f','#f0b3ad','#7cc4f2'][rnd(3)],.08,.08,.08,hond.position.x,.35,hond.position.z);o.v=[0,1.5,0];o.l=.5;snippers.push(o)}
+  scene.zee.offset.x=Math.sin(tijd*.4)*.15;
+  $('peil').setAttribute('y',50-47*Math.min(1,blaas));$('blaas').className=eng>1?'eng':'';
+  const w=$('wolk');w.hidden=!(staat==='speel'&&(eng||tijd<wolkTot));if(!w.hidden){const v=new THREE.Vector3(hond.position.x,1.35,hond.position.z).project(cam);w.style.left=Math.min(innerWidth-90,(v.x+1)/2*veld.clientWidth)+'px';w.style.top=Math.max(120,(1-v.y)/2*veld.clientHeight)+'px'}
+  R.render(scene,cam);requestAnimationFrame(lus)}
+
+/* ---------- bediening ---------- */
+veld.addEventListener('pointerdown',e=>{if(staat!=='speel')return;wek();
+  const v=new THREE.Vector3(),af=(o,y)=>{v.set(o.position.x,y,o.position.z).project(cam);return Math.hypot((v.x+1)/2*veld.clientWidth-e.clientX,(1-v.y)/2*veld.clientHeight-e.clientY)};
+  let b=null,n=Math.max(54,Math.min(veld.clientWidth,veld.clientHeight)*.12);for(const o of spullen){const d=af(o,.4);if(d<n){n=d;b=o}}
+  if(b){toon(560,0,.05);return loopNaar(b.position.x,b.position.z,()=>{if(spullen.includes(b))pak(b)})}
+  if(af(wcHuis,.9)<70)return naarWc();
+  if(mand.visible&&af(mand,.2)<80){toon(560,0,.05);return loopNaar(mand.position.x,mand.position.z+(idx?0:1.2),naarBed)}
+  if(af(hond,.8)<55)return woef();
+  const r=new THREE.Raycaster();r.setFromCamera({x:e.clientX/veld.clientWidth*2-1,y:1-e.clientY/veld.clientHeight*2},cam);const p=r.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,1,0),0),v);
+  if(p){const d=Math.hypot(p.x/RX,p.z/RZ)/.9;if(d<1.4){if(d>1){p.x/=d;p.z/=d}loopNaar(p.x,p.z)}}});
+$('naarwc').onclick=()=>{wek();naarWc()};$('doorspelen').onclick=()=>{toon(400,0,.06);$('keuze').hidden=true;$('hand').hidden=true};
+$('stappen').onclick=e=>{const k=e.target.closest('[data-s]');if(k)wcStap(k)};
+$('speel').onclick=$('nogeens').onclick=nieuweDag;$('thuis').onclick=$('stop').onclick=menu;
+addEventListener('contextmenu',e=>e.preventDefault());
+const knoppen=()=>{for(const r of document.querySelectorAll('[data-k]'))for(const b of r.children)b.setAttribute('aria-pressed',r.dataset.k==='geluid'?!!b.dataset.v===!!stand.geluid:b.dataset.v===String(stand[r.dataset.k]))};
+$('ouder').onclick=()=>{knoppen();$('menu').showModal()};$('dicht').onclick=()=>$('menu').close();
+$('menu').onclick=e=>{const k=e.target.parentNode.dataset?.k,v=e.target.dataset.v;if(!k||v===undefined)return;stand[k]=k==='tempo'?+v:k==='geluid'?!!v:v;bewaar();knoppen()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({nr,druppels,speelt:staat!=='menu'&&staat!=='einde'}));
+const boot=async d=>{
+  try{if(D3)start3d()}catch(e){D3=false}
+  if(!D3){$('speel').hidden=true;document.querySelector('#kaart h1').textContent='Dit apparaat kan het 3D-spel helaas niet tonen';return}
+  menu();try{await Promise.race([document.fonts.load('700 90px Quicksand','abikotsv123456'),new Promise(r=>setTimeout(r,2500))])}catch(e){}
+  if(d?.speelt&&DAG[d.nr]){druppels=d.druppels||0;deel(d.nr)}};
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script></body></html>

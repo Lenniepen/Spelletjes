@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8">
+<title>Spelletjes</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Kleine browserspelletjes voor telefoon, tablet en pc">
+<meta name="theme-color" content="#e9a83a">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="img/icoon-192.png"><link rel="apple-touch-icon" href="img/icoon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@700&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{color-scheme:light;margin:0;background:#e9a83a;color:#40131f;font:700 17px/1.4 Quicksand,"Trebuchet MS",sans-serif;padding:20px 16px 40px}
+main{max-width:1080px;margin:auto}
+h1{font-size:clamp(36px,9vw,52px);line-height:1.05;margin:0 0 8px}
+h2{font-size:26px;margin:22px 0 12px}
+.rij{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:18px}
+a{display:block;color:inherit;text-decoration:none;background:#fff;border:4px solid #40131f;border-radius:24px;overflow:hidden;transition:transform .15s}
+a:hover{transform:translateY(-4px)}a:active{transform:scale(.98)}a:focus-visible{outline:5px solid #1c5a5e;outline-offset:3px}
+img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-bottom:4px solid #40131f}
+strong{display:block;font-size:25px;line-height:1.15;padding:12px 16px 2px}
+span{display:block;padding:0 16px}span:last-child{padding-bottom:14px;color:#8f2340}
+@media (prefers-reduced-motion:reduce){a{transition:none}}
+</style></head><body><main><h1>Spelletjes</h1><div id="lijst"></div></main>
+<script src="spelletjes.js"></script>
+<script>
+const maak=(soort,tekst)=>{const e=document.createElement(soort);if(tekst)e.textContent=tekst;return e};
+for(const t of THEMAS){
+  const rij=maak('div');rij.className='rij';
+  for(const s of t.spellen){const a=maak('a'),i=maak('img');a.href=s.map+'/';i.src='img/'+s.map+'.jpg';i.alt='';a.append(i,maak('strong',s.naam),maak('span',s.wat),maak('span',s.leeftijd+' jaar'));rij.append(a)}
+  document.getElementById('lijst').append(maak('h2',t.thema),rij)}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
