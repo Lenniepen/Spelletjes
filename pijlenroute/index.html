@@ -46,11 +46,14 @@ svg{display:block}
 #knoppen{display:flex;gap:12px;justify-content:center;width:100%}
 #pijlen{display:grid;grid-template:"l u r" 58px "l d r" 58px/66px 66px 66px;gap:6px}
 #pijlen svg{width:36px}
-#doen{display:grid;grid-template:"s s" 64px "w h" 52px/54px 54px;gap:6px}
+#doen{display:grid;grid-template:"s s" 64px "w h" 52px/54px 54px;gap:6px}#wis{grid-area:w}#hint{grid-area:h;background:#fff2a8}
 #start{grid-area:s;background:#3f9a52}
 #start svg{width:36px}
 #doen svg{height:auto}
 #wis svg,#hint svg{width:30px}
+#doen.zonder{grid-template-areas:"s s" "w w"}
+#wraf{position:fixed;left:0;top:0;z-index:4;pointer-events:none;background:#fff;color:#40131f;border:3px solid #40131f;border-radius:18px;padding:2px 12px;font-size:24px;line-height:1.3}
+
 #spel.bezig #paneel button{pointer-events:none}
 #spel.bezig #pijlen,#spel.bezig #cijfers,#spel.bezig #doen{opacity:.45}
 #hand{position:fixed;left:0;top:0;width:58px;pointer-events:none;z-index:5;transition:transform .45s;filter:drop-shadow(0 3px 0 #0004)}
@@ -61,7 +64,7 @@ svg{display:block}
 #veld{border-bottom:0;border-right:4px solid #40131f}
 #paneel{align-content:center}
 #strook{flex-wrap:wrap}#strook button,#strook i{flex:0 0 46px}#strook button{font-size:17px}}
-@media(orientation:landscape) and (max-height:420px){#pijlen{grid-template:"l u r" 48px "l d r" 48px/56px 56px 56px}#doen{grid-template:"s s" 50px "w h" 46px/50px 50px}#strook button,#strook i{flex-basis:36px}#cijfers button{height:44px}}
+@media(orientation:landscape) and (max-height:420px){#pijlen{grid-template:"l u r" 48px "l d r" 48px/56px 56px 56px}#doen{grid-template:"s s" 50px "w h" 46px/50px 50px}#doen.zonder{grid-template-areas:"s s" "w w"}#strook button,#strook i{flex-basis:36px}#cijfers button{height:44px}}
 </style>
 <div id="spel">
 <div id="veld"><div id="doel"></div><div id="wolk" hidden></div><button id="thuis" aria-label="Naar de kaart"></button></div>
@@ -71,7 +74,7 @@ svg{display:block}
 <div id="knoppen"><div id="pijlen"></div>
 <div id="doen"><button id="start" aria-label="Start"></button><button id="wis" aria-label="Laatste stap weghalen"></button><button id="hint" aria-label="Hint"></button></div></div>
 </div></div>
-<div id="hand" hidden></div>
+<div id="hand" hidden></div><div id="wraf" hidden>wraf!</div>
 <style>
 .laag{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:16px;text-align:center;overflow:auto}
 #kaart{background:#2f8fa8;color:#fff}
@@ -109,6 +112,7 @@ dialog button[aria-pressed=true]{background:#ffc94d}
 <div id="klaar" class="laag" hidden><div id="beeld" style="display:block"></div><div><button id="kaartknop" aria-label="Naar de kaart"></button><button id="verder" aria-label="Volgende puzzel"></button></div></div>
 <dialog id="menu"><h2>Voor ouders</h2>
 <p>Pijlen</p><div class="rij" id="kiespijl"><button data-v="">Elke stap een pijl</button><button data-v="1">Pijl met cijfer (moeilijker)</button></div>
+<p>Hulplampje</p><div class="rij" id="kieshulp"><button data-v="1">Na drie fouten, één stap</button><button data-v="">Nooit</button></div>
 <p>Geluid</p><div class="rij" id="kiesgeluid"><button data-v="1">Aan</button><button data-v="0">Uit</button></div>
 <p>Puzzels</p><div class="rij"><button id="open">Alles openzetten</button><button id="opnieuw">Opnieuw beginnen</button></div>
 <p><button id="dicht">Sluiten</button></p></dialog>
@@ -167,12 +171,22 @@ function reken(P,prog){
   return {uit,goed:false,fout:-1}}
 
 /* ---------- bewaren en geluid ---------- */
-let stand={klaar:[],open:false,letters:'beide',geluid:true,cijfers:false};
+let stand={klaar:[],open:false,letters:'beide',geluid:true,cijfers:false,hulp:true};
 try{Object.assign(stand,JSON.parse(localStorage.getItem('wraffie-route')||'{}'))}catch(e){}
 const bewaar=()=>{try{localStorage.setItem('wraffie-route',JSON.stringify(stand))}catch(e){}};
 let ac;const wek=()=>{try{ac??=new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}};
 function toon(f,t=0,d=.12,naar=f,v=.07,soort='triangle'){if(!stand.geluid||!ac)return;const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+t;o.type=soort;o.frequency.setValueAtTime(f,s);o.frequency.exponentialRampToValueAtTime(naar,s+d);g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d+.02)}
-const woef=(t=0)=>{toon(430,t,.11,150,.09,'sawtooth');toon(430,t+.17,.12,140,.09,'sawtooth')};
+let wrafVan=-9;
+function woef(t=0){
+  if(!stand.geluid||!ac)return;const n=Math.random()<.45?1:2,h=.92+Math.random()*.16;wrafVan=tijd+t;
+  for(let i=0;i<n;i++){const s=ac.currentTime+t+i*.3,o=ac.createOscillator(),uit=ac.createGain();o.type='sawtooth';
+    o.frequency.setValueAtTime(170*h,s);o.frequency.linearRampToValueAtTime(410*h,s+.07);o.frequency.exponentialRampToValueAtTime(165*h,s+.23);
+    uit.gain.setValueAtTime(.0001,s);uit.gain.linearRampToValueAtTime(.55,s+.05);uit.gain.setValueAtTime(.55,s+.11);uit.gain.exponentialRampToValueAtTime(.001,s+.25);uit.connect(ac.destination);
+    for(const [a,b,c,q,v] of [[380,950,520,3,.55],[900,1500,1000,5,.4],[2300,2700,2300,6,.12]]){const f=ac.createBiquadFilter(),g=ac.createGain();f.type='bandpass';f.Q.value=q;f.frequency.setValueAtTime(a,s);f.frequency.linearRampToValueAtTime(b,s+.09);f.frequency.linearRampToValueAtTime(c,s+.24);g.gain.value=v;o.connect(f).connect(g).connect(uit)}
+    const l=Math.floor(ac.sampleRate*.32),b=ac.createBuffer(1,l,ac.sampleRate),k=b.getChannelData(0);for(let j=0;j<l;j++)k[j]=Math.random()*2-1;
+    const r=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();r.buffer=b;f.type='bandpass';f.Q.value=.8;f.frequency.setValueAtTime(900,s);f.frequency.linearRampToValueAtTime(3800,s+.2);
+    g.gain.setValueAtTime(.0001,s);g.gain.linearRampToValueAtTime(.14,s+.03);g.gain.linearRampToValueAtTime(.05,s+.13);g.gain.linearRampToValueAtTime(.1,s+.2);g.gain.exponentialRampToValueAtTime(.001,s+.31);r.connect(f).connect(g).connect(ac.destination);
+    o.start(s);o.stop(s+.27);r.start(s)}}
 function plons(){if(!stand.geluid||!ac)return;const n=ac.sampleRate*.5,b=ac.createBuffer(1,n,ac.sampleRate),k=b.getChannelData(0);for(let i=0;i<n;i++)k[i]=(Math.random()*2-1)*(1-i/n)**2;const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=b;f.type='lowpass';f.frequency.value=900;g.gain.value=.3;s.connect(f).connect(g).connect(ac.destination);s.start()}
 
 // keuze voor hoofd- of kleine letters, geldt voor alle spelletjes samen
@@ -226,7 +240,7 @@ function start3d(){
   new ResizeObserver(kader).observe(veld);requestAnimationFrame(lus)}
 
 /* ---------- toestand ---------- */
-let nr=-1,P,prog=[],sel=-1,laatst=-1,bezig=false,beurt=0,letters=[],bot=null,feest=0,snippers=[],tweens=[],B=[1,1],wolkTot=0,misser=0,mislukt=0;
+let blafT=9,nr=-1,P,prog=[],sel=-1,laatst=-1,bezig=false,beurt=0,letters=[],bot=null,feest=0,snippers=[],tweens=[],B=[1,1],wolkTot=0,misser=0,mislukt=0;
 const px=x=>x-(B[0]-1)/2,pz=y=>y-(B[1]-1)/2;
 const groot=i=>stand.letters==='hoofd'||(stand.letters==='beide'&&i%2===0); // puzzel 7 (index 6) hoofdletters, 6 en 8 klein
 const letter=l=>groot(nr)?l.toUpperCase():l;
@@ -245,7 +259,7 @@ function zetSpullen(){
     else if(/[a-z]/.test(v)){const o=blok(letter(v),P.woord.indexOf(v));o.l=v;o.position.set(px(x),.42,pz(y));o.basis=.42;wereld.add(o);letters.push(o)}}))}
 function doelbalk(){$('doel').innerHTML=(P.woord?IC[P.woord]:IC.bot)+(P.woord?[...P.woord].map((l,i)=>`<b>${i<P.toon?letter(l):''}</b>`).join(''):'')}
 function open(i,route){
-  nr=i;P=PUZZELS[i];beurt++;bezig=false;feest=0;prog=route||[];sel=laatst=-1;mislukt=0;B=[P.k[0].length,P.k.length];tweens=[];
+  nr=i;P=PUZZELS[i];beurt++;bezig=false;feest=0;prog=route||[];sel=laatst=-1;mislukt=0;lampje();B=[P.k[0].length,P.k.length];tweens=[];
   $('kaart').hidden=$('klaar').hidden=true;$('spel').className='';$('cijfers').hidden=!P.cijfers;
   if(D3){while(wereld.children.length)wereld.remove(wereld.children[0]);letters=[];bot=null;
     P.k.forEach((r,y)=>[...r].forEach((v,x)=>{if(v==='.')return;
@@ -254,7 +268,7 @@ function open(i,route){
       if(v==='T')wereld.add(boom(px(x),pz(y)))}));
     for(const [x,z] of [[-B[0]/2-1.3,-B[1]/2-.9],[B[0]/2+1.4,-B[1]/2-1.4]]){const e=new THREE.Mesh(new THREE.CylinderGeometry(.6,.7,.3,20),mat('#f3dfa6'));e.position.set(x,-.32,z);wereld.add(e);const b=boom(x,z,.9);b.position.y=-.2;wereld.add(b)}
     zetSpullen();hond.scale.setScalar(.46);hondThuis();kader()}
-  wolkTot=P.woord?0:tijd+4;doelbalk();strook();if(P.wijs&&!stand.klaar.includes(i))setTimeout(wijs,700,beurt);else handWeg()}
+  wolkTot=P.woord?0:tijd+4;doelbalk();strook();if(P.wijs&&!stand.klaar.includes(i))setTimeout(b=>{les=true;wijs(b)},700,beurt);else handWeg()}
 function strook(loopt=-1,rest){
   $('strook').style.setProperty('--n',P.max>7?Math.ceil(P.max/2):P.max);
   $('strook').innerHTML=Array.from({length:P.max},(_,i)=>{const s=prog[i];
@@ -271,15 +285,18 @@ function legCijfer(n){if(bezig||!prog.length)return;wek();const i=laatst>=0?laat
 function wis(){if(bezig||!prog.length)return;wek();const i=laatst>=0?laatst:sel>=0?sel:prog.length-1;prog.splice(i,1);laatst=-1;sel=i<prog.length?i:-1;toon(380,0,.12,240);strook();naTik()}
 
 /* ---------- hint: een handje wijst de eerstvolgende goede knop aan ---------- */
-let wijst=false;
-const handWeg=()=>{wijst=false;$('hand').hidden=true};
+// het lampje komt pas na drie foute pogingen, wijst een enkele stap aan en is dan weer weg
+let wijst=false,les=false;
+function lampje(){const weg=mislukt<3||!stand.hulp;$('hint').hidden=weg;$('doen').className=weg?'zonder':''}
+
+const handWeg=()=>{wijst=les=false;$('hand').hidden=true};
 function wijs(b){if((b&&b!==beurt)||bezig||!$('kaart').hidden)return;wijst=true;let e;
   if(reken(P,prog).goed)e=$('start');
   else{const i=P.opl.findIndex(([d,n],j)=>prog[j]?.d!==d||prog[j].n!==n);
     if(i<0){sel=P.opl.length;laatst=-1;strook();e=$('wis')}
     else{const [d,n]=P.opl[i];if(prog[i]?.d===d){sel=i;laatst=-1;e=document.querySelector(`[data-n="${n}"]`)}else{sel=i<prog.length?i:-1;laatst=-1;e=document.querySelector(`[data-d="${d}"]`)}strook()}}
   const r=e.getBoundingClientRect();$('hand').hidden=false;$('hand').style.transform=`translate(${Math.min(innerWidth-60,r.left+r.width/2-20)}px,${Math.min(innerHeight-62,r.top+r.height*.45)}px)`}
-function naTik(){if(wijst&&P.wijs)wijs();else handWeg()}
+function naTik(){if(wijst&&les)wijs();else handWeg()}
 
 /* ---------- route lopen ---------- */
 const naar=(o,x,y,z,d,hoog=0)=>{const a=o.position.clone();return tween(d,t=>o.position.set(a.x+(x-a.x)*t,a.y+(y-a.y)*t+Math.sin(t*Math.PI)*hoog,a.z+(z-a.z)*t))};
@@ -303,7 +320,7 @@ async function loop(){
   if(fout<0){await draai(1);await tween(.7,t=>hond.kop.rotation.y=Math.sin(t*16)*.4*(1-t));if(weg())return}
   hondThuis();zetSpullen();doelbalk();hond.position.y=.8;await naar(hond,hond.position.x,0,hond.position.z,.25);if(weg())return;
   if(fout>=0){spetters({x:hond.position.x,y:.5,z:hond.position.z},['#ffffff'],vak(P,...[uit[uit.length-1].x,uit[uit.length-1].y])==='.'?12:0,1);await tween(.5,t=>hond.rotation.z=Math.sin(t*30)*.18*(1-t));if(weg())return}
-  bezig=false;sel=fout;$('spel').className='';strook();if(mislukt>=3){schud($('hint'));mislukt=0}}
+  bezig=false;sel=fout;$('spel').className='';strook();lampje();if(mislukt===3)schud($('hint'))}
 async function gewonnen(b){
   strook();await draai(1);if(b!==beurt)return;feest=1;[523,659,784,659,1047].forEach((f,i)=>toon(f,i*.13,.22));woef(.8);
   spetters({x:hond.position.x,y:1,z:hond.position.z},['#e2a02f','#f0b3ad','#8f2340','#1d5558','#ffffff'],50,3);
@@ -330,7 +347,9 @@ function lus(t){
     for(const o of letters)if(!o.weg)o.position.y=o.basis+Math.sin(tijd*2.5+o.position.x)*.04;
     scene.zee.offset.x=Math.sin(tijd*.4)*.15;
     const w=$('wolk');w.hidden=tijd>wolkTot;if(!w.hidden){const v=new THREE.Vector3(hond.position.x,1,hond.position.z).project(cam);w.style.left=(v.x+1)/2*veld.clientWidth+'px';w.style.top=(1-v.y)/2*veld.clientHeight+'px'}
-    R.render(scene,cam)}
+    if(!bezig&&(blafT-=dt)<0){blafT=14+Math.random()*14;woef()}
+    {const w=$('wraf'),b=tijd-wrafVan;w.hidden=!(b>0&&b<.8);if(!w.hidden){const v=new THREE.Vector3(hond.position.x,1.05,hond.position.z).project(cam),q=veld.getBoundingClientRect();w.style.transform=`translate(${Math.max(6,Math.min(q.right-90,q.left+(v.x+1)/2*q.width+16))}px,${Math.max(q.top+68,q.top+(1-v.y)/2*q.height-40)}px)`}}
+    R.render(scene,cam)}else $('wraf').hidden=true;
   requestAnimationFrame(lus)}
 
 /* ---------- bediening ---------- */
@@ -338,16 +357,18 @@ $('pijlen').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-d
 $('cijfers').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-n]');if(b)legCijfer(+b.dataset.n)});
 for(const [i,k,f] of [['pijlen','d',legPijl],['cijfers','n',legCijfer]])$(i).addEventListener('click',e=>{if(e.detail===0){const b=e.target.closest('button');if(b)f(+b.dataset[k])}});
 $('strook').onclick=e=>{const b=e.target.closest('[data-i]');if(!b||bezig)return;const i=+b.dataset.i;sel=sel===i?-1:i;laatst=-1;toon(600,0,.05);strook();handWeg()};
-$('start').onclick=loop;$('wis').onclick=wis;$('hint').onclick=()=>{wek();toon(700,0,.1,900);wijs()};
+$('start').onclick=loop;$('wis').onclick=wis;$('hint').onclick=()=>{wek();toon(700,0,.1,900);les=false;wijs();mislukt=0;lampje()};
+veld.addEventListener('pointerdown',e=>{if(!D3||e.target.closest('button'))return;const v=new THREE.Vector3(hond.position.x,.6,hond.position.z).project(cam),b=veld.getBoundingClientRect();if(Math.hypot(b.left+(v.x+1)/2*b.width-e.clientX,b.top+(1-v.y)/2*b.height-e.clientY)<60){wek();woef()}});
 $('thuis').onclick=$('kaartknop').onclick=kaart;$('verder').onclick=()=>open(nr+1);
 $('stenen').onclick=e=>{const b=e.target.closest('[data-p]');if(b&&!b.disabled){wek();woef();open(+b.dataset.p)}};
 addEventListener('keydown',e=>{if(!$('kaart').hidden||!$('klaar').hidden||$('menu').open)return;const d=['ArrowRight','ArrowDown','ArrowLeft','ArrowUp'].indexOf(e.key);
   if(d>=0){e.preventDefault();legPijl(d)}else if(P.cijfers&&/^[1-5]$/.test(e.key))legCijfer(+e.key);else if(e.key==='Backspace')wis();else if(e.key==='Enter'&&!e.target.closest('button'))loop()});
 addEventListener('contextmenu',e=>e.preventDefault());addEventListener('resize',handWeg);
-const menu=()=>{for(const b of $('kiespijl').children)b.setAttribute('aria-pressed',!!b.dataset.v===!!stand.cijfers);for(const b of $('kiesgeluid').children)b.setAttribute('aria-pressed',(b.dataset.v==='1')===stand.geluid)};
+const menu=()=>{for(const b of $('kiespijl').children)b.setAttribute('aria-pressed',!!b.dataset.v===!!stand.cijfers);for(const b of $('kieshulp').children)b.setAttribute('aria-pressed',!!b.dataset.v===!!stand.hulp);for(const b of $('kiesgeluid').children)b.setAttribute('aria-pressed',(b.dataset.v==='1')===stand.geluid)};
 let zeker=0;
 $('ouder').onclick=()=>{menu();zeker=0;$('opnieuw').textContent='Opnieuw beginnen';$('menu').showModal()};
 $('kiespijl').onclick=e=>{if(e.target.dataset.v!==undefined){stand.cijfers=!!e.target.dataset.v;bewaar();stel();menu()}};
+$('kieshulp').onclick=e=>{if(e.target.dataset.v!==undefined){stand.hulp=!!e.target.dataset.v;bewaar();menu()}};
 $('kiesgeluid').onclick=e=>{if(e.target.dataset.v){stand.geluid=e.target.dataset.v==='1';bewaar();menu()}};
 $('open').onclick=()=>{stand.open=true;bewaar();kaart();$('menu').close()};
 $('opnieuw').onclick=e=>{if(!zeker++){e.target.textContent='Sterren wissen? Tik nog eens';return}stand.klaar=[];stand.open=false;bewaar();kaart();$('menu').close()};

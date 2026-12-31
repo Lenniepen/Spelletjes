@@ -4,7 +4,7 @@ Kleine browserspelletjes voor telefoon, tablet en pc. Geen installatie en geen a
 
 | Spel | Wat oefen je? |
 | --- | --- |
-| Wraffies dag | Tellen, sommetjes, kleuren, vormen, letters, tandenpoetsen en op tijd naar de wc gaan |
+| Wraffies dag | Tellen, sommetjes, kleuren, vormen, letters, tandenpoetsen op tijd naar de wc en genoeg eten en drinken |
 | Pijlenroute | Vooruitdenken, letters en eerste stappen in programmeren |
 | Brokkenjacht | Reageren en je weg vinden in een doolhof |
 

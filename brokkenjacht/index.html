@@ -64,7 +64,7 @@ const afstand=(X,Y)=>{const d={[Y*W+X]:0},q=[[X,Y]];for(const [a,b] of q)for(con
 const STREEP=['#e2a02f','#f0b3ad','#8f2340','#1d5558','#d9dcdc','#6d6670'];
 const VLOER=['#17494d','#3b2f5c','#1f4f34','#5a2a3c','#243b66','#3d3833'],MUUR=[['#b93a55','#e0708a'],['#d98a2b','#ffc163'],['#c2553a','#f09070'],['#2b8a8a','#6cc7c2'],['#d9648a','#f7b0c4'],['#7a9c3a','#bcd672']];
 const LIJN='#40131f',KATTEN=['#f28a35','#a596e0','#f3efe6'];
-let T=24,vloer,eten,over,punten=0,record=0,gepakt=0,levens=3,ronde=1,jagen=false,rustig=false,staat='menu',klok=0,bang=0,reeks=0,hond,katten=[],tekstjes=[],tijd=0,vorig=0,aan=true,ac;
+let blafT=8,T=24,vloer,eten,over,punten=0,record=0,gepakt=0,levens=3,ronde=1,jagen=false,rustig=false,staat='menu',klok=0,bang=0,reeks=0,hond,katten=[],tekstjes=[],tijd=0,vorig=0,aan=true,ac;
 try{record=+localStorage.getItem('brokkenjacht')||0}catch(e){}
 
 /* ---------- tekenen ---------- */
@@ -139,7 +139,16 @@ function maat(){
 
 /* ---------- geluid ---------- */
 function toon(f,t=0,d=.08,naar=f,v=.05,soort='triangle'){if(!aan||!ac)return;const o=ac.createOscillator(),k=ac.createGain(),s=ac.currentTime+t;o.type=soort;o.frequency.setValueAtTime(f,s);o.frequency.exponentialRampToValueAtTime(naar,s+d);k.gain.setValueAtTime(v,s);k.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(k).connect(ac.destination);o.start(s);o.stop(s+d+.02)}
-const woef=(t=0)=>{toon(430,t,.11,150,.09,'sawtooth');toon(430,t+.17,.12,140,.09,'sawtooth')};
+function woef(t=0){
+  if(!aan||!ac)return;const n=Math.random()<.45?1:2,h=.92+Math.random()*.16;
+  for(let i=0;i<n;i++){const s=ac.currentTime+t+i*.3,o=ac.createOscillator(),uit=ac.createGain();o.type='sawtooth';
+    o.frequency.setValueAtTime(170*h,s);o.frequency.linearRampToValueAtTime(410*h,s+.07);o.frequency.exponentialRampToValueAtTime(165*h,s+.23);
+    uit.gain.setValueAtTime(.0001,s);uit.gain.linearRampToValueAtTime(.55,s+.05);uit.gain.setValueAtTime(.55,s+.11);uit.gain.exponentialRampToValueAtTime(.001,s+.25);uit.connect(ac.destination);
+    for(const [a,b,c,q,v] of [[380,950,520,3,.55],[900,1500,1000,5,.4],[2300,2700,2300,6,.12]]){const f=ac.createBiquadFilter(),g=ac.createGain();f.type='bandpass';f.Q.value=q;f.frequency.setValueAtTime(a,s);f.frequency.linearRampToValueAtTime(b,s+.09);f.frequency.linearRampToValueAtTime(c,s+.24);g.gain.value=v;o.connect(f).connect(g).connect(uit)}
+    const l=Math.floor(ac.sampleRate*.32),b=ac.createBuffer(1,l,ac.sampleRate),k=b.getChannelData(0);for(let j=0;j<l;j++)k[j]=Math.random()*2-1;
+    const r=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();r.buffer=b;f.type='bandpass';f.Q.value=.8;f.frequency.setValueAtTime(900,s);f.frequency.linearRampToValueAtTime(3800,s+.2);
+    g.gain.setValueAtTime(.0001,s);g.gain.linearRampToValueAtTime(.14,s+.03);g.gain.linearRampToValueAtTime(.05,s+.13);g.gain.linearRampToValueAtTime(.1,s+.2);g.gain.exponentialRampToValueAtTime(.001,s+.31);r.connect(f).connect(g).connect(ac.destination);
+    o.start(s);o.stop(s+.27);r.start(s)}}
 const miauw=()=>{toon(520,0,.14,880,.06,'sawtooth');toon(880,.14,.26,380,.06,'sawtooth')};
 
 /* ---------- spel ---------- */
@@ -164,7 +173,7 @@ function beweeg(e,r,kiesRichting,aankomst){
     if(e.p>.9999){e.x=mod(e.x+D[e.dir][0]);e.y+=D[e.dir][1];e.p=0;if(aankomst(e))return}}}
 function hondRichting(h){const kan=d=>d>=0&&vrij(h.x+D[d][0],h.y+D[d][1]);return kan(h.want)?h.want:kan(h.dir)?h.dir:-1}
 function eet(h){const w=eten[h.y][h.x];if(!w)return false;eten[h.y][h.x]=0;over--;punten+=w>1?50:10;h.bek=1;
-  if(w>1){woef();reeks=0;bang=6;tekst('Woef!',h.x,h.y)}
+  if(w>1){woef();reeks=0;bang=6;tekst('Wraf!',h.x,h.y)}
   else toon(over%2?330:415,0,.07);
   balk();if(!over){staat='gewonnen';klok=2.8;[523,659,784,1047].forEach((f,i)=>toon(f,i*.14,.2));woef(.7);return true}return false}
 const tekst=(t,x,y)=>tekstjes.push({t,x,y,l:1});
@@ -191,6 +200,7 @@ function stap(dt){
   if(staat==='gewonnen'){if((klok-=dt)<=0){ronde++;vul();tuin();opstelling();balk()}return}
   if(staat==='geraakt'){if((klok-=dt)<=0){if(levens>0)opstelling();else{staat='menu';menu('Goed gespeeld!',`Je haalde ${punten} punten. Je record is ${record}.`)}}return}
   if(staat!=='speel')return;
+  if((blafT-=dt)<0){blafT=9+rnd(10);woef();tekst('Wraf!',hond.x,hond.y)}
   bang=Math.max(0,bang-dt);
   beweeg(hond,dt*((rustig?4.2:5.2)+(bang>0&&!jagen?1.8:0)),hondRichting,eet);if(staat!=='speel')return;
   const basis=jagen?(bang>0?2.3:Math.min(4.6,3+ronde*.2)):Math.min(4.6,2.9+ronde*.15);
