@@ -2,7 +2,7 @@
 <html lang="nl"><head><meta charset="utf-8">
 <title>Wraffies pijlenroute</title>
 <link rel="icon" href="../img/icoon-192.png"><link rel="apple-touch-icon" href="../img/icoon-192.png">
-<meta name="claude:search" content="Wraffies pijlenroute is a wordless 3D puzzle game for children of about four to seven, similar to simple robot-coding toys. The child lays a row of arrows, some with a number, and a plush dog walks that route over cushion islands in the sea to reach a bone or to collect letters in the right order. Eight puzzles, touch controls, hints, no way to lose.">
+<meta name="claude:search" content="Wraffies pijlenroute is a wordless 3D puzzle game for children of about four to seven, similar to simple robot-coding toys. The child lays a row of arrows and a plush dog walks that route over cushion islands in the sea to reach a bone or to collect letters in the right order. Eight puzzles, touch controls, hints, no way to lose.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@700&display=swap">
 <style>
@@ -31,8 +31,8 @@ svg{display:block}
 #wolk::after{content:"";position:absolute;left:-4px;bottom:-10px;width:12px;height:12px;border:3px solid #40131f;border-radius:50%;background:#fff}
 @keyframes plop{40%{transform:scale(1.35)}}
 #paneel{padding:8px 10px 12px;display:grid;gap:8px;justify-items:center}
-#strook{display:flex;gap:5px;justify-content:center;width:100%;max-width:520px;background:#8f2340;border:3px solid #40131f;border-radius:18px;padding:6px}
-#strook button,#strook i{flex:0 1 54px;aspect-ratio:1/1.12;min-width:0;min-height:0;border-radius:12px}
+#strook{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;width:100%;max-width:520px;background:#8f2340;border:3px solid #40131f;border-radius:18px;padding:6px}
+#strook button,#strook i{flex:0 0 min(54px,calc((100% - (var(--n) - 1)*5px)/var(--n) - .1px));aspect-ratio:1/1.12;min-width:0;min-height:0;border-radius:12px}
 #strook i{border:3px dashed #d98a9d}
 #strook i.nu{border-color:#ffc94d;background:#ffc94d44}
 #strook button{align-content:center;gap:0;font-size:clamp(14px,4.4vw,19px);line-height:1;position:relative}
@@ -85,6 +85,10 @@ svg{display:block}
 #stenen svg{position:absolute;right:-8px;top:-10px;width:40%}
 @keyframes deint{50%{transform:translateY(-6px)}}
 #ouder{font-size:15px;padding:0 14px;background:#ffffffe6;border-width:2px}
+.letters{display:flex;border:3px solid #40131f;border-radius:18px;overflow:hidden;background:#fff;flex:none}
+.letters button{border:0;border-radius:0;font-size:26px;line-height:1;min-width:62px;min-height:50px;padding:0 12px;color:#40131f}
+.letters button+button{border-left:3px solid #40131f}
+.letters button[aria-pressed=true]{background:#ffc94d}
 #klaar{background:#40131fa8}
 #klaar div{display:flex;gap:18px}
 #klaar button{width:104px;height:104px;border-radius:30px}
@@ -101,10 +105,10 @@ dialog .rij{display:flex;gap:6px;flex-wrap:wrap}
 dialog button{padding:0 14px;font-size:16px;border-width:2px}
 dialog button[aria-pressed=true]{background:#ffc94d}
 </style>
-<div id="kaart" class="laag"><a href="../" aria-label="Alle spelletjes" style="position:absolute;left:12px;top:12px;width:52px;height:52px;border:3px solid #40131f;border-radius:16px;background:#fff;display:grid;place-items:center"><svg viewBox="0 0 40 40" width="30" aria-hidden="true"><g fill="#e9a83a" stroke="#40131f" stroke-width="3"><rect x="4" y="4" width="13" height="13" rx="3"/><rect x="23" y="4" width="13" height="13" rx="3"/><rect x="4" y="23" width="13" height="13" rx="3"/><rect x="23" y="23" width="13" height="13" rx="3"/></g></svg></a><svg id="kop" viewBox="-62 -46 124 100" aria-hidden="true"></svg><h1>Wraffies pijlenroute</h1><div id="stenen"></div><button id="ouder">Voor ouders</button></div>
+<div id="kaart" class="laag"><a href="../" aria-label="Alle spelletjes" style="position:absolute;left:12px;top:12px;width:52px;height:52px;border:3px solid #40131f;border-radius:16px;background:#fff;display:grid;place-items:center"><svg viewBox="0 0 40 40" width="30" aria-hidden="true"><g fill="#e9a83a" stroke="#40131f" stroke-width="3"><rect x="4" y="4" width="13" height="13" rx="3"/><rect x="23" y="4" width="13" height="13" rx="3"/><rect x="4" y="23" width="13" height="13" rx="3"/><rect x="23" y="23" width="13" height="13" rx="3"/></g></svg></a><svg id="kop" viewBox="-62 -46 124 100" aria-hidden="true"></svg><h1>Wraffies pijlenroute</h1><div id="stenen"></div><div class="letters" role="group" aria-label="Letters"><button data-l="klein" aria-label="Kleine letters">a</button><button data-l="hoofd" aria-label="Hoofdletters">A</button><button data-l="beide" aria-label="Om en om">a A</button></div><button id="ouder">Voor ouders</button></div>
 <div id="klaar" class="laag" hidden><div id="beeld" style="display:block"></div><div><button id="kaartknop" aria-label="Naar de kaart"></button><button id="verder" aria-label="Volgende puzzel"></button></div></div>
 <dialog id="menu"><h2>Voor ouders</h2>
-<p>Letters</p><div class="rij" id="kiesletters"><button data-v="beide">Om en om</button><button data-v="klein">Klein</button><button data-v="hoofd">Hoofdletters</button></div>
+<p>Pijlen</p><div class="rij" id="kiespijl"><button data-v="">Elke stap een pijl</button><button data-v="1">Pijl met cijfer (moeilijker)</button></div>
 <p>Geluid</p><div class="rij" id="kiesgeluid"><button data-v="1">Aan</button><button data-v="0">Uit</button></div>
 <p>Puzzels</p><div class="rij"><button id="open">Alles openzetten</button><button id="opnieuw">Opnieuw beginnen</button></div>
 <p><button id="dicht">Sluiten</button></p></dialog>
@@ -137,7 +141,7 @@ $('cijfers').innerHTML=[1,2,3,4,5].map(n=>`<button data-n="${n}">${n}</button>`)
 // # kussen, . water, S start, B bot, T boom, kleine letter = letterblok
 // max = aantal vakjes, opl = een goede oplossing als [richting, aantal] (0 rechts, 1 omlaag, 2 links, 3 omhoog)
 // toon = hoeveel letters al grijs in de vakjes staan
-const PUZZELS=[
+const BASIS=[
 {k:['S#B'],max:3,opl:[[0,1],[0,1]],wijs:true},
 {k:['##B','S..'],max:4,opl:[[3,1],[0,1],[0,1]]},
 {k:['S#.B','.#T#','.###'],max:7,opl:[[0,1],[1,1],[1,1],[0,1],[0,1],[3,1],[3,1]]},
@@ -163,13 +167,22 @@ function reken(P,prog){
   return {uit,goed:false,fout:-1}}
 
 /* ---------- bewaren en geluid ---------- */
-let stand={klaar:[],open:false,letters:'beide',geluid:true};
+let stand={klaar:[],open:false,letters:'beide',geluid:true,cijfers:false};
 try{Object.assign(stand,JSON.parse(localStorage.getItem('wraffie-route')||'{}'))}catch(e){}
 const bewaar=()=>{try{localStorage.setItem('wraffie-route',JSON.stringify(stand))}catch(e){}};
 let ac;const wek=()=>{try{ac??=new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}};
 function toon(f,t=0,d=.12,naar=f,v=.07,soort='triangle'){if(!stand.geluid||!ac)return;const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+t;o.type=soort;o.frequency.setValueAtTime(f,s);o.frequency.exponentialRampToValueAtTime(naar,s+d);g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d+.02)}
 const woef=(t=0)=>{toon(430,t,.11,150,.09,'sawtooth');toon(430,t+.17,.12,140,.09,'sawtooth')};
 function plons(){if(!stand.geluid||!ac)return;const n=ac.sampleRate*.5,b=ac.createBuffer(1,n,ac.sampleRate),k=b.getChannelData(0);for(let i=0;i<n;i++)k[i]=(Math.random()*2-1)*(1-i/n)**2;const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=b;f.type='lowpass';f.frequency.value=900;g.gain.value=.3;s.connect(f).connect(g).connect(ac.destination);s.start()}
+
+// keuze voor hoofd- of kleine letters, geldt voor alle spelletjes samen
+try{stand.letters=localStorage.getItem('spelletjes-letters')||'beide'}catch(e){}
+const letterknoppen=()=>{for(const b of document.querySelectorAll('[data-l]'))b.setAttribute('aria-pressed',b.dataset.l===stand.letters)};letterknoppen();
+document.querySelector('.letters').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;stand.letters=b.dataset.l;try{localStorage.setItem('spelletjes-letters',stand.letters)}catch(e){}letterknoppen()};
+// gewoon: elke stap is een eigen pijl, met twee vakjes extra. Moeilijker: pijlen met een cijfer erbij
+let PUZZELS;
+const stel=()=>PUZZELS=BASIS.map(P=>{if(!P.cijfers||stand.cijfers)return P;const opl=P.opl.flatMap(([d,n])=>Array(n).fill([d,1]));return {...P,opl,cijfers:false,wijs:false,max:opl.length+2}});
+stel();
 
 /* ---------- 3D ---------- */
 const veld=$('veld');let R,scene,cam,wereld,hond,D3=!!window.THREE,tijd=0,vorig=0;
@@ -243,6 +256,7 @@ function open(i,route){
     zetSpullen();hond.scale.setScalar(.46);hondThuis();kader()}
   wolkTot=P.woord?0:tijd+4;doelbalk();strook();if(P.wijs&&!stand.klaar.includes(i))setTimeout(wijs,700,beurt);else handWeg()}
 function strook(loopt=-1,rest){
+  $('strook').style.setProperty('--n',P.max>7?Math.ceil(P.max/2):P.max);
   $('strook').innerHTML=Array.from({length:P.max},(_,i)=>{const s=prog[i];
     return s?`<button data-i="${i}" class="${i===sel?'kies':''} ${i===loopt?'loopt':''}" aria-label="Stap ${i+1}: ${NAAM[s.d]} ${s.n}">${pijl(s.d)}${P.cijfers?i===loopt?rest:s.n:''}</button>`:`<i class="${sel<0&&i===prog.length?'nu':''}"></i>`}).join('')}
 const schud=e=>{e.classList.remove('nee');void e.offsetWidth;e.classList.add('nee')};
@@ -330,10 +344,10 @@ $('stenen').onclick=e=>{const b=e.target.closest('[data-p]');if(b&&!b.disabled){
 addEventListener('keydown',e=>{if(!$('kaart').hidden||!$('klaar').hidden||$('menu').open)return;const d=['ArrowRight','ArrowDown','ArrowLeft','ArrowUp'].indexOf(e.key);
   if(d>=0){e.preventDefault();legPijl(d)}else if(P.cijfers&&/^[1-5]$/.test(e.key))legCijfer(+e.key);else if(e.key==='Backspace')wis();else if(e.key==='Enter'&&!e.target.closest('button'))loop()});
 addEventListener('contextmenu',e=>e.preventDefault());addEventListener('resize',handWeg);
-const menu=()=>{for(const b of $('kiesletters').children)b.setAttribute('aria-pressed',b.dataset.v===stand.letters);for(const b of $('kiesgeluid').children)b.setAttribute('aria-pressed',(b.dataset.v==='1')===stand.geluid)};
+const menu=()=>{for(const b of $('kiespijl').children)b.setAttribute('aria-pressed',!!b.dataset.v===!!stand.cijfers);for(const b of $('kiesgeluid').children)b.setAttribute('aria-pressed',(b.dataset.v==='1')===stand.geluid)};
 let zeker=0;
 $('ouder').onclick=()=>{menu();zeker=0;$('opnieuw').textContent='Opnieuw beginnen';$('menu').showModal()};
-$('kiesletters').onclick=e=>{if(e.target.dataset.v){stand.letters=e.target.dataset.v;bewaar();menu()}};
+$('kiespijl').onclick=e=>{if(e.target.dataset.v!==undefined){stand.cijfers=!!e.target.dataset.v;bewaar();stel();menu()}};
 $('kiesgeluid').onclick=e=>{if(e.target.dataset.v){stand.geluid=e.target.dataset.v==='1';bewaar();menu()}};
 $('open').onclick=()=>{stand.open=true;bewaar();kaart();$('menu').close()};
 $('opnieuw').onclick=e=>{if(!zeker++){e.target.textContent='Sterren wissen? Tik nog eens';return}stand.klaar=[];stand.open=false;bewaar();kaart();$('menu').close()};

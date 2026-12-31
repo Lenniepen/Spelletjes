@@ -2,7 +2,7 @@
 <html lang="nl"><head><meta charset="utf-8">
 <title>Wraffies dag</title>
 <link rel="icon" href="../img/icoon-192.png"><link rel="apple-touch-icon" href="../img/icoon-192.png">
-<meta name="claude:search" content="Wraffies dag is a wordless 3D game for children of about four to seven. A plush dog spends a day in the garden, park, beach and forest, collecting numbers, colours and letters. Now and then the dog has to pee and starts to wiggle: pausing for the toilet in time makes it faster, waiting too long means a puddle and starting that part again. Ends calmly at bedtime.">
+<meta name="claude:search" content="Wraffies dag is a wordless 3D game for children of about four to seven. A plush dog spends a day in the garden, park, beach and forest, counting, matching colours, shapes, sizes and patterns, solving small sums, spelling words, catching butterflies and digging for bones; the games change every day. Now and then the dog has to pee and starts to wiggle: pausing for the toilet in time makes it faster, waiting too long means a puddle and starting that part again. Ends calmly at bedtime.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@700&display=swap">
 <style>
@@ -25,6 +25,8 @@ svg{display:block}
 #doel>svg{width:40px;height:36px;flex:none}
 #doel b{flex:none;width:min(36px,(100vw - 196px)/6);height:40px;border:3px dashed #a99;border-radius:10px;display:grid;place-items:center;font-size:24px;line-height:1;color:#c9bfc1}
 #doel b svg{width:26px;height:26px;opacity:.35}
+#doel .klein{display:flex;gap:3px}#doel .klein svg{width:27px;height:27px}
+#doel .som{font-size:25px;line-height:1;text-align:center;padding:0 6px}#doel .som small{display:block;font-size:13px;letter-spacing:1px;color:#8f2340;margin-top:3px}
 #doel b.vol{border:3px solid #40131f;background:#ffc94d;color:#40131f;animation:plop .35s}
 #doel b.vol svg{opacity:1}
 @keyframes plop{40%{transform:scale(1.35)}}
@@ -48,6 +50,10 @@ svg{display:block}
 #speel{width:116px;height:116px;border-radius:38px;background:#3f9a52;border-width:4px}
 #speel svg{width:64px}
 #ouder{font-size:15px;padding:0 14px;border-width:2px;margin-bottom:8px}
+.letters{display:flex;border:3px solid #40131f;border-radius:18px;overflow:hidden;background:#fff;flex:none}
+.letters button{border:0;border-radius:0;font-size:26px;line-height:1;min-width:62px;min-height:50px;padding:0 12px;color:#40131f}
+.letters button+button{border-left:3px solid #40131f}
+.letters button[aria-pressed=true]{background:#ffc94d}
 #dagbalk{background:#e9a83a}
 .dag{display:flex;gap:clamp(6px,2.5vw,16px)}
 .dag span{width:clamp(48px,15vw,88px);aspect-ratio:1;border:3px dashed #40131f66;border-radius:30%;display:grid;place-items:center}
@@ -68,6 +74,15 @@ svg{display:block}
 #stappen .weg{visibility:hidden}
 .nee{animation:nee .35s!important}
 @keyframes nee{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+#opruim{background:#b9c4c6;touch-action:none}
+#vloer{width:min(88vw,66vh)}
+#dweil{position:fixed;left:0;top:0;width:110px;pointer-events:none;margin:-96px 0 0 -55px}
+#bad{width:min(80vw,54vh);display:grid;gap:18px}
+#balkje{height:26px;border:3px solid #40131f;border-radius:14px;background:#fff;overflow:hidden}
+#balkje i{display:block;height:100%;width:0;background:#7cc4f2}
+#tanden{background:#f0c4b4;touch-action:none}
+#mond{width:min(92vw,68vh);max-height:86vh}
+#borstel{position:fixed;left:0;top:0;width:150px;pointer-events:none;margin:-22px 0 0 -26px}
 #einde{background:#1c2350ee}
 #einde>svg{width:min(38vw,22vh)}
 #druppels{display:flex;gap:10px;min-height:52px}
@@ -88,14 +103,15 @@ dialog button[aria-pressed=true]{background:#ffc94d}
 <div id="hud" hidden><button id="thuis" aria-label="Stoppen"></button><div id="doel"></div><div id="blaas" aria-hidden="true"></div>
 <div id="keuze" hidden><button id="naarwc" aria-label="Naar de wc"></button><button id="doorspelen" aria-label="Verder spelen"></button></div><div id="wolk" hidden></div></div>
 <div id="hand" hidden></div>
-<div id="kaart" class="laag"><a href="../" aria-label="Alle spelletjes" style="position:absolute;left:12px;top:12px;width:52px;height:52px;border:3px solid #40131f;border-radius:16px;background:#fff;display:grid;place-items:center"><svg viewBox="0 0 40 40" width="30" aria-hidden="true"><g fill="#e9a83a" stroke="#40131f" stroke-width="3"><rect x="4" y="4" width="13" height="13" rx="3"/><rect x="23" y="4" width="13" height="13" rx="3"/><rect x="4" y="23" width="13" height="13" rx="3"/><rect x="23" y="23" width="13" height="13" rx="3"/></g></svg></a><h1>Wraffies dag</h1><button id="speel" aria-label="Spelen"></button><button id="ouder">Voor ouders</button></div>
+<div id="kaart" class="laag"><a href="../" aria-label="Alle spelletjes" style="position:absolute;left:12px;top:12px;width:52px;height:52px;border:3px solid #40131f;border-radius:16px;background:#fff;display:grid;place-items:center"><svg viewBox="0 0 40 40" width="30" aria-hidden="true"><g fill="#e9a83a" stroke="#40131f" stroke-width="3"><rect x="4" y="4" width="13" height="13" rx="3"/><rect x="23" y="4" width="13" height="13" rx="3"/><rect x="4" y="23" width="13" height="13" rx="3"/><rect x="23" y="23" width="13" height="13" rx="3"/></g></svg></a><h1>Wraffies dag</h1><button id="speel" aria-label="Spelen"></button><div class="letters" role="group" aria-label="Letters"><button data-l="klein" aria-label="Kleine letters">a</button><button data-l="hoofd" aria-label="Hoofdletters">A</button><button data-l="beide" aria-label="Om en om">a A</button></div><button id="ouder">Voor ouders</button></div>
 <div id="dagbalk" class="laag" hidden><div class="dag"></div></div>
 <div id="wc" class="laag" hidden><svg id="wcbeeld" viewBox="-70 -50 140 130" aria-hidden="true"></svg><div id="vakjes"></div><div id="stappen"></div></div>
+<div id="opruim" class="laag" hidden><svg id="vloer" viewBox="0 0 200 200" aria-label="Dweil de plas op"></svg><div id="bad" hidden><svg viewBox="-80 -60 160 150" aria-hidden="true"></svg><div id="balkje"><i></i></div></div><div id="dweil"></div></div>
+<div id="tanden" class="laag" hidden><svg id="mond" viewBox="-70 -52 140 124" aria-label="Poets alle tanden schoon"></svg><div id="borstel"></div></div>
 <div id="einde" class="laag" hidden><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M27 4A17 17 0 1 0 36 28A14 14 0 0 1 27 4Z" fill="#ffe7a3"/></svg><div id="druppels"></div><div class="dag"></div><div><button id="stop" aria-label="Naar het begin"></button><button id="nogeens" aria-label="Nog een dag"></button></div></div>
 <dialog id="menu"><h2>Voor ouders</h2>
-<p>Wraffie moet tijdens het spelen soms plassen. Op tijd gaan maakt hem sneller. Te lang wachten geeft een plasje, en dan begint dat stukje van de dag opnieuw.</p>
+<p>Wraffie moet tijdens het spelen soms plassen. Op tijd gaan maakt hem sneller. Te lang wachten geeft een plasje. Dan moet hij eerst dweilen en in bad, en begint dat stukje van de dag opnieuw.</p>
 <p>Hoe snel moet hij plassen?</p><div class="rij" data-k="tempo"><button data-v="44">Rustig</button><button data-v="30">Gewoon</button><button data-v="22">Vlug</button></div>
-<p>Letters</p><div class="rij" data-k="letters"><button data-v="klein">Klein</button><button data-v="hoofd">Hoofdletters</button></div>
 <p>Geluid</p><div class="rij" data-k="geluid"><button data-v="1">Aan</button><button data-v="">Uit</button></div>
 <p><button id="dicht">Sluiten</button></p></dialog>
 <script src="../lib/three.min.js"></script>
@@ -128,19 +144,26 @@ boom:teken('<path d="M17 24H23V37H17Z" fill="#7a4a22"/><circle cx="20" cy="15" r
 bloem:teken('<path d="M20 20V37M20 32Q28 32 29 26" stroke="#3f9a52"/><g fill="#f28aa5"><circle cx="20" cy="8" r="5"/><circle cx="13" cy="14" r="5"/><circle cx="27" cy="14" r="5"/><circle cx="16" cy="21" r="5"/><circle cx="24" cy="21" r="5"/></g><circle cx="20" cy="15" r="4" fill="#ffc94d"/>'),
 maan:teken('<path d="M26 4A17 17 0 1 0 36 28A14 14 0 0 1 26 4Z" fill="#ffe7a3"/>'),
 dennen:teken('<path d="M10 24V36M29 22V36" stroke-width="5"/><path d="M10 6L18 27H2Z" fill="#2f7d45"/><path d="M29 3L38 26H20Z" fill="#3f9a52"/>'),
+vlinder:teken('<path d="M20 20Q6 2 4 14T18 22M20 20Q34 2 36 14T22 22M19 22Q6 24 10 33T20 25M21 22Q34 24 30 33T20 25" fill="#f28aa5"/><path d="M20 12V30" stroke-width="4"/>'),
+hart:teken('<path d="M20 35Q2 22 5 12T20 11Q32 2 35 12T20 35Z" fill="#fff"/>'),driehoek:teken('<path d="M20 5L37 34H3Z" fill="#fff"/>'),vierkant:teken('<path d="M6 6H34V34H6Z" fill="#fff"/>'),cirkel:teken('<circle cx="20" cy="20" r="15" fill="#fff"/>'),stervorm:teken('<path d="M20 3L25 15L38 16L28 24L31 37L20 30L9 37L12 24L2 16L15 15Z" fill="#fff"/>'),
+tand:teken('<path d="M3 26L27 9L31 14L8 32Q3 33 3 26Z" fill="#2b86cf"/><path d="M24 11L20 5M27 9L23 3M30 7L27 1" stroke-width="4" stroke="#7cc4f2"/><path d="M28 24Q36 22 36 29Q35 37 32 37Q31 33 30 33Q28 37 27 37Q24 33 24 28Q24 24 28 24Z" fill="#fff"/>'),
 druppel:teken('<path d="M20 3Q34 20 32 27A12 11 0 0 1 8 27Q6 20 20 3Z" fill="#7cc4f2"/><path d="M14 26L18 30L26 21" stroke="#fff" stroke-width="4"/>')});
 const oor='<g><path d="M-20-32C-36-42-56-22-57 4C-57 18-40 20-34 8C-30-2-28-14-20-32Z" fill="#8f8884" stroke="#40131f" stroke-width="3"/><path d="M-53 2L-36-4" stroke="#e2a02f" stroke-width="5"/><path d="M-51-7L-33-12" stroke="#8f2340" stroke-width="5"/><path d="M-47-16L-30-20" stroke="#1d5558" stroke-width="5"/></g>';
 const KOP=oor+`<g transform="scale(-1 1)">${oor}</g><ellipse cy="4" rx="33" ry="36" fill="#eceaec" ${L}/><ellipse cx="15" cy="-10" rx="12" ry="13" fill="#938a8b"/><ellipse cx="-15" cy="-7" rx="5" ry="6" fill="#1d181c"/><ellipse cx="15" cy="-7" rx="5" ry="6" fill="#1d181c"/><circle cx="-17" cy="-10" r="2" fill="#fff"/><circle cx="13" cy="-10" r="2" fill="#fff"/><path d="M0 13V22M-15 16Q-12 26 0 22Q12 26 15 16" fill="none" stroke="#2b2329" stroke-width="2.6" stroke-linecap="round"/><ellipse cy="10" rx="11" ry="9" fill="#f3b79d"/>`;
 $('thuis').innerHTML=$('stop').innerHTML=IC.huis;$('speel').innerHTML=$('nogeens').innerHTML=IC.start;$('naarwc').innerHTML=IC.wc;$('doorspelen').innerHTML=IC.bal;$('hand').innerHTML=IC.hand;$('wolk').innerHTML=IC.wc;
 $('blaas').innerHTML=`<svg viewBox="0 0 40 50"><defs><clipPath id="dr"><path d="M20 3Q37 25 35 34A15 13 0 0 1 5 34Q3 25 20 3Z"/></clipPath></defs><path d="M20 3Q37 25 35 34A15 13 0 0 1 5 34Q3 25 20 3Z" fill="#fff"/><rect id="peil" x="0" y="50" width="40" height="50" fill="#ffd23f" clip-path="url(#dr)"/><path d="M20 3Q37 25 35 34A15 13 0 0 1 5 34Q3 25 20 3Z" fill="none" ${L}/></svg>`;
 
-let stand={tempo:30,letters:'klein',geluid:true,geleerd:false};
+let stand={tempo:30,letters:'beide',dag:0,geluid:true,geleerd:false};
 try{Object.assign(stand,JSON.parse(localStorage.getItem('wraffies-dag')||'{}'))}catch(e){}
 const bewaar=()=>{try{localStorage.setItem('wraffies-dag',JSON.stringify(stand))}catch(e){}};
 let ac;const wek=()=>{try{ac??=new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}};
 function toon(f,t=0,d=.12,naar=f,v=.07,soort='triangle'){if(!stand.geluid||!ac)return;const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+t;o.type=soort;o.frequency.setValueAtTime(f,s);o.frequency.exponentialRampToValueAtTime(naar,s+d);g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d+.02)}
 const woef=(t=0)=>{toon(430,t,.11,150,.09,'sawtooth');toon(430,t+.17,.12,140,.09,'sawtooth')};
 function plons(){if(!stand.geluid||!ac)return;const n=ac.sampleRate*.5,b=ac.createBuffer(1,n,ac.sampleRate),k=b.getChannelData(0);for(let i=0;i<n;i++)k[i]=(Math.random()*2-1)*(1-i/n)**2;const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=b;f.type='lowpass';f.frequency.value=900;g.gain.value=.3;s.connect(f).connect(g).connect(ac.destination);s.start()}
+// keuze voor hoofd- of kleine letters, geldt voor alle spelletjes samen
+try{stand.letters=localStorage.getItem('spelletjes-letters')||'beide'}catch(e){}
+const letterknoppen=()=>{for(const b of document.querySelectorAll('[data-l]'))b.setAttribute('aria-pressed',b.dataset.l===stand.letters)};letterknoppen();
+document.querySelector('.letters').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;stand.letters=b.dataset.l;try{localStorage.setItem('spelletjes-letters',stand.letters)}catch(e){}letterknoppen()};
 const tinkel=()=>{for(let i=0;i<9;i++)toon(1300+rnd(700),i*.09,.07,1000,.04,'sine')};
 
 /* ---------- 3D ---------- */
@@ -168,7 +191,7 @@ function botje(){const b=new THREE.Group(),m='#fffaf0';const s=new THREE.Mesh(ne
 function blok(l,i){const k=['#b93a55','#1c7a7f','#7a5fb5'][i%3];
   const t=doek(128,128,g=>{g.fillStyle='#fff6e0';g.fillRect(0,0,128,128);g.strokeStyle=k;g.lineWidth=12;g.strokeRect(6,6,116,116);g.fillStyle=k;g.font='700 92px Quicksand,"Comic Sans MS",sans-serif';g.textAlign='center';g.textBaseline='alphabetic';g.fillText(l,64,l===l.toLowerCase()&&!/[bdfhklti]/.test(l)?86:96)});
   const vlak=new THREE.MeshStandardMaterial({map:t,roughness:1}),z=mat('#f0d9a8');const o=new THREE.Mesh(new THREE.BoxGeometry(.6,.6,.3),[z,z,z,z,vlak,z]);o.castShadow=true;o.rotation.x=-.45;return o}
-let RX=3.2,RZ=4.4,eiland,rand,hemel,zon,decor,spullen=[],wcHuis,mand,plasje;
+let RX=3.2,RZ=4.4,eiland,rand,hemel,zon,decor,spullen=[],wcHuis,mand,wasbak,plasje;
 const KLEUR={rood:'#e2412e',geel:'#ffc830',blauw:'#2b86cf',groen:'#3f9a52'};
 function balletje(k){const b=new THREE.Group();const t=doek(128,64,g=>{g.fillStyle=KLEUR[k];g.fillRect(0,0,128,64);g.fillStyle='#fff';g.fillRect(0,27,128,10)});const m=new THREE.Mesh(bolG,new THREE.MeshStandardMaterial({map:t,roughness:.8}));m.scale.setScalar(.38);m.rotation.set(.5,0,.35);m.castShadow=true;b.add(m);return b}
 function doos(o,k,a,b,c,x,y,z){const m=new THREE.Mesh(new THREE.BoxGeometry(a,b,c),typeof k==='string'?mat(k):k);m.position.set(x,y,z);m.castShadow=true;o.add(m);return m}
@@ -177,6 +200,9 @@ function maakWc(){const h=new THREE.Group();doos(h,'#5ab0e8',1.15,1.35,.95,0,.68
   doos(h,'#fff6e0',.66,1,.06,0,.52,.48);const t=doek(128,160,g=>{g.fillStyle='#fff6e0';g.fillRect(0,0,128,160);g.strokeStyle='#40131f';g.fillStyle='#fff';g.lineWidth=8;g.lineJoin='round';g.beginPath();g.rect(30,34,28,42);g.fill();g.stroke();g.beginPath();g.moveTo(30,76);g.lineTo(104,76);g.quadraticCurveTo(100,106,78,110);g.lineTo(78,126);g.lineTo(44,126);g.lineTo(44,108);g.quadraticCurveTo(30,98,30,76);g.closePath();g.fill();g.stroke()});
   const p=new THREE.Mesh(new THREE.PlaneGeometry(.62,.8),new THREE.MeshStandardMaterial({map:t,roughness:1}));p.position.set(0,.56,.515);h.add(p);bol(h,'#ffc94d',.05,.05,.05,.24,.4,.53);h.scale.setScalar(1.15);return h}
 function maakMand(){const m=new THREE.Group();const r=new THREE.Mesh(new THREE.TorusGeometry(.8,.2,12,30),mat('#d98a2b'));r.rotation.x=Math.PI/2;r.position.y=.2;r.castShadow=true;m.add(r);bol(m,'#f0b3ad',.78,.14,.78,0,.14,0);return m}
+function maakWasbak(){const w=new THREE.Group();const v=new THREE.Mesh(new THREE.CylinderGeometry(.16,.22,.7,16),mat('#f4f1ee'));v.position.y=.35;v.castShadow=true;w.add(v);
+  const b=new THREE.Mesh(new THREE.CylinderGeometry(.55,.32,.32,28),mat('#ffffff'));b.position.y=.82;b.castShadow=true;w.add(b);const q=new THREE.Mesh(new THREE.CylinderGeometry(.44,.44,.02,28),mat('#7cc4f2'));q.position.y=.985;w.add(q);
+  bol(w,'#d9dee2',.05,.2,.05,0,1.12,-.4);bol(w,'#d9dee2',.05,.05,.16,0,1.3,-.28);bol(w,'#2b86cf',.04,.3,.04,.42,1.2,.1).rotation.z=-.5;bol(w,'#ffffff',.06,.09,.07,.56,1.44,.1);return w}
 function parasol(x,z){const p=new THREE.Group();const s=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,1.5,8),mat('#fff6e0'));s.position.y=.75;p.add(s);const t=doek(128,8,g=>{for(let i=0;i<8;i++){g.fillStyle=i%2?'#fff':'#e2412e';g.fillRect(i*16,0,16,8)}});const c=new THREE.Mesh(new THREE.ConeGeometry(.85,.45,24),new THREE.MeshStandardMaterial({map:t,roughness:1}));c.position.y=1.5;c.castShadow=true;p.add(c);p.rotation.z=.15;p.position.set(x,0,z);return p}
 function start3d(){
   R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(2,devicePixelRatio||1));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;veld.append(R.domElement);
@@ -189,13 +215,13 @@ function start3d(){
   const stik=doek(1024,1024,g=>{g.fillStyle='#fff';g.fillRect(0,0,1024,1024);g.fillStyle='#0000000d';for(let y=0;y<10;y++)for(let x=0;x<10;x++)if((x+y)%2)g.fillRect(x*102.4,y*102.4,102.4,102.4);g.strokeStyle='#fffffff0';g.lineWidth=9;g.lineCap='round';g.setLineDash([20,24]);g.beginPath();g.arc(512,512,482,0,7);g.stroke()});
   eiland=new THREE.Mesh(new THREE.CircleGeometry(1,64),new THREE.MeshStandardMaterial({map:stik,roughness:1}));eiland.rotation.x=-Math.PI/2;eiland.receiveShadow=true;scene.add(eiland);
   rand=new THREE.Mesh(new THREE.CylinderGeometry(1,1.03,.5,64),new THREE.MeshStandardMaterial({roughness:1}));rand.position.y=-.255;scene.add(rand);
-  decor=new THREE.Group();scene.add(decor);wcHuis=maakWc();scene.add(wcHuis);mand=maakMand();mand.visible=false;scene.add(mand);
+  decor=new THREE.Group();scene.add(decor);wcHuis=maakWc();scene.add(wcHuis);mand=maakMand();mand.visible=false;scene.add(mand);wasbak=maakWasbak();wasbak.visible=false;scene.add(wasbak);
   plasje=new THREE.Mesh(new THREE.CircleGeometry(1,32),new THREE.MeshStandardMaterial({color:'#ffe26b',roughness:.3}));plasje.rotation.x=-Math.PI/2;plasje.position.y=.012;plasje.visible=false;scene.add(plasje);
   hond=maakHond();hond.scale.setScalar(.6);scene.add(hond);
   new ResizeObserver(kader).observe(veld);kader();requestAnimationFrame(lus)}
 function kader(){
   const w=veld.clientWidth,h=veld.clientHeight;if(!w||!h)return;const staand=w/h<.95,ox=RX,oz=RZ;[RX,RZ]=staand?[3.2,4.6]:[5.6,3.3];
-  for(const o of [...spullen,...decor.children,hond,mand,wcHuis,plasje]){o.position.x*=RX/ox;o.position.z*=RZ/oz}
+  for(const o of [...spullen,...decor.children,hond,mand,wasbak,wcHuis,plasje]){o.position.x*=RX/ox;o.position.z*=RZ/oz}
   if(doelpunt){doelpunt.x*=RX/ox;doelpunt.z*=RZ/oz}
   eiland.scale.set(RX,RZ,1);rand.scale.set(RX,1,RZ);R.setSize(w,h,false);cam.aspect=w/h;
   const top=1-2*(h<460?20:84)/h,v=new THREE.Vector3();
@@ -205,24 +231,49 @@ function kader(){
 
 /* ---------- de dag ---------- */
 const WOORDEN=['bot','kat','vis','zon','bal'];
+const balIcoon=(k,m=40)=>IC.bal.replace('#e2412e',KLEUR[k]).replace('<svg',`<svg style="width:${m}px;height:${m}px"`);
+const keren=(k,n)=>Array(n).fill(k),letterblok=k=>{const b=blok(hoofd(k),rnd(3));b.scale.setScalar(1.2);return b};
+const VORMEN=['hart','driehoek','vierkant','cirkel','stervorm'];
+function vormding(k){const v=new THREE.Shape(),p=(l)=>l.forEach(([x,y],i)=>i?v.lineTo(x,y):v.moveTo(x,y));
+  if(k==='driehoek')p([[-.42,-.34],[.42,-.34],[0,.42]]);if(k==='vierkant')p([[-.36,-.36],[.36,-.36],[.36,.36],[-.36,.36]]);if(k==='cirkel')v.absarc(0,0,.4,0,Math.PI*2);
+  if(k==='stervorm')p([...Array(10)].map((_,i)=>{const a=Math.PI/2+i*Math.PI/5,r=i%2?.2:.46;return [Math.cos(a)*r,Math.sin(a)*r]}));
+  if(k==='hart'){v.moveTo(0,-.42);v.bezierCurveTo(-.6,0,-.42,.45,-.18,.4);v.bezierCurveTo(-.06,.38,0,.28,0,.2);v.bezierCurveTo(0,.28,.06,.38,.18,.4);v.bezierCurveTo(.42,.45,.6,0,0,-.42)}
+  const g=new THREE.ExtrudeGeometry(v,{depth:.16,bevelEnabled:true,bevelSize:.05,bevelThickness:.05,bevelSegments:3,curveSegments:18}),m=new THREE.Mesh(g,mat(KLEUR[Object.keys(KLEUR)[rnd(4)]]));m.castShadow=true;m.rotation.x=-.45;const o=new THREE.Group();o.add(m);return o}
+function vlinder(){const o=new THREE.Group(),k=['#f28aa5','#ffc830','#7cc4f2','#ffffff'][rnd(4)];bol(o,'#40131f',.05,.05,.2,0,0,0);
+  o.vleugels=[-1,1].map(z=>{const w=new THREE.Group();bol(w,k,.2,.02,.2,z*.2,0,.1);bol(w,k,.15,.02,.15,z*.17,0,-.14);o.add(w);return [w,z]});o.basis=1.05;o.fase=Math.random()*20;o.scale.setScalar(1.35);return o}
+function molshoop(){const o=new THREE.Group();bol(o,'#8a5a33',.46,.34,.42,0,.02,0);bol(o,'#a06d42',.2,.16,.18,.05,.28,.05);bol(o,'#6b4426',.09,.08,.09,-.3,.16,.28);o.basis=0;return o}
+// elk soort spelletje: wil = wat hij achter elkaar moet pakken, toon = hoeveel vakjes het antwoord al laten zien
+const SOORT={
+tellen:()=>({wil:['1','2','3','4','5'],toon:5}),
+terug:()=>({wil:['6','5','4','3','2','1'],toon:2}),
+woord:()=>{const w=WOORDEN[rnd(WOORDEN.length)];return {pil:IC[w],wil:[...w],toon:3,extra:hussel([...'emprsuk'].filter(l=>!w.includes(l))).slice(0,3),vak:hoofd}},
+kleur:()=>{const k=hussel(Object.keys(KLEUR));return {pil:balIcoon(k[0]),wil:keren(k[0],4),extra:[k[1],k[1],k[2],k[2],k[3]],ding:balletje,vak:(k,i)=>i+1}},
+patroon:()=>{const [a,b,c]=hussel(Object.keys(KLEUR)),rij=[[a,b,a,b,a,b],[a,a,b,a,a,b],[a,b,b,a,b,b]][rnd(3)];return {pil:`<span class="klein">${rij.slice(0,4).map(k=>balIcoon(k,27)).join('')}</span>`,wil:rij.slice(4),extra:[a,b,c,c],ding:balletje,vak:k=>balIcoon(k,28)}},
+vormen:()=>{const v=hussel(VORMEN);return {pil:IC[v[0]],wil:keren(v[0],3),extra:[v[1],v[1],v[2],v[3],v[4]],ding:vormding,vak:(k,i)=>i+1}},
+grootte:()=>{const k=Object.keys(KLEUR)[rnd(4)];return {wil:['1','2','3','4'],toon:4,ding:n=>{const b=balletje(k);b.children[0].scale.setScalar([0,.2,.32,.46,.62][n]);return b},vak:n=>balIcoon(k,[0,11,17,24,31][n])}},
+sommen:()=>{const u=hussel([2,3,4,5,6]),s=u.slice(0,3).map(n=>{const a=1+rnd(n-1);return [a,n-a]});return {pil:()=>{const [a,b]=s[Math.min(idx,2)];return `<span class="som">${a}+${b}<small>${'●'.repeat(a)} ${'●'.repeat(b)}</small></span>`},wil:u.slice(0,3).map(String),extra:[String(u[3]),String(u[4]),'1']}},
+vlinders:()=>({pil:IC.vlinder,wil:keren('v',5),ding:vlinder,vak:(k,i)=>i+1}),
+graven:()=>({pil:IC.bot,wil:keren('bot',3),extra:keren('niets',4),ding:molshoop,graaf:true,vak:(k,i)=>i+1}),
+slapen:()=>({wil:['tand','wc','bed'],toon:3,af:{},vak:k=>IC[k]})};
+// per plek wisselen de spelletjes elke dag
 const DAG=[
-{icoon:'bloem',grond:'#8fce7a',maak(){return {pil:'',wil:['1','2','3','4','5'],toon:5,extra:[]}}},
-{icoon:'bal',grond:'#a9dc8a',maak(){const k=hussel(Object.keys(KLEUR)),w=k[0];return {bal:w,wil:[w,w,w,w],toon:0,extra:[k[1],k[1],k[2],k[2],k[3]]}}},
-{icoon:'zon',grond:'#f6dd9c',maak(){const w=WOORDEN[rnd(WOORDEN.length)];return {pil:IC[w],wil:[...w],toon:3,extra:hussel([...'emprsuk'].filter(l=>!w.includes(l))).slice(0,3)}}},
-{icoon:'dennen',grond:'#5fa862',maak(){return {pil:'',wil:['6','5','4','3','2','1'],toon:2,extra:[]}}},
-{icoon:'maan',grond:'#6f8fc4',nacht:true,maak(){return {pil:'',wil:['wc','bed'],toon:2,extra:[]}}}];
-let staat='menu',nr=0,O=null,idx=0,blaas=0,fase=0,turbo=false,druppels=0,doelpunt=null,bijAankomst=null,tweens=[],snippers=[],beurt=0,schudT=0,vorigeWoord,duur=30,slaapt=false,wolkTot=0;
+{icoon:'bloem',grond:'#8fce7a',keuze:['tellen','vlinders','graven']},
+{icoon:'bal',grond:'#a9dc8a',keuze:['kleur','patroon','vormen']},
+{icoon:'zon',grond:'#f6dd9c',keuze:['woord','grootte','woord']},
+{icoon:'dennen',grond:'#5fa862',keuze:['terug','sommen','patroon']},
+{icoon:'maan',grond:'#6f8fc4',nacht:true,keuze:['slapen']}];
+let staat='menu',nr=0,O=null,idx=0,blaas=0,fase=0,turbo=false,druppels=0,doelpunt=null,bijAankomst=null,tweens=[],snippers=[],beurt=0,schudT=0,vorigeWoord,duur=30,slaapt=false,wolkTot=0,volg=null,graafT=0;
 const wacht=(d,f=()=>{})=>new Promise(k=>tweens.push({t:0,d,f,k}));
-const hoofd=l=>stand.letters==='hoofd'?l.toUpperCase():l;
-const toonWil=(k,i)=>k==='wc'||k==='bed'?IC[k]:O.bal?'':hoofd(k);
-function balk(){$('doel').innerHTML=(O.bal?IC.bal.replace('#e2412e',KLEUR[O.bal]):O.pil)+O.wil.map((k,i)=>`<b class="${i<idx?'vol':''}">${i<idx?(O.bal?i+1:toonWil(k)):i<O.toon?toonWil(k):''}</b>`).join('')}
+const hoofd=l=>stand.letters==='hoofd'||stand.letters==='beide'&&O?.groot?l.toUpperCase():l;
+function balk(){const v=O.vak||(k=>k),vol=(k,i)=>O.af?!!O.af[k]:i<idx;$('doel').innerHTML=(typeof O.pil==='function'?O.pil():O.pil||'')+O.wil.map((k,i)=>`<b class="${vol(k,i)?'vol':''}">${vol(k,i)||i<(O.toon||0)?v(k,i):''}</b>`).join('')}
 function dagrij(e,tot,nu){e.innerHTML=DAG.map((d,i)=>`<span class="${i<tot?'af':i===nu?'nu':''}">${IC[d.icoon]}</span>`).join('')}
-function ruimSpullen(){for(const o of spullen)scene.remove(o);spullen=[]}
+let vliegers=[];
+function ruimSpullen(){for(const o of [...spullen,...vliegers])scene.remove(o);spullen=[];vliegers=[]}
 function strooi(){ // legt alles neer, los van elkaar, van Wraffie en van het wc-huisje
   ruimSpullen();if(DAG[nr].nacht)return;const dicht=[[hond.position.x,hond.position.z,1.3],[wcHuis.position.x,wcHuis.position.z+.4,1.5],...decor.children.map(d=>[d.position.x,d.position.z-.7,1.55])];
-  for(const k of hussel([...O.wil,...O.extra])){let x,z,m=1.35,n=0;
+  for(const k of hussel([...O.wil,...(O.extra||[])])){let x,z,m=1.35,n=0;
     do{const a=Math.random()*7,r=Math.sqrt(Math.random())*.84;x=Math.cos(a)*r*RX;z=Math.sin(a)*r*RZ;if(++n%60===0)m*=.93}while(dicht.some(([p,q,e])=>Math.hypot(p-x,q-z)<Math.min(e,e*m/1.35)));
-    dicht.push([x,z,1.35]);const o=O.bal?balletje(k):blok(hoofd(k),rnd(3));if(!O.bal)o.scale.setScalar(1.2);o.sleutel=k;o.position.set(x,.42,z);scene.add(o);spullen.push(o)}}
+    dicht.push([x,z,1.35]);const o=(O.ding||letterblok)(k);o.sleutel=k;o.maat=o.scale.x;o.huis=[x/RX,z/RZ];o.position.set(x,o.basis??.42,z);scene.add(o);spullen.push(o)}}
 function inrichten(){
   const S=DAG[nr];while(decor.children.length)decor.remove(decor.children[0]);
   eiland.material.color.set(S.grond);rand.material.color.set(S.grond).multiplyScalar(.72);
@@ -232,20 +283,20 @@ function inrichten(){
   if(nr===2){decor.add(parasol(...p(.6,-.62)));decor.add(parasol(...p(-.9,.12)))}
   if(nr===3)for(const [u,v] of [[.1,-.93],[.42,-.82],[.72,-.58],[.93,-.2],[-.95,.05],[-.88,.38]])zet(u,v,1.7);
   if(nr===4){zet(.9,-.25,1.4);for(let i=0;i<26;i++){const a=i*.7,r=1.12+(i%5)*.13;const s=bol(decor,new THREE.MeshBasicMaterial({color:'#ffe7a3'}),.05,.05,.05,Math.cos(a)*r*RX,.1+(i%4)*.35,Math.sin(a)*r*RZ);s.castShadow=false}}
-  wcHuis.position.set(-.55*RX,0,-.62*RZ);mand.visible=!!S.nacht;mand.position.set(.42*RX,0,.05*RZ)}
-function thuiszetten(){hond.position.set(0,0,.5*RZ);hond.rotation.set(0,0,0);hond.position.y=0;doelpunt=bijAankomst=null}
+  wcHuis.position.set(-.55*RX,0,-.62*RZ);mand.visible=!!S.nacht;mand.position.set(.42*RX,0,.05*RZ);wasbak.visible=!!S.nacht;wasbak.position.set(.3*RX,0,-.6*RZ)}
+function thuiszetten(){hond.position.set(0,0,.5*RZ);hond.rotation.set(0,0,0);hond.position.y=0;doelpunt=bijAankomst=volg=null}
 async function deel(i){
   const b=++beurt;nr=i;staat='intro';slaapt=false;turbo=false;tweens=[];keuzeWeg();$('hud').hidden=true;$('kaart').hidden=$('einde').hidden=$('wc').hidden=true;$('dagbalk').hidden=false;
-  dagrij(document.querySelector('#dagbalk .dag'),i,i);inrichten();thuiszetten();O=DAG[i].maak();idx=0;plasje.visible=false;strooi();balk();
+  dagrij(document.querySelector('#dagbalk .dag'),i,i);inrichten();thuiszetten();O=null;const groot=rnd(2),keuze=DAG[i].keuze;idx=0;O={groot};O={groot,...SOORT[keuze[stand.dag%keuze.length]]()};plasje.visible=false;strooi();balk();
   duur=stand.tempo*(.85+Math.random()*.3);if(DAG[i].nacht)blaas=Math.max(blaas,.55);
   [523,587,659].forEach((f,k)=>toon(f,k*.14,.16));await wacht(1.5);if(b!==beurt)return;
   $('dagbalk').hidden=true;$('hud').hidden=false;staat='speel';fase=0;woef()}
 function keuzeWeg(){$('keuze').hidden=true;$('wolk').hidden=true;$('hand').hidden=true}
 function keuzeOp(eng){$('keuze').hidden=false;$('keuze').className=eng?'eng':'';if(!stand.geleerd){const r=$('naarwc').getBoundingClientRect();$('hand').hidden=false;$('hand').style.transform=`translate(${r.left+38}px,${Math.min(innerHeight-70,r.top+44)}px)`}}
-function loopNaar(x,z,f){doelpunt={x,z};bijAankomst=f}
+function loopNaar(x,z,f){doelpunt={x,z};bijAankomst=f;volg=null}
 const naarWc=()=>{if(staat!=='speel')return;toon(620,0,.08);$('hand').hidden=true;loopNaar(wcHuis.position.x,wcHuis.position.z+1.25,wcIn)};
 function pak(o){
-  if(o.sleutel===O.wil[idx]){idx++;spullen=spullen.filter(x=>x!==o);toon([392,440,494,523,587,659][idx-1]||659,0,.22);balk();
+  if(o.sleutel===O.wil[idx]){idx++;spullen=spullen.filter(x=>x!==o);vliegers.push(o);toon([392,440,494,523,587,659][idx-1]||659,0,.22);balk();
     const a=o.position.clone(),s=o.scale.x;wacht(.45,t=>{o.position.y=a.y+t*2.2;o.scale.setScalar(s*(1-t*.8))}).then(()=>scene.remove(o));if(idx===O.wil.length)deelKlaar()}
   else{toon(210,0,.2,150);schudT=.5;const x=o.rotation.z;wacht(.45,t=>o.rotation.z=x+Math.sin(t*19)*.35*(1-t))}}
 async function deelKlaar(){const b=beurt;staat='klaar';keuzeWeg();doelpunt=null;[523,659,784,1047].forEach((f,i)=>toon(f,i*.12,.2));woef(.5);confetti();await wacht(1.9);if(b===beurt)deel(nr+1)}
@@ -267,24 +318,61 @@ async function wcStap(k){
   const b=beurt;$('hand').hidden=true;stand.geleerd=true;bewaar();await wacht(.9);if(b!==beurt)return;
   $('wc').hidden=true;$('hud').hidden=false;blaas=0;fase=0;duur=stand.tempo*(.9+Math.random()*.3);turbo=true;if(optijd)druppels++;
   hond.position.set(wcHuis.position.x,0,wcHuis.position.z+1.25);confetti(['#7cc4f2','#ffffff'],20);woef();[659,784,988].forEach((f,i)=>toon(f,i*.09,.14));
-  if(DAG[nr].nacht&&!idx){idx=1;balk()}staat='speel'}
+  if(O.af){O.af.wc=1;balk()}staat='speel'}
 
 /* ---------- te laat ---------- */
 async function ongeluk(){
   const b=beurt;staat='ongeluk';keuzeWeg();doelpunt=null;tinkel();plasje.visible=true;plasje.position.set(hond.position.x,.012,hond.position.z+.15);
   await wacht(1.1,t=>plasje.scale.set(.2+t*.75,.15+t*.55,1));if(b!==beurt)return;toon(330,0,.25,240);await wacht(1.1);if(b!==beurt)return;
-  plons();for(const o of [...spullen])wacht(.4,t=>o.scale.setScalar(1.2*(1-t)+.01));idx=0;balk();
-  await wacht(.7,t=>plasje.scale.set(.95*(1-t)+.01,.7*(1-t)+.01,1));if(b!==beurt)return;plasje.visible=false;
+  // opruimen duurt met opzet langer dan even naar de wc gaan
+  $('hud').hidden=true;$('opruim').hidden=false;$('bad').hidden=true;$('vloer').style.display='';$('dweil').hidden=false;staat='dweilen';
+  $('vloer').innerHTML='<path d="M0 0H200V200H0Z" fill="#d6dcdc"/><path d="M50 0V200M100 0V200M150 0V200M0 50H200M0 100H200M0 150H200" stroke="#b9c4c6" stroke-width="3"/>'+[[100,100],[68,92],[132,96],[86,126],[118,128],[84,70],[118,68],[52,116],[150,120],[100,152]].map(([x,y])=>`<ellipse class="plek" cx="${x}" cy="${y}" rx="29" ry="22" fill="#ffdf5a"/>`).join('');
+  plekken=[...document.querySelectorAll('.plek')].map(e=>({e,v:1}));$('dweil').style.transform=`translate(${innerWidth*.8}px,${innerHeight*.86}px)`;
+  await new Promise(k=>dweilKlaar=k);if(b!==beurt)return;
+  staat='bad';$('vloer').style.display='none';$('dweil').hidden=true;$('bad').hidden=false;plons();
+  let vorige=0;await wacht(9,t=>{document.querySelector('#balkje i').style.width=t*100+'%';if(t-vorige>.16){vorige=t;toon(500+rnd(300),0,.09,900,.025,'sine')}});if(b!==beurt)return;
+  $('opruim').hidden=true;$('hud').hidden=false;staat='ongeluk';plasje.visible=false;for(const o of [...spullen])scene.remove(o);idx=0;balk();
   thuiszetten();hond.position.y=.9;blaas=0;fase=0;duur=stand.tempo*(.9+Math.random()*.3);turbo=false;strooi();await wacht(.3,t=>hond.position.y=.9*(1-t));if(b!==beurt)return;staat='speel'}
+
+let plekken=[],dweilKlaar=null;
+function dweil(e){
+  if(staat!=='dweilen')return;$('dweil').style.transform=`translate(${e.clientX}px,${e.clientY}px)`;const n=$('vloer').clientWidth*.13;
+  for(const k of plekken)if(k.v>0){const r=k.e.getBoundingClientRect();if(Math.hypot(r.left+r.width/2-e.clientX,r.top+r.height/2-e.clientY)<n){k.v-=e.type==='pointerdown'?.12:.035;k.e.style.opacity=Math.max(0,.25+k.v*.75)*(k.v>0)}}
+  if(plekken.every(k=>k.v<=0)){staat='bad';toon(520,0,.2);dweilKlaar?.()}}
+$('opruim').addEventListener('pointerdown',dweil);$('opruim').addEventListener('pointermove',dweil);
+$('dweil').innerHTML=`<svg viewBox="0 0 110 110"><g ${L}><path d="M50 2H60V66H50Z" fill="#d98a2b"/><path d="M22 64H88V78H22Z" fill="#b93a55"/><path d="M18 78H92L98 104H12Z" fill="#fff"/><path d="M34 80L31 102M55 80V102M76 80L79 102" stroke-width="2"/></g></svg>`;
+document.querySelector('#bad svg').innerHTML=`<g transform="translate(0 -8)">${KOP}</g><path d="M-72 24H72V34H64Q62 74 34 76H-34Q-62 74 -64 34H-72Z" fill="#fff" ${L}/><g fill="#e8f6fc" stroke="#7cc4f2" stroke-width="2"><circle cx="-44" cy="20" r="11"/><circle cx="-24" cy="25" r="9"/><circle cx="46" cy="18" r="12"/><circle cx="26" cy="25" r="8"/><circle cx="-58" cy="26" r="7"/><circle cx="60" cy="28" r="7"/></g>`;
 
 /* ---------- slapen ---------- */
 async function naarBed(){
-  if(!idx){schudT=.7;toon(260,0,.2,190);wolkTot=tijd+2.5;return}
-  const b=beurt;staat='klaar';idx=2;balk();const x=mand.position.x,z=mand.position.z,p=hond.position.clone();await wacht(.5,t=>hond.position.set(p.x+(x-p.x)*t,Math.sin(t*3.14)*.6+.12*t,p.z+(z-p.z)*t));if(b!==beurt)return;hond.rotation.y=0;slaapt=true;
+  if(!O.af.wc||!O.af.tand){$('wolk').innerHTML=IC[O.af.tand?'wc':'tand'];schudT=.7;toon(260,0,.2,190);wolkTot=tijd+2.5;return}
+  const b=beurt;staat='klaar';O.af.bed=1;balk();const x=mand.position.x,z=mand.position.z,p=hond.position.clone();await wacht(.5,t=>hond.position.set(p.x+(x-p.x)*t,Math.sin(t*3.14)*.6+.12*t,p.z+(z-p.z)*t));if(b!==beurt)return;hond.rotation.y=0;slaapt=true;
   [659,587,523,494,440,392].forEach((f,i)=>toon(f,i*.42,.6,f,.05,'sine'));const h=hemel.intensity;await wacht(3.6,t=>hemel.intensity=h*(1-t*.3));if(b!==beurt)return;
   staat='einde';$('hud').hidden=true;$('einde').hidden=false;dagrij(document.querySelector('#einde .dag'),5);$('druppels').innerHTML=IC.druppel.repeat(druppels)}
-function menu(){beurt++;staat='menu';tweens=[];slaapt=false;keuzeWeg();ruimSpullen();for(const i of ['hud','einde','wc','dagbalk'])$(i).hidden=true;$('kaart').hidden=false;nr=0;blaas=0;if(D3){plasje.visible=false;inrichten();thuiszetten();hond.position.z=.1*RZ}}
-const nieuweDag=()=>{wek();druppels=0;blaas=0;deel(0)};
+/* ---------- tanden poetsen: over de vlekken wrijven ---------- */
+let vlekken=[];
+const naarWasbak=()=>{toon(620,0,.08);loopNaar(wasbak.position.x,wasbak.position.z+1,()=>{
+  if(O.af.tand){schudT=.5;return}
+  staat='tanden';keuzeWeg();$('hud').hidden=true;$('tanden').hidden=false;const X=[-24,-12,0,12];
+  $('mond').innerHTML=`<g transform="scale(1.02)">${KOP}</g><ellipse cx="0" cy="36" rx="36" ry="27" fill="#8f2340" ${L}/><ellipse cx="0" cy="52" rx="18" ry="9" fill="#e8697c"/>`+[...X.map(x=>[x,17]),...X.map(x=>[x,41])].map(([x,y],i)=>`<rect x="${x}" y="${y}" width="12" height="15" rx="4" fill="#fff" stroke="#40131f" stroke-width="1.6"/><ellipse class="vlek" cx="${x+6}" cy="${y+8}" rx="4.6" ry="5.4" fill="#d9a92f"/>`).join('');
+  vlekken=[...document.querySelectorAll('.vlek')].map(e=>({e,v:1}));$('borstel').style.transform=`translate(${innerWidth*.62}px,${innerHeight*.78}px)`;
+  if(!stand.gepoetst){$('hand').hidden=false;const r=vlekken[1].e.getBoundingClientRect();$('hand').style.transform=`translate(${r.left}px,${r.top+8}px)`}})};
+async function poets(e){
+  if(staat!=='tanden')return;$('borstel').style.transform=`translate(${e.clientX}px,${e.clientY}px)`;$('hand').hidden=true;let raak=false;const n=Math.max(30,$('mond').clientWidth*.075);
+  for(const k of vlekken)if(k.v>0){const r=k.e.getBoundingClientRect();if(Math.hypot(r.left+r.width/2-e.clientX,r.top+r.height/2-e.clientY)<n){k.v-=e.type==='pointerdown'?.3:.09;k.e.style.opacity=Math.max(0,k.v);raak=true;if(k.v<=0)toon(700+vlekken.filter(k=>k.v<=0).length*60,0,.12,0||1200)}}
+  if(raak&&Math.random()<.3)toon(2200,0,.05,1500,.02,'sawtooth');
+  if(vlekken.every(k=>k.v<=0)){const b=beurt;staat='tandenklaar';stand.gepoetst=true;bewaar();[784,988,1175].forEach((f,i)=>toon(f,i*.1,.2));await wacht(1.1);if(b!==beurt)return;$('tanden').hidden=true;$('hud').hidden=false;O.af.tand=1;balk();staat='speel';confetti(['#ffffff','#7cc4f2'],20);woef()}}
+$('tanden').addEventListener('pointerdown',poets);$('tanden').addEventListener('pointermove',poets);
+$('borstel').innerHTML=`<svg viewBox="0 0 150 60"><g ${L}><path d="M40 24H138Q148 24 148 32T138 40H40Z" fill="#2b86cf"/><rect x="6" y="22" width="44" height="18" rx="7" fill="#2b86cf"/><path d="M10 22V6H44V22Z" fill="#fff"/><path d="M21 7V21M33 7V21" stroke-width="2"/></g></svg>`;
+
+/* ---------- graven ---------- */
+async function graaf(o){
+  if(o.open)return;o.open=true;vliegers.push(o);const b=beurt;graafT=.75;for(let i=0;i<3;i++){confetti(['#8a5a33','#6b4426'],7);toon(140,0,.08,90,.09,'square');await wacht(.24);if(b!==beurt)return}
+  scene.remove(o);spullen=spullen.filter(x=>x!==o);if(staat!=='speel')return;
+  if(o.sleutel==='bot'){const n=botje();n.scale.setScalar(1.7);n.sleutel='bot';n.position.copy(o.position);n.position.y=.5;scene.add(n);spullen.push(n);pak(n)}else{schudT=.4;toon(300,0,.14,240)}}
+
+function menu(){beurt++;staat='menu';tweens=[];slaapt=false;keuzeWeg();ruimSpullen();for(const i of ['hud','einde','wc','tanden','opruim','dagbalk'])$(i).hidden=true;$('kaart').hidden=false;nr=0;blaas=0;if(D3){plasje.visible=false;hond.visible=true;inrichten();thuiszetten();hond.position.z=-.25*RZ}}
+const nieuweDag=()=>{wek();stand.dag++;bewaar();druppels=0;blaas=0;deel(0)};
 
 /* ---------- tekenlus ---------- */
 function lus(t){
@@ -294,11 +382,11 @@ function lus(t){
   let loopt=false;
   if(staat==='speel'){
     blaas+=dt/duur;if(DAG[nr].nacht)blaas=Math.min(blaas,.8);
-    const f=blaas>=.78?2:blaas>=.5?1:0;if(f>fase){toon(f>1?700:520,0,.12,f>1?900:640);toon(f>1?700:520,.16,.12,f>1?900:640);keuzeOp(f>1)}fase=f;
+    const f=blaas>=.78?2:blaas>=.5?1:0;if(f>fase){$('wolk').innerHTML=IC.wc;toon(f>1?700:520,0,.12,f>1?900:640);toon(f>1?700:520,.16,.12,f>1?900:640);keuzeOp(f>1)}fase=f;
     if(blaas>=1)ongeluk();
-    else if(doelpunt){const dx=doelpunt.x-hond.position.x,dz=doelpunt.z-hond.position.z,d=Math.hypot(dx,dz),s=dt*(turbo?5.2:3.3)*(fase>1?.75:1);
+    else if(doelpunt){if(volg){doelpunt.x=volg.position.x;doelpunt.z=volg.position.z}const dx=doelpunt.x-hond.position.x,dz=doelpunt.z-hond.position.z,d=Math.hypot(dx,dz),s=dt*(turbo?5.2:3.3)*(fase>1?.75:1);
       let v=(Math.atan2(dx,dz)-hond.rotation.y)%(2*Math.PI);if(v>Math.PI)v-=2*Math.PI;if(v<-Math.PI)v+=2*Math.PI;hond.rotation.y+=v*Math.min(1,dt*12);
-      if(d<=s){hond.position.x=doelpunt.x;hond.position.z=doelpunt.z;const g=bijAankomst;doelpunt=bijAankomst=null;g?.()}else{hond.position.x+=dx/d*s;hond.position.z+=dz/d*s;loopt=true}}}
+      if(d<=s){hond.position.x=doelpunt.x;hond.position.z=doelpunt.z;const g=bijAankomst;doelpunt=bijAankomst=volg=null;g?.()}else{hond.position.x+=dx/d*s;hond.position.z+=dz/d*s;loopt=true}}}
   if(!loopt&&staat!=='klaar'){const r=hond.rotation;r.y=Math.atan2(Math.sin(r.y),Math.cos(r.y))*(1-Math.min(1,dt*7))}
   const eng=staat==='speel'?fase:0,blij=staat==='klaar'&&!slaapt||staat==='menu',f=Math.sin(tijd*(turbo?22:15));
   hond.poten.forEach((p,i)=>{p.rotation.x=slaapt?-1.2:loopt?(i===0||i===3?1:-1)*f*.6:0;p.rotation.z=eng&&!loopt?(i%2?-1:1)*(.3+Math.sin(tijd*16)*.12):0});
@@ -307,22 +395,26 @@ function lus(t){
   const sip=staat==='ongeluk';hond.oren.forEach(o=>o.zet(sip?-.3:loopt?Math.abs(f)*.4:Math.sin(tijd*2)*.05));hond.staart.rotation.z=slaapt?0:Math.sin(tijd*(loopt||blij?18:7))*.5;
   hond.kop.position.y=(slaapt?1.05:1.42)+Math.sin(tijd*(slaapt?1.6:3))*.025;hond.ogen.forEach(o=>o.scale.y=slaapt||tijd%3.6>3.45?.12:sip?.55:1);
   if(staat==='klaar'&&!slaapt&&!DAG[nr].nacht)hond.position.y=Math.abs(Math.sin(tijd*8))*.5;else if(staat==='speel')hond.position.y=loopt?Math.abs(f)*.1:0;
-  hond.visible=staat!=='wc';
-  for(const o of spullen)o.position.y=.42+Math.sin(tijd*2.5+o.position.x*2)*.05;
-  wcHuis.scale.setScalar(1.15*(1+(eng||(DAG[nr].nacht&&staat==='speel'&&!idx)?Math.abs(Math.sin(tijd*5))*.08:0)));
+  hond.visible=staat!=='wc';wasbak.scale.setScalar(1.05*(1+(O?.af&&staat==='speel'&&!O.af.tand?Math.abs(Math.sin(tijd*5))*.08:0)));
+  for(const o of spullen){if(o.vleugels){const f=Math.sin(tijd*17+o.fase)*.9;for(const [w,z] of o.vleugels)w.rotation.z=z*f;const u=o.huis[0]+Math.sin(tijd*.55+o.fase)*.22,v=o.huis[1]+Math.cos(tijd*.43+o.fase*2)*.18,l=Math.max(1,Math.hypot(u,v)/.88);
+      o.rotation.y=Math.atan2(u*RX/l-o.position.x,v*RZ/l-o.position.z);o.position.x=u*RX/l;o.position.z=v*RZ/l;o.position.y=1.05+Math.sin(tijd*2.2+o.fase)*.15}
+    else if(o.basis!==0)o.position.y=.42+Math.sin(tijd*2.5+o.position.x*2)*.05}
+  if(graafT>0){graafT-=dt;hond.poten[0].rotation.x=Math.sin(tijd*34)*1.1;hond.poten[1].rotation.x=-Math.sin(tijd*34)*1.1;hond.rotation.x=.3}
+  wcHuis.scale.setScalar(1.15*(1+(eng||(O?.af&&staat==='speel'&&!O.af.wc)?Math.abs(Math.sin(tijd*5))*.08:0)));
   if(turbo&&loopt&&Math.random()<dt*24){const o=bol(scene,['#e2a02f','#f0b3ad','#7cc4f2'][rnd(3)],.08,.08,.08,hond.position.x,.35,hond.position.z);o.v=[0,1.5,0];o.l=.5;snippers.push(o)}
   scene.zee.offset.x=Math.sin(tijd*.4)*.15;
   $('peil').setAttribute('y',50-47*Math.min(1,blaas));$('blaas').className=eng>1?'eng':'';
-  const w=$('wolk');w.hidden=!(staat==='speel'&&(eng||tijd<wolkTot));if(!w.hidden){const v=new THREE.Vector3(hond.position.x,1.35,hond.position.z).project(cam);w.style.left=Math.min(innerWidth-90,(v.x+1)/2*veld.clientWidth)+'px';w.style.top=Math.max(120,(1-v.y)/2*veld.clientHeight)+'px'}
+  const w=$('wolk');w.hidden=!(staat==='speel'&&(tijd<wolkTot||eng&&!O.af));if(!w.hidden){const v=new THREE.Vector3(hond.position.x,1.35,hond.position.z).project(cam);w.style.left=Math.min(innerWidth-90,(v.x+1)/2*veld.clientWidth)+'px';w.style.top=Math.max(120,(1-v.y)/2*veld.clientHeight)+'px'}
   R.render(scene,cam);requestAnimationFrame(lus)}
 
 /* ---------- bediening ---------- */
 veld.addEventListener('pointerdown',e=>{if(staat!=='speel')return;wek();
   const v=new THREE.Vector3(),af=(o,y)=>{v.set(o.position.x,y,o.position.z).project(cam);return Math.hypot((v.x+1)/2*veld.clientWidth-e.clientX,(1-v.y)/2*veld.clientHeight-e.clientY)};
-  let b=null,n=Math.max(54,Math.min(veld.clientWidth,veld.clientHeight)*.12);for(const o of spullen){const d=af(o,.4);if(d<n){n=d;b=o}}
-  if(b){toon(560,0,.05);return loopNaar(b.position.x,b.position.z,()=>{if(spullen.includes(b))pak(b)})}
+  let b=null,n=Math.max(54,Math.min(veld.clientWidth,veld.clientHeight)*.12);for(const o of spullen){const d=af(o,o.position.y);if(d<n){n=d;b=o}}
+  if(b){toon(560,0,.05);loopNaar(b.position.x,b.position.z+(O.graaf?.55:0),()=>{if(spullen.includes(b))O.graaf?graaf(b):pak(b)});if(b.vleugels)volg=b;return}
   if(af(wcHuis,.9)<70)return naarWc();
-  if(mand.visible&&af(mand,.2)<80){toon(560,0,.05);return loopNaar(mand.position.x,mand.position.z+(idx?0:1.2),naarBed)}
+  if(wasbak.visible&&af(wasbak,.9)<70)return naarWasbak();
+  if(mand.visible&&af(mand,.2)<80){toon(560,0,.05);return loopNaar(mand.position.x,mand.position.z+(O.af.wc&&O.af.tand?0:1.2),naarBed)}
   if(af(hond,.8)<55)return woef();
   const r=new THREE.Raycaster();r.setFromCamera({x:e.clientX/veld.clientWidth*2-1,y:1-e.clientY/veld.clientHeight*2},cam);const p=r.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,1,0),0),v);
   if(p){const d=Math.hypot(p.x/RX,p.z/RZ)/.9;if(d<1.4){if(d>1){p.x/=d;p.z/=d}loopNaar(p.x,p.z)}}});
