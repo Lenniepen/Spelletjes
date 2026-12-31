@@ -1,7 +1,7 @@
 // Met internet: altijd de nieuwste versie. Zonder internet: de laatst bewaarde versie.
 const KAST = 'spelletjes';
 const VOORAF = ['./', 'index.html', 'spelletjes.js', 'lib/three.min.js',
-  ...['wraffies-dag', 'pijlenroute', 'brokkenjacht'].flatMap(s => [s + '/', 'img/' + s + '.jpg'])];
+  ...['wraffies-dag', 'pijlenroute', 'bruggen', 'brokkenjacht'].flatMap(s => [s + '/', 'img/' + s + '.jpg'])];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(KAST).then(k => k.addAll(VOORAF))); });
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {

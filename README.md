@@ -6,6 +6,7 @@ Kleine browserspelletjes voor telefoon, tablet en pc. Geen installatie en geen a
 | --- | --- |
 | Wraffies dag | Tellen, sommetjes, kleuren, vormen, letters, tandenpoetsen op tijd naar de wc en genoeg eten en drinken |
 | Pijlenroute | Vooruitdenken, letters en eerste stappen in programmeren |
+| Bruggen | Bouwen, uitproberen en ontdekken waarom driehoeken sterk zijn |
 | Brokkenjacht | Reageren en je weg vinden in een doolhof |
 
 ## Een spelletje toevoegen
