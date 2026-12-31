@@ -88,7 +88,7 @@ svg{display:block}
 #opruim{background:#b9c4c6;touch-action:none}
 #vloer{width:min(88vw,66vh)}
 #dweil{position:fixed;left:0;top:0;width:110px;pointer-events:none;margin:-96px 0 0 -55px}
-#bad{width:min(80vw,54vh);display:grid;gap:18px}
+#bad{filter:grayscale(.75);width:min(60vw,40vh);display:grid;gap:18px}
 #balkje{height:26px;border:3px solid #40131f;border-radius:14px;background:#fff;overflow:hidden}
 #balkje i{display:block;height:100%;width:0;background:#7cc4f2}
 #tanden{background:#f0c4b4;touch-action:none}
@@ -115,7 +115,7 @@ dialog button[aria-pressed=true]{background:#ffc94d}
 <div id="hud" hidden><button id="thuis" aria-label="Stoppen"></button><div id="doel"></div><div id="blaas" aria-hidden="true"></div><div id="kracht" aria-hidden="true"></div>
 <div id="keuze" hidden><button id="naarwc" aria-label="Naar de wc"></button><button id="doorspelen" aria-label="Verder spelen"></button></div><div id="wolk" hidden></div></div>
 <div id="hand" hidden></div><div id="wraf" hidden>wraf!</div>
-<div id="kaart" class="laag"><a href="../" aria-label="Alle spelletjes" style="position:absolute;left:12px;top:12px;width:52px;height:52px;border:3px solid #40131f;border-radius:16px;background:#fff;display:grid;place-items:center"><svg viewBox="0 0 40 40" width="30" aria-hidden="true"><g fill="#e9a83a" stroke="#40131f" stroke-width="3"><rect x="4" y="4" width="13" height="13" rx="3"/><rect x="23" y="4" width="13" height="13" rx="3"/><rect x="4" y="23" width="13" height="13" rx="3"/><rect x="23" y="23" width="13" height="13" rx="3"/></g></svg></a><h1>Wraffies dag</h1><button id="speel" aria-label="Spelen"></button><div class="letters" role="group" aria-label="Letters"><button data-l="klein" aria-label="Kleine letters">a</button><button data-l="hoofd" aria-label="Hoofdletters">A</button><button data-l="beide" aria-label="Om en om">a A</button></div><button id="ouder">Voor ouders</button></div>
+<div id="kaart" class="laag"><a href="../" aria-label="Alle spelletjes" style="position:absolute;left:12px;top:12px;width:52px;height:52px;border:3px solid #40131f;border-radius:16px;background:#fff;display:grid;place-items:center"><svg viewBox="0 0 40 40" width="30" aria-hidden="true"><g fill="#e9a83a" stroke="#40131f" stroke-width="3"><rect x="4" y="4" width="13" height="13" rx="3"/><rect x="23" y="4" width="13" height="13" rx="3"/><rect x="4" y="23" width="13" height="13" rx="3"/><rect x="23" y="23" width="13" height="13" rx="3"/></g></svg></a><h1>Wraffies dag</h1><button id="speel" aria-label="Spelen"></button><button id="ouder">Voor ouders</button></div>
 <div id="dagbalk" class="laag" hidden><div class="dag"></div></div>
 <div id="wc" class="laag" hidden><svg id="wcbeeld" viewBox="-70 -50 140 130" aria-hidden="true"></svg><div id="vakjes"></div><div id="stappen"></div></div>
 <div id="eten" class="laag" hidden><svg id="tafel" viewBox="-110 -62 220 190" aria-label="Laat Wraffie eten en drinken"></svg><div id="energie"><div><i></i></div></div></div>
@@ -125,6 +125,8 @@ dialog button[aria-pressed=true]{background:#ffc94d}
 <dialog id="menu"><h2>Voor ouders</h2>
 <p>Wraffie moet tijdens het spelen soms plassen. Op tijd gaan maakt hem sneller. 's Ochtends gaat hij eerst naar de wc, eet en drinkt hij en poetst hij zijn tanden. Tijdens het spelen raakt zijn energie op. Dan loopt hij heel langzaam, tot hij heeft gegeten en gedronken. Te lang wachten met plassen geeft een plasje. Dan moet hij eerst dweilen en in bad, en begint dat stukje van de dag opnieuw.</p>
 <p>Hoe snel moet hij plassen?</p><div class="rij" data-k="tempo"><button data-v="44">Rustig</button><button data-v="30">Gewoon</button><button data-v="22">Vlug</button></div>
+<p>Wachten na een plasje</p><div class="rij" data-k="wacht"><button data-v="15">15 sec</button><button data-v="30">30 sec</button><button data-v="60">1 minuut</button></div>
+<p>Letters</p><div class="letters" style="width:fit-content" role="group" aria-label="Letters"><button data-l="klein" aria-label="Kleine letters">a</button><button data-l="hoofd" aria-label="Hoofdletters">A</button><button data-l="beide" aria-label="Om en om">a A</button></div>
 <p>Blaf (tik om te horen)</p><div class="rij"><button data-blaf="0">Chihuahua</button><button data-blaf="1">Klein hondje</button><button data-blaf="2">Buddy</button></div>
 <p>Geluid</p><div class="rij" data-k="geluid"><button data-v="1">Aan</button><button data-v="">Uit</button></div>
 <p><button id="dicht">Sluiten</button></p></dialog>
@@ -172,7 +174,7 @@ $('energie').insertAdjacentHTML('afterbegin',IC.bliksem);
 $('kracht').innerHTML=`<svg viewBox="0 0 50 44"><defs><clipPath id="kom"><path d="M4 12H46L39 40H11Z"/></clipPath></defs><path d="M4 12H46L39 40H11Z" fill="#fff"/><rect id="maagpeil" x="0" y="12" width="50" height="32" fill="#3f9a52" clip-path="url(#kom)"/><path d="M4 12H46L39 40H11Z" fill="none" ${L}/><path d="M27 15L18 27H25L23 36L32 24H25Z" fill="#fff" stroke="#40131f" stroke-width="2"/></svg>`;
 $('blaas').innerHTML=`<svg viewBox="0 0 40 50"><defs><clipPath id="dr"><path d="M20 3Q37 25 35 34A15 13 0 0 1 5 34Q3 25 20 3Z"/></clipPath></defs><path d="M20 3Q37 25 35 34A15 13 0 0 1 5 34Q3 25 20 3Z" fill="#fff"/><rect id="peil" x="0" y="50" width="40" height="50" fill="#ffd23f" clip-path="url(#dr)"/><path d="M20 3Q37 25 35 34A15 13 0 0 1 5 34Q3 25 20 3Z" fill="none" ${L}/></svg>`;
 
-let stand={tempo:30,letters:'beide',dag:0,geluid:true,geleerd:false};
+let stand={tempo:30,wacht:30,letters:'beide',dag:0,geluid:true,geleerd:false};
 try{Object.assign(stand,JSON.parse(localStorage.getItem('wraffies-dag')||'{}'))}catch(e){}
 const bewaar=()=>{try{localStorage.setItem('wraffies-dag',JSON.stringify(stand))}catch(e){}};
 let ac;const wek=()=>{try{ac??=new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}};
@@ -394,8 +396,8 @@ async function ongeluk(){
   $('vloer').innerHTML='<path d="M0 0H200V200H0Z" fill="#d6dcdc"/><path d="M50 0V200M100 0V200M150 0V200M0 50H200M0 100H200M0 150H200" stroke="#b9c4c6" stroke-width="3"/>'+[[100,100],[68,92],[132,96],[86,126],[118,128],[84,70],[118,68],[52,116],[150,120],[100,152]].map(([x,y])=>`<ellipse class="plek" cx="${x}" cy="${y}" rx="29" ry="22" fill="#ffdf5a"/>`).join('');
   plekken=[...document.querySelectorAll('.plek')].map(e=>({e,v:1}));$('dweil').style.transform=`translate(${innerWidth*.8}px,${innerHeight*.86}px)`;
   await new Promise(k=>dweilKlaar=k);if(b!==beurt)return;
-  staat='bad';$('vloer').style.display='none';$('dweil').hidden=true;$('bad').hidden=false;plons();
-  let vorige=0;await wacht(9,t=>{document.querySelector('#balkje i').style.width=t*100+'%';if(t-vorige>.16){vorige=t;toon(500+rnd(300),0,.09,900,.025,'sine')}});if(b!==beurt)return;
+  staat='bad';$('vloer').style.display='none';$('dweil').hidden=true;$('bad').hidden=false;
+  await wacht(stand.wacht,t=>{document.querySelector('#balkje i').style.width=t*100+'%'});if(b!==beurt)return;
   $('opruim').hidden=true;$('hud').hidden=false;staat='ongeluk';plasje.visible=false;for(const o of [...spullen])scene.remove(o);idx=0;balk();
   thuiszetten();hond.position.y=.9;blaas=0;fase=0;duur=stand.tempo*(.9+Math.random()*.3);turbo=false;strooi();await wacht(.3,t=>hond.position.y=.9*(1-t));if(b!==beurt)return;staat='speel'}
 
@@ -499,7 +501,7 @@ $('speel').onclick=$('nogeens').onclick=nieuweDag;$('thuis').onclick=$('stop').o
 addEventListener('contextmenu',e=>e.preventDefault());
 const knoppen=()=>{for(const r of document.querySelectorAll('[data-k]'))for(const b of r.children)b.setAttribute('aria-pressed',r.dataset.k==='geluid'?!!b.dataset.v===!!stand.geluid:b.dataset.v===String(stand[r.dataset.k]))};
 $('ouder').onclick=()=>{knoppen();$('menu').showModal()};$('dicht').onclick=()=>$('menu').close();
-$('menu').onclick=e=>{const k=e.target.parentNode.dataset?.k,v=e.target.dataset.v;if(!k||v===undefined)return;stand[k]=k==='tempo'?+v:k==='geluid'?!!v:v;bewaar();knoppen()};
+$('menu').onclick=e=>{const k=e.target.parentNode.dataset?.k,v=e.target.dataset.v;if(!k||v===undefined)return;stand[k]=k==='tempo'||k==='wacht'?+v:k==='geluid'?!!v:v;bewaar();knoppen()};
 $('tafel').addEventListener('pointerdown',hap);
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({nr,druppels,energie,speelt:staat!=='menu'&&staat!=='einde'}));
 const boot=async d=>{
