@@ -16,3 +16,5 @@ Kleine browserspelletjes voor telefoon, tablet en pc. Geen installatie en geen a
 4. Zet de map ook in de lijst in `sw.js`, zodat het spel zonder internet werkt.
 
 De 3D-spellen gebruiken [three.js](https://threejs.org) r128 (MIT-licentie), te vinden in `lib/`.
+
+De blafjes zijn echte opnames van [Freesound](https://freesound.org), rechtenvrij gedeeld (CC0) door Mewsel, LittleBigSounds en InDaHouse20, via de verzameling [ESC-50](https://github.com/karolpiczak/ESC-50).
