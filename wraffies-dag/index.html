@@ -511,4 +511,7 @@ const boot=async d=>{
   if(d?.speelt&&DAG[d.nr]){druppels=d.druppels||0;energie=d.energie??1;deel(d.nr)}};
 hot?.ready?hot.ready(boot):boot(hot?.data);
 }
+</script><style>.laag button{touch-action:none}</style><script>{let d=null,zelf=null,tz=0;addEventListener('pointerdown',e=>{const b=e.target.closest?.('button,a[href]');d=b&&e.pointerType!=='mouse'&&!b.closest('#pijlen,#cijfers,nav,#opruim,#tanden,#tafel,dialog')?{b,x:e.clientX,y:e.clientY,id:e.pointerId}:null},true);
+addEventListener('pointerup',e=>{const q=d;if(!q||e.pointerId!==q.id)return;d=null;if(q.b.disabled||Math.hypot(e.clientX-q.x,e.clientY-q.y)>90)return;let raak=false;const f=()=>raak=true;addEventListener('click',f,true);setTimeout(()=>{removeEventListener('click',f,true);if(!raak&&q.b.isConnected){q.b.click();zelf=q.b;tz=performance.now()}},70)},true);
+addEventListener('click',e=>{if(e.isTrusted&&zelf&&performance.now()-tz<400&&zelf.contains(e.target)){e.stopPropagation();e.preventDefault()}},true)}
 </script></body></html>

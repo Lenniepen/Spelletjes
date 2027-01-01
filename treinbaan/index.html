@@ -2,7 +2,7 @@
 <html lang="nl"><head><meta charset="utf-8">
 <title>Wraffies treinbaan</title>
 <link rel="icon" href="../img/icoon-192.png"><link rel="apple-touch-icon" href="../img/icoon-192.png">
-<meta name="claude:search" content="Wraffies treinbaan is a wordless 3D toy-railway game for children of about four to seven. The child lays track, by drawing with a finger or by placing loose straight, curved and crossing pieces, and then drives a dog-shaped steam train seen from above or from behind the driver. At stations the train must stop to let animal passengers get on and off. Six puzzles and a free building mode.">
+<meta name="claude:search" content="Wraffies treinbaan is a wordless 3D toy-railway game for children of about four to seven. The child lays track, by drawing with a finger or by placing loose straight, curved and crossing pieces, with switches to set while driving, and then drives a dog-shaped steam train seen from above or from behind the driver. At stations the train must stop to let animal passengers get on and off. Twelve puzzles and a free building mode.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@700&display=swap">
 <style>
@@ -39,8 +39,8 @@ svg{display:block}
 #kaart{background:#2f8fa8;color:#fff}
 #kaart h1{margin:0;font-size:clamp(30px,8.5vw,48px);line-height:1.05}
 #kop{width:min(40vw,24vh,200px)}
-#stenen{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;width:min(100%,430px)}
-#stenen button{height:clamp(76px,14vh,112px);position:relative;background:#8fce7a;box-shadow:0 7px 0 #3c7a3b;font-size:30px;line-height:1}
+#stenen{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;width:min(100%,430px)}@media(min-width:700px) and (min-height:900px){#stenen{width:560px!important}#kop{width:200px}}
+#stenen button{height:clamp(62px,10.5vh,112px);position:relative;background:#8fce7a;box-shadow:0 7px 0 #3c7a3b;font-size:30px;line-height:1}
 #stenen button>svg{width:min(58px,60%)}
 #stenen button.nu{background:#ffc94d;box-shadow:0 7px 0 #b06e12;animation:deint 1.4s infinite}
 #stenen button:disabled{background:#74b9c9;box-shadow:none;border-style:dashed;color:#2b6f80}
@@ -77,20 +77,40 @@ dialog button[aria-pressed=true]{background:#ffc94d}
 #bak button.kies{background:#ffc94d}
 #bak button:disabled{opacity:.4}
 #bak b{position:absolute;right:-7px;top:-9px;min-width:30px;height:30px;border-radius:15px;background:#8f2340;color:#fff;font-size:18px;line-height:30px;text-align:center}
-#start.puls{animation:puls .7s infinite alternate}
-@keyframes puls{to{transform:scale(1.13);box-shadow:0 0 0 8px #fff9}}
+#hendel .puls{animation:puls .7s infinite alternate}
+@keyframes puls{to{filter:brightness(1.25);box-shadow:0 0 0 9px #fff}}
 #links{align-items:end}#links>*{flex:none}#toet,#hamer{width:70px;height:70px}#hamer svg{width:40px}#gum,#leeg{width:62px;height:62px}#gum svg,#leeg svg{width:36px}#toet svg{width:46px}
+#hud{--u:1}@media(min-width:700px) and (min-height:560px){#hud{--u:1.5}}@media(min-width:1000px) and (min-height:900px){#hud{--u:1.7}}@media(max-height:430px){#hud{--u:.82}}
+#onder{left:calc(14px*var(--u));right:calc(14px*var(--u));bottom:calc(14px*var(--u))}#onder div{gap:calc(10px*var(--u))}
+#thuis,#kijk{width:calc(56px*var(--u));height:calc(54px*var(--u));top:calc(10px*var(--u))}#thuis{left:calc(12px*var(--u))}#kijk{right:calc(12px*var(--u))}#thuis svg{width:calc(30px*var(--u))}#kijk svg{width:calc(40px*var(--u))}
+#boven{top:calc(10px*var(--u));left:calc(74px*var(--u));right:calc(74px*var(--u))}#taak{min-height:calc(54px*var(--u))}#taak svg{width:calc(36px*var(--u));height:calc(36px*var(--u))}
+#toet,#hamer{width:calc(68px*var(--u));height:calc(68px*var(--u))}#hamer svg{width:calc(40px*var(--u))}#toet svg{width:calc(44px*var(--u))}#gum,#leeg{width:calc(64px*var(--u));height:calc(64px*var(--u))}#gum svg,#leeg svg{width:calc(38px*var(--u))}
+#bak button{width:calc(74px*var(--u));height:calc(74px*var(--u))}#bak button svg{width:calc(50px*var(--u))}
+#start{width:calc(112px*var(--u));height:calc(88px*var(--u));box-shadow:0 6px 0 #24622f}#start svg{width:calc(88px*var(--u))}
+#onder #hendel{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:calc(5px*var(--u));flex:none;width:calc(206px*var(--u));height:calc(146px*var(--u));padding:calc(7px*var(--u));background:#5b2a36;border:3px solid #40131f;border-radius:calc(24px*var(--u));pointer-events:auto;cursor:grab}
+#hendel button{height:calc(60px*var(--u));border-radius:calc(15px*var(--u));opacity:.55;pointer-events:none;min-width:0}#hendel button svg{width:calc(44px*var(--u))}#hendel button[aria-pressed=true]{opacity:1;border-width:4px;border-color:#fff}#hendel button.puls{opacity:1}
+#hendel [data-g="0"]{background:#e2412e}#hendel [data-g="1"]{background:#ffe08a}#hendel [data-g="2"]{background:#5cc06f}
+#stok{position:absolute;left:50%;bottom:calc(8px*var(--u));width:calc(13px*var(--u));height:calc(58px*var(--u));margin-left:calc(-6.5px*var(--u));background:#d9d3dc;border:3px solid #40131f;border-radius:8px;transform-origin:50% 92%;transition:transform .16s;pointer-events:none}
+#stok::after{content:"";position:absolute;left:50%;top:calc(-14px*var(--u));width:calc(36px*var(--u));height:calc(36px*var(--u));margin-left:calc(-18px*var(--u));border-radius:50%;background:#e2412e;border:3px solid #40131f;box-shadow:inset 5px 5px 0 #ffffff66}
+#hendel[data-g="0"] #stok{transform:rotate(-56deg)}#hendel[data-g="2"] #stok{transform:rotate(56deg)}#hendel[data-g="1"] #stok::after{background:#ffc94d}#hendel[data-g="2"] #stok::after{background:#3f9a52}
+#wissel{position:fixed;right:calc(14px*var(--u));bottom:calc(172px*var(--u));width:calc(92px*var(--u));height:calc(92px*var(--u));border-radius:50%;border-width:4px;background:#fff;box-shadow:0 5px 0 #40131f}#wissel svg{width:calc(66px*var(--u))}
+@media(max-height:430px){#wissel{right:calc(236px*var(--u));bottom:14px}}
+#leeg{position:fixed;right:calc(12px*var(--u));top:calc(10px*var(--u));width:calc(56px*var(--u))!important;height:calc(54px*var(--u))!important}#leeg svg{width:calc(34px*var(--u))!important}
+@media(max-width:400px){#bak{gap:6px!important}#bak button{width:68px;height:72px}#start{width:100px}#start svg{width:80px}}
+#stenen button{align-content:center}#stenen button>svg:not(.st){height:clamp(30px,5vh,56px)}
+.laag button{touch-action:none}
+#links{flex-wrap:nowrap}
 #sleepje{position:fixed;left:-34px;top:-52px;width:68px;pointer-events:none;z-index:7}
 #tel{position:fixed;left:0;right:0;top:26%;text-align:center;font-size:120px;line-height:1;color:#fff;-webkit-text-stroke:4px #40131f;pointer-events:none}
 </style>
 <div id="veld" aria-label="Treinbaan"></div>
 <div id="hud" hidden><button id="thuis" aria-label="Naar de kaart"></button><div id="boven"><div id="taak"></div></div><button id="kijk" aria-label="Wissel van camera"></button>
-<div id="onder"><div id="links"><div id="bak"></div><button id="gum" aria-label="Spoor weghalen"></button><button id="leeg" aria-label="Alles weghalen"></button><button id="hamer" aria-label="Terug naar bouwen"></button><button id="toet" aria-label="Toeteren"></button></div><button id="start" aria-label="Rijden"></button></div></div>
+<div id="onder"><div id="links"><div id="bak"></div><button id="gum" aria-label="Spoor weghalen"></button><button id="leeg" aria-label="Alles weghalen"></button><button id="hamer" aria-label="Terug naar bouwen"></button><button id="toet" aria-label="Toeteren"></button></div><button id="start" aria-label="Rijden"></button><div id="hendel" role="group" aria-label="Hendel" hidden><i id="stok"></i></div></div><button id="wissel" aria-label="Wissel omzetten" hidden></button></div>
 <div id="sleepje" hidden></div><div id="tel" hidden></div><div id="hand" hidden></div><div id="wraf" hidden>wraf!</div>
 <div id="kaart" class="laag"><a href="../" aria-label="Alle spelletjes" style="position:absolute;left:12px;top:12px;width:52px;height:52px;border:3px solid #40131f;border-radius:16px;background:#fff;display:grid;place-items:center"><svg viewBox="0 0 40 40" width="30" aria-hidden="true"><g fill="#e9a83a" stroke="#40131f" stroke-width="3"><rect x="4" y="4" width="13" height="13" rx="3"/><rect x="23" y="4" width="13" height="13" rx="3"/><rect x="4" y="23" width="13" height="13" rx="3"/><rect x="23" y="23" width="13" height="13" rx="3"/></g></svg></a><svg id="kop" viewBox="-62 -46 124 100" aria-hidden="true"></svg><h1>Wraffies treinbaan</h1><div id="stenen"></div><button id="ouder">Voor ouders</button></div>
 <div id="klaar" class="laag" hidden><div><button id="kaartknop" aria-label="Naar de kaart"></button><button id="verder" aria-label="Volgende puzzel"></button></div></div>
 <dialog id="menu"><h2>Voor ouders</h2>
-<p>Puzzels: sleep een stuk spoor naar een vak en tik erop om het te draaien. Vrij bouwen: trek met je vinger een lijn van vak naar vak. Daarna rijdt hij zelf: groen is rijden, rood is stoppen. Bij een station met wachtende dieren moet hij stoppen en ze aantikken.</p>
+<p>Puzzels: sleep een stuk spoor naar een vak en tik erop om het te draaien. Vrij bouwen: trek met je vinger een lijn van vak naar vak. Trek je een lijn vanaf liggend spoor, dan ontstaat een wissel. Daarna rijdt hij zelf met de hendel: hand is stoppen, schildpad is langzaam, haas is snel. Tik op een wissel om hem om te zetten. Bij een station met wachtende dieren moet hij stoppen en ze aantikken.</p>
 <p>Snelheid van de trein</p><div class="rij" data-k="tempo"><button data-v="0.75">Rustig</button><button data-v="1.05">Gewoon</button><button data-v="1.5">Snel</button></div>
 <p>Blaf (tik om te horen)</p><div class="rij"><button data-blaf="0">Chihuahua</button><button data-blaf="1">Klein hondje</button><button data-blaf="2">Buddy</button></div>
 <p>Geluid</p><div class="rij" data-k="geluid"><button data-v="1">Aan</button><button data-v="">Uit</button></div>
@@ -124,12 +144,16 @@ gum:teken('<path d="M15 34L4 24L22 6L36 18L20 34Z" fill="#f0b3ad"/><path d="M13 
 cabine:teken('<path d="M4 34V8Q20 2 36 8V34Z" fill="#8f2340"/><path d="M9 11Q20 7 31 11V24H9Z" fill="#bfe3ee"/><circle cx="20" cy="19" r="6" fill="#eceaec"/>'),
 vogel:teken('<path d="M4 14L20 6L36 14L20 22Z" fill="#8fce7a"/><path d="M20 26V37M14 32L20 38L26 32"/>'),
 fluit:teken('<path d="M8 16H20L34 8V32L20 24H8Z" fill="#ffc94d"/><path d="M12 24V34"/>'),
-stop:teken('<path d="M9 9H31V31H9Z" fill="#fff"/>'),bezem:teken('<path d="M31 4L20 20" stroke-width="5"/><path d="M12 17L27 26L20 37Q8 36 4 28Z" fill="#ffc94d"/><path d="M10 26L8 32M16 29L14 35"/>')});
+hand2:teken('<path d="M11 22V11Q11 8 13.500 8T16 11V6Q16 3 18.500 3T21 6V5Q21 2 23.500 2T26 5V8Q26 6 28.500 6T31 9V25Q31 37 21 37Q14 37 11 31L5 22Q4 18 8 18Z" fill="#fff"/><path d="M16 11V19M21 6V19M26 8V19"/>'),
+schildpad:teken('<path d="M7 26Q8 10 20 10T32 26Z" fill="#3f9a52"/><path d="M13 25L16 16H23L26 25M16 16L13 12M23 16L26 12"/><circle cx="35" cy="21" r="4" fill="#8fce7a"/><path d="M4 26H34M11 27V32M28 27V32"/>'),
+haas:teken('<path d="M26 15Q17 5 14 7T22 18M29 14Q25 2 21 3T25 15" fill="#fff"/><path d="M4 26Q6 17 16 18Q21 19 24 17Q28 13 33 17Q37 21 33 23Q28 25 27 30L31 34H25L21 29L14 30L10 35H4L8 29Q4 29 4 26Z" fill="#fff"/><circle cx="31" cy="19" r="1"/>'),
+oog:teken('<path d="M3 20Q20 3 37 20Q20 37 3 20Z" fill="#fff"/><circle cx="20" cy="20" r="6.500" fill="#2b86cf"/><circle cx="20" cy="20" r="2"/>'),
+wissel:teken('<path d="M4 32H36" stroke="#5c5a66" stroke-width="7"/><path d="M4 32Q26 32 26 6" stroke="#5c5a66" stroke-width="7"/>'),bezem:teken('<path d="M31 4L20 20" stroke-width="5"/><path d="M12 17L27 26L20 37Q8 36 4 28Z" fill="#ffc94d"/><path d="M10 26L8 32M16 29L14 35"/>')});
 const oor='<g><path d="M-20-32C-36-42-56-22-57 4C-57 18-40 20-34 8C-30-2-28-14-20-32Z" fill="#8f8884" stroke="#40131f" stroke-width="3"/><path d="M-53 2L-36-4" stroke="#e2a02f" stroke-width="5"/><path d="M-51-7L-33-12" stroke="#8f2340" stroke-width="5"/><path d="M-47-16L-30-20" stroke="#1d5558" stroke-width="5"/></g>';
 const KOP=oor+`<g transform="scale(-1 1)">${oor}</g><ellipse cy="4" rx="33" ry="36" fill="#eceaec" ${L}/><ellipse cx="15" cy="-10" rx="12" ry="13" fill="#938a8b"/><ellipse cx="-15" cy="-7" rx="5" ry="6" fill="#1d181c"/><ellipse cx="15" cy="-7" rx="5" ry="6" fill="#1d181c"/><circle cx="-17" cy="-10" r="2" fill="#fff"/><circle cx="13" cy="-10" r="2" fill="#fff"/><path d="M0 13V22M-15 16Q-12 26 0 22Q12 26 15 16" fill="none" stroke="#2b2329" stroke-width="2.6" stroke-linecap="round"/><ellipse cy="10" rx="11" ry="9" fill="#f3b79d"/>`;
 IC.trein=teken('<path d="M4 8H20V30H4Z" fill="#8f2340"/><path d="M20 16H42Q54 14 54 23Q54 30 42 30H20Z" fill="#eceaec"/><path d="M28 5H36V16H28Z" fill="#5c5a66"/><path d="M42 14Q34 16 36 26Q42 26 44 17Z" fill="#8f8884"/><circle cx="54" cy="21" r="3" fill="#f3b79d"/><circle cx="12" cy="32" r="5" fill="#5c5a66"/><circle cx="28" cy="32" r="5" fill="#5c5a66"/><circle cx="42" cy="32" r="5" fill="#5c5a66"/>','0 0 60 40');
-$('kop').innerHTML=KOP;$('thuis').innerHTML=$('kaartknop').innerHTML=IC.huis;$('verder').innerHTML=IC.start;$('gum').innerHTML=IC.gum;$('leeg').innerHTML=IC.bezem;$('hamer').innerHTML=IC.hamer;$('toet').innerHTML=IC.fluit;$('hand').innerHTML=IC.hand;$('klaar').insertAdjacentHTML('afterbegin',IC.ster);
-let stand={klaar:[],open:false,geluid:true,tempo:1.05,baan:{},cabine:null};
+$('kop').innerHTML=KOP;$('thuis').innerHTML=$('kaartknop').innerHTML=IC.huis;$('verder').innerHTML=IC.start;$('gum').innerHTML=IC.gum;$('leeg').innerHTML=IC.bezem;$('hamer').innerHTML=IC.hamer;$('toet').innerHTML=IC.fluit;$('start').innerHTML=IC.trein+`<svg viewBox="0 0 88 16" aria-hidden="true"><path d="M8 8H70M62 2L76 8L62 14Z" stroke="#fff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" fill="#fff"/></svg>`;$('hendel').insertAdjacentHTML('afterbegin',[IC.hand2,IC.schildpad,IC.haas].map((q,i)=>`<button data-g="${i}" aria-label="${['Stoppen','Langzaam rijden','Snel rijden'][i]}">${q}</button>`).join(''));$('hand').innerHTML=IC.hand;$('klaar').insertAdjacentHTML('afterbegin',IC.ster);
+let stand={klaar:[],open:false,geluid:true,tempo:1.05,baan:{},kijk:null};
 try{Object.assign(stand,JSON.parse(localStorage.getItem('wraffies-treinbaan')||'{}'))}catch(e){}
 const bewaar=()=>{try{localStorage.setItem('wraffies-treinbaan',JSON.stringify(stand))}catch(e){}};
 let ac;const wek=()=>{try{ac??=new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}};
@@ -144,7 +168,19 @@ function woef(t=0){
   laadBlaf().then(bs=>{for(let i=0;i<n;i++){const b=ac.createBufferSource(),g=ac.createGain();b.buffer=bs[(i+(n===1&&Math.random()<.5?1:0))%bs.length];b.playbackRate.value=hoog;g.gain.value=.5;b.connect(g).connect(ac.destination);b.start(Math.max(ac.currentTime,wanneer)+i*.3)}}).catch(()=>{})}
 for(const b of document.querySelectorAll('[data-blaf]')){const zet=()=>{for(const q of document.querySelectorAll('[data-blaf]'))q.setAttribute('aria-pressed',+q.dataset.blaf===blafNr)};zet();b.onclick=()=>{wek();blafNr=+b.dataset.blaf;blafBuf=null;try{localStorage.setItem('spelletjes-blaf',blafNr)}catch(e){}zet();woef()}}
 function plons(){if(!stand.geluid||!ac)return;const n=ac.sampleRate*.5,b=ac.createBuffer(1,n,ac.sampleRate),k=b.getChannelData(0);for(let i=0;i<n;i++)k[i]=(Math.random()*2-1)*(1-i/n)**2;const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=b;f.type='lowpass';f.frequency.value=900;g.gain.value=.3;s.connect(f).connect(g).connect(ac.destination);s.start()}
-const toeter=()=>{for(const [f,v] of [[466,.06],[587,.05],[698,.04]]){toon(f,0,.28,f,v);toon(f,.36,.6,f*.97,v)}};
+// stoomfluit: drie pijpen die even moeten opkomen, met stoomruis erdoor en een beetje echo
+let fluitBuf=null,pufBuf=null,fluitT=-9;
+function maakFluit(){const r=22050,n=r*2.6|0,b=ac.createBuffer(1,n,r),d=b.getChannelData(0),fase=[0,0,0],F=[392,494,587],G=[1,.85,.7];let n1=0,n2=0,tril=0;
+  for(let i=0;i<n;i++){const t=i/r,stoot=t<.34?[t,.3]:[t-.42,1.35],q=stoot[0],l=stoot[1];tril+=((Math.random()*2-1)-tril)*.004;
+    const op=q<0?0:Math.min(1,q/.07),af=q>l?Math.max(0,1-(q-l)/.16):1,e=Math.max(0,op*af),buig=(1-.13*Math.exp(-Math.max(0,q)*16))*(1-.1*(1-af))*(1+tril*.05);let w=0;
+    for(let p=0;p<3;p++){fase[p]+=F[p]*buig/r*6.28318;const a=fase[p];w+=G[p]*(Math.sin(a)+.32*Math.sin(3*a+.4)+.16*Math.sin(2*a)+.09*Math.sin(5*a))}
+    const ruis=Math.random()*2-1;n1+=(ruis-n1)*.42;n2+=(n1-n2)*.09;const stoom=(n1-n2)*(.35+1.1*Math.exp(-Math.max(0,q)*14));
+    d[i]=Math.tanh((w*.42*(1+tril*3)+stoom)*.9)*e}
+  for(const [v,g] of [[.11,.28],[.23,.2],[.37,.12]]){const k=v*r|0;for(let i=n-1;i>=k;i--)d[i]+=d[i-k]*g}return b}
+function maakPuf(){const r=22050,n=r*.22|0,b=ac.createBuffer(1,n,r),d=b.getChannelData(0);let a=0,c=0;for(let i=0;i<n;i++){const t=i/r;a+=((Math.random()*2-1)-a)*.3;c+=(a-c)*.03;d[i]=(a-c)*2*Math.min(1,t/.008)*Math.exp(-t*19)}return b}
+function speel(b,v){const q=ac.createBufferSource(),g=ac.createGain();q.buffer=b;g.gain.value=v;q.connect(g).connect(ac.destination);q.start()}
+const toeter=()=>{if(!stand.geluid||!ac||ac.currentTime-fluitT<1.1)return;fluitT=ac.currentTime;speel(fluitBuf??=maakFluit(),.2)};
+const puf=()=>{if(stand.geluid&&ac)speel(pufBuf??=maakPuf(),.13)};
 
 /* ---------- puzzels ----------
 richtingen: 0 rechts, 1 omlaag, 2 links, 3 omhoog.  A begin, Z eind, K halte met passagiers (hoofdletter = spoor ligt, kleine letter = staand spoor)
@@ -155,10 +191,24 @@ const PUZZELS=[
 {k:['......','A.~~.Z','..~~..','.T..T.'],pad:'1,1 1,0 2,0 3,0 4,0 4,1'},
 {k:['T....T','A...T.','..~~T.','..K..Z','T..T..'],pad:'1,1 1,2 1,3 2,3 3,3 4,3'},
 {k:['A....T','T~~.k.','......','..~~~T','..K..Z'],pad:'1,0 2,0 3,0 4,0 4,1 4,2 3,2 2,2 1,2 1,3 1,4 2,4 3,4 4,4'},
-{k:['T....T','......','T..~k.','A.....','~~.~~.','T.z.T.'],pad:'1,3 2,3 3,3 4,3 4,2 4,1 3,1 2,1 2,2 2,3 2,4'}];
+{k:['T....T','......','T..~k.','A.....','~~.~~.','T.z.T.'],pad:'1,3 2,3 3,3 4,3 4,2 4,1 3,1 2,1 2,2 2,3 2,4'},
+{k:['T..K.T','~~.~.T','A....T','T~.~.Z','T~.K.T'],pad:'1,2 2,2 3,2 4,2 4,1 4,0 3,0 2,0 2,1 2,2 2,3 2,4 3,4 4,4 4,3'},
+// vanaf hier wissels (W ligt vast): [stam, rechtdoor, afslag]; paden met | zijn losse takken, hun eerste en laatste vak ligt er al
+{k:['T....T','..K..T','AW.W.Z','T..T..'],w:{'1,2':[2,0,3],'3,2':[0,2,3]},pad:'0,2 1,2 2,2 3,2 4,2 5,2|1,2 1,1 2,1 3,1 3,2'},
+{k:['..K..T','AW.W..','.T~~.W','T.~~k.','~.~T.W','.T..Z.'],w:{'1,1':[2,0,3],'3,1':[0,2,3],'5,2':[3,1,2],'5,4':[1,3,2]},pad:'0,1 1,1 2,1 3,1 4,1 5,1 5,2 5,3 5,4 5,5 4,5|1,1 1,0 2,0 3,0 3,1|5,2 4,2 4,3 4,4 5,4'},
+{k:['..K..T','AW.~..','T..~WZ','..K..T'],w:{'1,1':[3,1,2],'4,2':[3,1,0]},pad:'0,1 1,1 1,0 2,0 3,0 4,0 4,1 4,2 5,2|4,2 4,3 3,3 2,3 1,3 1,2 1,1'},
+{k:['T~~.K.T','.T~.~WZ','AW....T','T.~.~.T','T.K.T.T'],w:{'1,2':[0,2,1],'5,1':[1,3,0]},pad:'0,2 1,2 2,2 3,2 4,2 5,2 5,1 6,1|5,1 5,0 4,0 3,0 3,1 3,2 3,3 3,4 2,4 1,4 1,3 1,2'},
+{k:['T.KW..T','T.~.~.T','~.~k~WZ','AW~.~.T','T..WK.T'],w:{'1,3':[3,1,2],'3,0':[2,0,1],'3,4':[2,0,3],'5,2':[3,1,0]},pad:'0,3 1,3 1,2 1,1 1,0 2,0 3,0 4,0 5,0 5,1 5,2 6,2|5,2 5,3 5,4 4,4 3,4 2,4 1,4 1,3|3,0 3,1 3,2 3,3 3,4'}];
+const PLAATJE=['recht','bocht','bocht','poesje','poesje','kruis','kruis','wissel','wissel','wissel','wissel','wissel'];
 const VRIJ={vrij:true,k:['......T','.....K.','.k.....','...~~..','.......','..LS...','T.....T']}; // S begin en halte 1, L ligt er vast voor
 const D=[[1,0],[0,1],[-1,0],[0,-1]],om=d=>(d+2)%4,sl=(x,y)=>x+','+y;
-const soort=l=>l.length>2?'kruis':l.length<2||om(l[0])===l[1]?'recht':'bocht';
+const soort=l=>l.length>3?'kruis':l.length>2?'wissel':l.length<2||om(l[0])===l[1]?'recht':'bocht';
+
+// een wissel is [stam, rechtdoor, afslag]; om[k] in zetW zegt welke kant open staat
+let zetW={};const keuzes=new Set(),isKeuze=k=>P.vrij?keuzes.has(k):P.kies.has(k);
+const mond=(l,e)=>l&&(l.includes(e)||l.length===1&&om(l[0])===e);
+const uitgang=(l,e,k)=>l.length>3||l.length===1?om(e):l.length===3?(e===l[0]?l[1+(zetW[k]||0)]:l[0]):l.find(d=>d!==e);
+const maakW=(r,stam)=>{const p=r.find(d=>r.includes(om(d))),t=r.find(d=>d!==p&&d!==om(p)),q=stam===om(p)?stam:p;return [q,om(q),t]};
 
 /* ---------- 3D ---------- */
 const veld=$('veld');let R,scene,cam,hond,D3=!!window.THREE,tijd=0,vorig=0,bolG;
@@ -192,23 +242,27 @@ function wiel(o,r,x,z,k='#5c5a66'){const w=new THREE.Group();rol(w,k,r,.09,0,0,0
 function maakLoc(){const o=new THREE.Group(),wit='#eeecef',grijs='#8f8785',S=['#e2a02f','#f0b3ad','#8f2340','#1d5558','#e4e4e2','#6d6670'];
   const streep=new THREE.MeshStandardMaterial({roughness:1,map:doek(8,120,g=>{for(let i=0;i<10;i++){g.fillStyle=S[i%6];g.fillRect(0,i*12,8,12)}})});
   doos(o,'#8f2340',1.16,.1,.5,0,.25,0);rol(o,wit,.25,.62,.12,.53,0,'x');bol(o,grijs,.2,.1,.2,.02,.72,0);
-  doos(o,wit,.36,.5,.54,-.38,.54,0);doos(o,'#7cc4f2',.18,.18,.56,-.38,.64,0);doos(o,'#8f2340',.48,.06,.64,-.38,.82,0);
+  doos(o,'#8f2340',.5,.06,.6,-.42,.3,0);for(const z of [-.28,.28]){doos(o,wit,.5,.26,.04,-.42,.43,z);doos(o,'#ffc94d',.52,.04,.07,-.42,.57,z)}doos(o,wit,.04,.26,.56,-.65,.43,0);doos(o,'#ffc94d',.06,.04,.6,-.65,.57,0);
   rol(o,grijs,.07,.24,.2,.86,0,'y',.055);rol(o,streep,.1,.08,.2,.99,0,'y');
   const k=new THREE.Group();k.position.set(.52,.56,0);k.rotation.y=.12;o.add(k);bol(k,wit,.26,.29,.3,0,0,0);bol(k,wit,.2,.15,.2,.17,-.09,0);bol(k,'#f3b79d',.06,.07,.085,.36,-.04,0);
   bol(k,'#938a8b',.06,.13,.12,.2,.08,.15).rotation.y=-.5;for(const z of [-.13,.14]){bol(k,'#1d181c',.03,.055,.045,z>0?.245:.22,.07,z);bol(k,'#fff',.012,.017,.016,z>0?.27:.245,.09,z+.015)}
   o.oren=[-1,1].map(z=>{const q=new THREE.Group();q.position.set(-.04,.2,z*.2);bol(q,grijs,.12,.24,.04,-.03,-.19,z*.05);bol(q,streep,.085,.19,.03,.0,-.19,z*.075);q.z=z;k.add(q);return q});
-  o.staart=new THREE.Group();o.staart.position.set(-.56,.6,0);bol(o.staart,streep,.045,.16,.045,0,.13,0);o.staart.rotation.z=.7;o.add(o.staart);
+  o.staart=new THREE.Group();o.staart.position.set(-.69,.5,0);bol(o.staart,streep,.045,.16,.045,0,.13,0);o.staart.rotation.z=.7;o.add(o.staart);
   for(const z of [-.27,.27])for(const x of [-.42,0,.42])wiel(o,x?.13:.15,x,z,'#40131f');o.plek=[-.38,.62,.34];o.pijp=[.2,1.05];return o}
 const SCH=.62,TUSSEN=.74;let mat3,railG,decorG,mensG,loc,rijtuig,spook,mark,zee;
 function maakRijtuig(){const o=new THREE.Group();doos(o,'#1c7a7f',1,.1,.56,0,.26,0);for(const z of [-.27,.27])doos(o,'#1c7a7f',1,.24,.04,0,.4,z);for(const x of [-.48,.48])doos(o,'#1c7a7f',.04,.24,.56,x,.4,0);for(const x of [-.24,.24])doos(o,'#ffc94d',.1,.1,.46,x-.1,.36,0);doos(o,'#40131f',.3,.05,.06,.62,.24,0);for(const z of [-.27,.27])for(const x of [-.32,.32])wiel(o,.13,x,z,'#40131f');return o}
 let recG,boG;
 function spoorDeel(l,m='#6d6b76',h='#a8744a'){const o=new THREE.Group(),s=soort(l);
   const recht=as=>{const g=new THREE.Group();for(const z of [-.13,.13])doos(g,m,1,.05,.045,0,.055,z);for(let i=0;i<4;i++)doos(g,h,.11,.035,.44,-.375+i*.25,.018,0);g.rotation.y=as?Math.PI/2:0;o.add(g)};
-  if(s==='kruis'){recht(0);recht(1)}else if(s==='recht')recht(l[0]%2);
+  if(s==='kruis'){recht(0);recht(1)}else if(s==='recht')recht(l[0]%2);else if(s==='wissel'){recht(l[0]%2);o.add(spoorDeel([l[0],l[2]],m,h))}
   else{const g=new THREE.Group();boG??=[.37,.63].map(r=>{const t=new THREE.TorusGeometry(r,.026,6,14,Math.PI/2);t.rotateX(Math.PI/2);t.rotateY(Math.PI);t.translate(.5,.06,.5);return t});for(const t of boG){const b=new THREE.Mesh(t,mat(m));b.castShadow=true;g.add(b)}
     for(let i=0;i<4;i++){const a=Math.PI+(i+.5)*Math.PI/8,b=doos(g,h,.44,.035,.1,.5+Math.cos(a)*.5,.018,.5+Math.sin(a)*.5);b.rotation.y=-a}
     const [a,b]=l,d=(a+1)%4===b?a:b;g.rotation.y=-d*Math.PI/2;o.add(g)}return o}
 function bord(n){const t=doek(64,64,g=>{g.fillStyle=KLEURNR[n-1];g.beginPath();g.arc(32,32,31,0,7);g.fill();g.fillStyle='#fff';g.font='700 44px Quicksand,Arial,sans-serif';g.textAlign='center';g.fillText(n,32,48)});return new THREE.MeshBasicMaterial({map:t,transparent:true})}
+// huisje met een schuin dak naar de speler toe; op dat dak staat het cijfer (of plaatje) groot
+function huisje(kl,tekst){const g=new THREE.Group();doos(g,'#fff6e0',.32,.26,.2,0,.2,-.04);doos(g,'#8f2340',.1,.16,.02,0,.16,.07);
+  const t=doek(128,128,c=>{c.fillStyle=kl;c.fillRect(0,0,128,128);c.strokeStyle='#fff';c.lineWidth=7;c.strokeRect(5,5,118,118);c.fillStyle='#fff';if(tekst==='poot'){for(const [x,y,a,b] of [[64,82,27,22],[32,54,11,14],[53,36,11,15],[76,36,11,15],[97,54,11,14]]){c.beginPath();c.ellipse(x,y,a,b,0,0,7);c.fill()}}else if(tekst==='thuis'){c.beginPath();c.moveTo(64,24);c.lineTo(106,62);c.lineTo(94,62);c.lineTo(94,102);c.lineTo(34,102);c.lineTo(34,62);c.lineTo(22,62);c.fill()}else{c.font='700 104px Quicksand,Arial,sans-serif';c.textAlign='center';c.fillText(tekst,64,101)}}),v=new THREE.MeshBasicMaterial({map:t}),z=mat(kl);
+  const d=new THREE.Mesh(new THREE.BoxGeometry(.42,.04,.42),[z,z,v,z,z,z]);d.position.set(0,.44,.0);d.rotation.x=.62;d.castShadow=true;g.add(d);return g}
 const DIER=[['#f28a35','kat'],['#d9d3dc','konijn'],['#f3a9b8','varken'],['#a9713f','beer'],['#ffd84d','eend']];
 function dier(){const [k,s]=DIER[rnd(5)],o=new THREE.Group();bol(o,k,.3,.34,.26,0,.34,0);bol(o,k,.27,.25,.25,0,.8,0);for(const x of [-.1,.1]){bol(o,'#1d181c',.035,.045,.03,x,.84,.23)}
   if(s==='kat')for(const x of [-.16,.16]){const c=new THREE.Mesh(new THREE.ConeGeometry(.09,.2,4),mat(k));c.position.set(x,1.05,0);o.add(c)}
@@ -227,61 +281,77 @@ function start3d(){
   new ResizeObserver(kader).observe(veld);requestAnimationFrame(lus)}
 
 /* ---------- toestand ---------- */
-let P=null,nr=-1,W=5,H=3,rail={},vast={},haltes=[],staat='kaart',keuze=null,gum=false,mis=0,beurt=0,tweens=[],snippers=[],hintB=null,fout=null,blafT=10,cabine=false,schudT=0;
-let segs=[],S=0,v=0,gas=false,remdoel=null,eind=false,aan=[],dichtbij=null,nu=null; // rijden
+let P=null,nr=-1,W=5,H=3,rail={},vast={},haltes=[],staat='kaart',keuze=null,gum=false,mis=0,beurt=0,tweens=[],snippers=[],hintB=null,fout=null,blafT=10,kijk=0,schudT=0;
+let segs=[],S=0,v=0,gas=0,vooruit=null,wisA=null,remdoel=null,eind=false,aan=[],dichtbij=null,nu=null; // rijden
 const wacht=(d,f=()=>{})=>new Promise(k=>tweens.push({t:0,d,f,k}));
 const px=x=>x-(W-1)/2,pz=y=>y-(H-1)/2,vakT=(x,y)=>P.k[y]?.[x]??'T';
-const route=P=>P.pad.split(' ').map(s=>s.split(',').map(Number));
-function voorraad(P){ // de vaste stukken (haltes) horen niet in de bak
-  const r=route(P),begin=[0,P.k.findIndex(q=>q[0]==='A')];let ey=P.k.findIndex(q=>/z/i.test(q)),ex=P.k[ey].search(/z/i);const vol=[begin,...r,[ex,ey]],per={};
-  for(let i=1;i<vol.length-1;i++){const [x,y]=vol[i],d=q=>D.findIndex(([a,b])=>a===q[0]-x&&b===q[1]-y),k=sl(x,y);if('Kk'.includes(P.k[y][x]))continue;(per[k]??=[]).push(d(vol[i-1]),d(vol[i+1]))}
+function voorraad(P){ // de vaste stukken (haltes en wissels) horen niet in de bak
+  const per={};let ket;P.kies=new Set();if(P.pad.includes('|'))ket=P.pad.split('|').map(q=>q.split(' ').map(s=>s.split(',').map(Number)));else{const ey=P.k.findIndex(q=>/z/i.test(q));ket=[[[0,P.k.findIndex(q=>q[0]==='A')],...P.pad.split(' ').map(s=>s.split(',').map(Number)),[P.k[ey].search(/z/i),ey]]]}
+  for(const vol of ket)for(let i=1;i<vol.length-1;i++){const [x,y]=vol[i],d=q=>D.findIndex(([a,b])=>a===q[0]-x&&b===q[1]-y),k=sl(x,y);if('KkW'.includes(P.k[y][x])){if(P.k[y][x]==='W'&&d(vol[i-1])===P.w[k][0])P.kies.add(k);continue}(per[k]??=[]).push(d(vol[i-1]),d(vol[i+1]))}
   const n={recht:0,bocht:0,kruis:0};for(const l of Object.values(per))n[soort(l)]++;return {n,per}}
 const over=()=>{const n={...P.bak};for(const k in rail)if(!vast[k])n[soort(rail[k])]--;return n};
+const maat=()=>parseFloat(getComputedStyle($('hud')).getPropertyValue('--u'))||1;
 function kader(){
   const w=veld.clientWidth,h=veld.clientHeight;if(!w||!h||!P)return;R.setSize(w,h,false);cam.aspect=w/h;cam.clearViewOffset();
-  if(cabineAan()){cam.fov=w<h?66:50;cam.updateProjectionMatrix();return}
-  cam.fov=30;const q=new THREE.Vector3(),top=1-2*70/h,bodem=-1+2*(h<430?24:112)/h;
+  if(cabineAan()){cam.fov=kijk===2?(w<h?78:58):w<h?66:50;cam.updateProjectionMatrix();return}
+  cam.fov=30;const q=new THREE.Vector3(),m=maat(),top=1-2*(h<430?60:88*m)/h,bodem=-1+2*(h<430?24:(staat==='bouw'?112:w>h?92:176)*m)/h;
   for(let a=5;a<60;a+=.25){cam.clearViewOffset();cam.position.set(0,a*.82,a*.58);cam.lookAt(0,0,0);cam.updateMatrixWorld();cam.updateProjectionMatrix();let l=0,o=-9,u=9;for(const x of [-W/2-.05,W/2+.05])for(const z of [-H/2,H/2]){q.set(x,0,z).project(cam);l=Math.max(l,Math.abs(q.x));o=Math.max(o,q.y);u=Math.min(u,q.y)}
     if(l<.985&&o-u<top-bodem){const s=(top+bodem)/2-(o+u)/2;cam.setViewOffset(w,h,0,s*h/2,w,h);cam.updateProjectionMatrix();break}}}
-const cabineAan=()=>cabine&&['rijdt','halte','terug','feest'].includes(staat);
+const cabineAan=()=>kijk>0&&['rijdt','halte','terug','feest'].includes(staat);
 function landschap(){
   while(decorG.children.length)decorG.remove(decorG.children[0]);const n=128,t=doek(W*n,H*n,g=>{for(let y=0;y<H;y++)for(let x=0;x<W;x++){g.fillStyle=(x+y)%2?'#a5dc8d':'#98d381';g.fillRect(x*n,y*n,n,n);if(vakT(x,y)==='~'){g.fillStyle='#4aa9be';g.fillRect(x*n,y*n,n,n);g.strokeStyle='#8fd3df';g.lineWidth=7;g.lineCap='round';g.beginPath();g.moveTo(x*n+26,y*n+64);g.quadraticCurveTo(x*n+45,y*n+44,x*n+64,y*n+64);g.quadraticCurveTo(x*n+83,y*n+84,x*n+102,y*n+64);g.stroke()}}g.strokeStyle='#ffffffcc';g.lineWidth=6;g.setLineDash([18,20]);g.strokeRect(9,9,W*n-18,H*n-18)});
   const m=new THREE.Mesh(new THREE.PlaneGeometry(W,H),new THREE.MeshStandardMaterial({map:t,roughness:1}));m.rotation.x=-Math.PI/2;m.position.y=.002;m.receiveShadow=true;decorG.add(m);
-  haltes=[];rail={};vast={};let num=0;
-  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const c=vakT(x,y);if(c==='T')decorG.add(boom(px(x),pz(y),.85));if('.~T'.includes(c))continue;
+  haltes=[];rail={};vast={};zetW={};let num=0;
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const c=vakT(x,y);if(c==='T')decorG.add(boom(px(x),pz(y),.85));if('.~T'.includes(c))continue;if(c==='W'){rail[sl(x,y)]=P.w[sl(x,y)];vast[sl(x,y)]=true;continue}
     const as='kz'.includes(c)?1:0,k=sl(x,y);rail[k]=[as,as+2];vast[k]=true;if(c==='L')continue;
     const h={x,y,k,as,soort:c.toUpperCase(),mensen:[],nr:P.vrij?(c==='S'?1:++num+1):0};haltes.push(h);const g=new THREE.Group();doos(g,c.toUpperCase()==='Z'?'#ffc94d':'#d9c9b0',.98,.09,.22,0,.045,-.36);
-    if(h.soort==='Z'){doos(g,'#fff6e0',.3,.3,.16,.28,.24,-.42);const d=new THREE.Mesh(new THREE.ConeGeometry(.26,.2,4),mat('#e2412e'));d.position.set(.28,.49,-.42);d.rotation.y=Math.PI/4;d.castShadow=true;g.add(d)}
-    else if(h.soort!=='A'){doos(g,'#fff6e0',.36,.04,.2,-.26,.46,-.4);for(const q of [-.4,-.12])doos(g,'#8f2340',.03,.4,.03,q,.25,-.43)}
-    g.rotation.y=as?-Math.PI/2:0;g.position.set(px(x),0,pz(y));decorG.add(g);if(h.nr){const b=new THREE.Sprite(new THREE.SpriteMaterial({map:bord(h.nr).map}));b.scale.setScalar(.36);const p=perron(h,.42);b.position.set(p[0],.72,p[1]);decorG.add(b)}}
+    g.rotation.y=as?-Math.PI/2:0;g.position.set(px(x),0,pz(y));decorG.add(g);if(h.soort==='A')continue;
+    const b=huisje(h.nr?KLEURNR[h.nr-1]:h.soort==='Z'?'#e2412e':'#1c7a7f',h.nr||(h.soort==='Z'?'thuis':'poot')),p=perron(h,as?-.34:.33);b.position.set(p[0],.06,p[1]-.03);decorG.add(b)}
   for(let i=0;i<34;i++){const a=i*.77,r=1.25+(i*37%10)/9;const x=Math.cos(a)*(W/2+1.2)*r,z=Math.sin(a)*(H/2+1.2)*r;if(Math.abs(x)>W/2+.7||Math.abs(z)>H/2+.7)decorG.add(boom(x,z,.8+(i%4)*.2))}
   for(let i=0;i<9;i++){const a=i*.7,b=bol(decorG,['#74bb66','#7fc4a0','#6cb38f'][i%3],6,3.2,6,Math.cos(a)*25,-.6,Math.sin(a)*25);b.castShadow=false}
   const b=haltes.find(h=>'AS'.includes(h.soort));P.begin=b;if(b.soort==='A')for(const i of [1,2]){const s=spoorDeel([0,2]);s.position.set(px(b.x-i),0,pz(b.y));decorG.add(s)}}
 // plek op het perron, i langs het spoor (-.5 tot .5)
 function perron(h,i){return h.as?[px(h.x)+.37,pz(h.y)+i]:[px(h.x)+i,pz(h.y)-.37]}
-function tekenRail(){while(railG.children.length)railG.remove(railG.children[0]);for(const k in rail){const [x,y]=k.split(',').map(Number),o=spoorDeel(rail[k]);o.position.set(px(x),0,pz(y));if(vakT(x,y)==='~')doos(o,'#c08a55',.98,.05,.98,0,-.005,0);railG.add(o)}bakje()}
+function tekenRail(){if(P.vrij)zoekBereik();while(railG.children.length)railG.remove(railG.children[0]);for(const k in rail){const [x,y]=k.split(',').map(Number),o=spoorDeel(rail[k]);o.position.set(px(x),0,pz(y));if(vakT(x,y)==='~')doos(o,'#c08a55',.98,.05,.98,0,-.005,0);if(rail[k].length===3&&isKeuze(k))o.add(pijlOp(rail[k],zetW[k]||0));o.k=k;railG.add(o)}bakje()}
+// gele pijl op de wissel: daar gaat de trein heen
+function pijlOp(l,z){const g=new THREE.Group(),a=D[l[0]],b=D[l[1+z]],m=new THREE.MeshBasicMaterial({color:'#ffc94d'}),p=[];for(let i=0;i<=10;i++){const t=i/10;if(!z)p.push(new THREE.Vector3(a[0]*(.36-t*.56),.13,a[1]*(.36-t*.56)));else{const q=.15+t*.62,u=1-q;p.push(new THREE.Vector3((a[0]*u*u+b[0]*q*q)*.5,.13,(a[1]*u*u+b[1]*q*q)*.5))}}
+  const t=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p),12,.055,6),m);g.add(t);const e=p[10],r=e.clone().sub(p[9]).normalize(),c=new THREE.Mesh(new THREE.ConeGeometry(.15,.24,12),m);c.scale.z=.5;c.position.copy(e).addScaledVector(r,.1);c.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),r);g.add(c);g.name='pijl';return g}
+function zetOm(k){ // wissel omzetten; kan niet meer als de trein er al op staat
+  const l=rail[k];if(l?.length!==3||!isKeuze(k))return false;
+  if(staat!=='bouw'){const i=segs.findIndex(q=>sl(q.x,q.y)===k&&q.a+.38>S),q=segs[i],op=segs.some(q=>sl(q.x,q.y)===k&&q.a+.38<=S&&q.a+q.l>S-.5);if(op){toon(150,0,.12,120,.08,'square');return true}
+    zetW[k]=zetW[k]?0:1;if(q&&i>0){segs.length=i;eind=false;if(remdoel!==null&&!segs.some(q=>nuDoel&&q.x===nuDoel.x&&q.y===nuDoel.y))remdoel=null;strek()}}
+  else zetW[k]=zetW[k]?0:1;
+  toon(210,0,.05,160,.12,'square');toon(430,.07,.07,400,.09,'square');stand.wisselt=true;$('hand').hidden=true;tekenRail();vooruit=null;return true}
+function wisselKnop(){ // grote knop voor de eerstvolgende wissel waar hij nog iets te kiezen heeft
+  let g=null;if(staat==='rijdt'||staat==='halte')for(const q of segs){if(q.a+.38<=S)continue;if(q.a>S+2.9)break;const l=rail[sl(q.x,q.y)];if(l?.length===3&&q.e===l[0]){g=sl(q.x,q.y)+(zetW[sl(q.x,q.y)]||0);break}}
+  if(g===vooruit)return;vooruit=g;$('wissel').hidden=!g;if(!g){wisA=null;return}wisA=g.slice(0,-1);const l=rail[wisA],aan=zetW[wisA]||0,links=(om(l[0])+3)%4===l[2],p=(z,d,pt)=>`<g stroke="${z?'#40131f':'#d8cfc6'}" stroke-width="13"><path d="${d}"/></g><g stroke="${z?'#ffc94d':'#d8cfc6'}" stroke-width="7"><path d="${d}"/></g><path d="${pt}" fill="${z?'#ffc94d':'#d8cfc6'}" stroke="${z?'#40131f':'#d8cfc6'}" stroke-width="3"/>`,re=p(!aan,'M30 56V22','M18 22L30 6L42 22Z'),af=p(aan,'M30 56Q30 34 46 34','M44 22L57 34L44 46Z');
+  $('wissel').innerHTML=`<svg viewBox="0 0 60 60" aria-hidden="true"><g fill="none" stroke-linejoin="round" ${links?'transform="translate(60 0) scale(-1 1)"':''}>${aan?re+af:af+re}</g></svg>`;
+  if(!stand.wisselt)wacht(.1).then(()=>{if(!wisA)return;const r=$('wissel').getBoundingClientRect();$('hand').hidden=false;$('hand').style.transform=`translate(${r.left+r.width*.4}px,${r.top+r.height*.5}px)`})}
 function bakje(){if(P.vrij){$('bak').innerHTML='';return}const n=over();$('bak').innerHTML=['recht','bocht','kruis'].filter(s=>P.bak[s]).map(s=>`<button data-s="${s}" class="${keuze===s?'kies':''}" ${n[s]>0?'':'disabled'} aria-label="${s}">${IC[s]}<b>${n[s]}</b></button>`).join('')}
-function open(i){beurt++;nr=i;P=i<0?VRIJ:PUZZELS[i];W=P.k[0].length;H=P.k.length;if(!P.vrij){const q=voorraad(P);P.bak=q.n;P.opl=q.per}mis=0;keuze=null;gum=false;hintB=null;fout=null;tweens=[];cabine=stand.cabine??!!P.vrij;
+function open(i){beurt++;nr=i;P=i<0?VRIJ:PUZZELS[i];W=P.k[0].length;H=P.k.length;if(!P.vrij){const q=voorraad(P);P.bak=q.n;P.opl=q.per}mis=0;keuze=null;gum=false;hintB=null;fout=null;tweens=[];kijk=stand.kijk??(P.vrij?1:0);
   $('kaart').hidden=$('klaar').hidden=true;$('hud').hidden=false;landschap();const b=stand.baan[i];if(b)for(const k in b)if(!vast[k])rail[k]=b[k];bouwen();if(i===0&&!stand.klaar.includes(0)||P.vrij&&!b)doeVoor()}
-function knopstand(){const b=staat==='bouw';$('bak').hidden=!b||P.vrij;$('gum').hidden=!b||!P.vrij;$('leeg').hidden=!b;$('hamer').hidden=$('toet').hidden=$('kijk').hidden=b;$('gum').style.background=gum?'#ffc94d':'';$('kijk').innerHTML=cabine?IC.vogel:IC.cabine;
-  const s=b||!gas;$('start').innerHTML=s?IC.start:IC.stop;$('start').className=s?'':'stop';$('start').setAttribute('aria-label',s?'Rijden':'Stoppen');
+function knopstand(){const b=staat==='bouw';$('bak').hidden=!b||P.vrij;$('gum').hidden=!b||!P.vrij;$('leeg').hidden=!b;$('hamer').hidden=$('toet').hidden=$('kijk').hidden=$('hendel').hidden=b;$('start').hidden=!b;if(b){$('wissel').hidden=true;vooruit=wisA=null}$('gum').style.background=gum?'#ffc94d':'';$('kijk').innerHTML=[IC.cabine,IC.oog,IC.vogel][kijk];
+  $('start').className='';zetHendel();
   $('taak').innerHTML=P.vrij?IC.trein:haltes.filter(h=>h.soort==='K').map(h=>`<span class="${h.klaar?'af':''}">${IC.poesje}</span>`).join('')+IC.huis}
-function bouwen(){staat='bouw';gas=false;v=0;remdoel=null;dichtbij=null;nu=null;$('tel').hidden=true;for(const h of haltes)h.klaar=false;aan=[];mensen();beginStand();tekenRail();knopstand();kader()}
+function zetHendel(){$('hendel').dataset.g=gas;for(const q of $('hendel').querySelectorAll('button'))q.setAttribute('aria-pressed',+q.dataset.g===gas)}
+const puls=n=>{for(const q of $('hendel').querySelectorAll('button'))q.classList.toggle('puls',+q.dataset.g===n)};
+function bouwen(){staat='bouw';gas=0;puls(-1);v=0;remdoel=null;dichtbij=null;nu=null;$('tel').hidden=true;for(const h of haltes)h.klaar=false;aan=[];mensen();beginStand();tekenRail();knopstand();kader()}
 const opslaan=()=>{const b={};for(const k in rail)if(!vast[k])b[k]=rail[k];stand.baan[nr]=b;bewaar()};
 // welke haltes kan de trein over dit spoor bereiken? vooruit, en bij een doodlopend stuk ook achteruit
 let bereik=[],vulT=6;
-function zoekBereik(){const uit=new Set([P.begin]),b=P.begin;for(const [e0,u0] of [[2,0],[0,2]]){let x=b.x,y=b.y,u=u0;for(let i=0;i<220;i++){x+=D[u][0];y+=D[u][1];const e=om(u),l=rail[sl(x,y)];if(!l||!l.includes(e)&&!(l.length===1&&om(l[0])===e))break;const h=haltes.find(q=>q.x===x&&q.y===y);if(h)uit.add(h);u=l.length>2||l.length===1?om(e):l.find(d=>d!==e)}if(uit.size>1&&u0===0&&!eindeVoor())break}bereik=[...uit]}
-function eindeVoor(){let x=P.begin.x,y=P.begin.y,u=0;for(let i=0;i<220;i++){x+=D[u][0];y+=D[u][1];const e=om(u),l=rail[sl(x,y)];if(!l||!l.includes(e)&&!(l.length===1&&om(l[0])===e))return true;u=l.length>2||l.length===1?om(e):l.find(d=>d!==e)}return false}
+function zoekBereik(){keuzes.clear();const gezien=new Set(),rij=[[P.begin.x,P.begin.y,0]],uit=new Set([P.begin]);
+  while(rij.length){const [x,y,u]=rij.pop(),k=x+','+y+','+u;if(gezien.has(k))continue;gezien.add(k);const a=x+D[u][0],b=y+D[u][1],e=om(u),l=rail[sl(a,b)],kies=(l,e)=>l.length===3?(e===l[0]?[l[1],l[2]]:[l[0]]):[uitgang(l,e)];
+    if(!mond(l,e)){for(const q of kies(rail[sl(x,y)],u))rij.push([x,y,q]);continue}if(l.length===3&&e===l[0])keuzes.add(sl(a,b));const h=haltes.find(q=>q.x===a&&q.y===b);if(h)uit.add(h);for(const q of kies(l,e))rij.push([a,b,q])}bereik=[...uit]}
 function mensen(){while(mensG.children.length)mensG.remove(mensG.children[0]);for(const h of haltes){h.mensen=[];if(P.vrij||h.soort==='K')nieuweMensen(h,P.vrij?1+rnd(2):2+rnd(2))}}
-function nieuweMensen(h,n){if(P.vrij&&staat!=='bouw'&&(bereik.length<2||!bereik.includes(h)))return;for(let i=0;i<n;i++){const d=dier(),p=perron(h,-.02+i*.2-(h.as?.2:.2));d.position.set(p[0],.09,p[1]);d.rotation.y=h.as?-Math.PI/2:0;if(P.vrij){const a=(staat==='bouw'?haltes:bereik).filter(q=>q!==h);d.naar=a[rnd(a.length)].nr;const b=new THREE.Sprite(new THREE.SpriteMaterial({map:bord(d.naar).map}));b.scale.setScalar(.75);b.position.y=1.75;d.add(b)}mensG.add(d);h.mensen.push(d)}}
+function nieuweMensen(h,n){if(P.vrij&&staat!=='bouw'&&(bereik.length<2||!bereik.includes(h)))return;for(let i=0;i<n;i++){const d=dier(),p=perron(h,(h.as?-1:1)*(-.37+i*.185));d.position.set(p[0],.09,p[1]);d.rotation.y=h.as?-Math.PI/2:0;if(P.vrij){const a=(staat==='bouw'?haltes:bereik).filter(q=>q!==h);d.naar=a[rnd(a.length)].nr;const b=new THREE.Sprite(new THREE.SpriteMaterial({map:bord(d.naar).map}));b.scale.setScalar(.75);b.position.y=1.75;d.add(b)}mensG.add(d);h.mensen.push(d)}}
 
 /* ---------- de weg van de trein: een lijst stukjes met in- en uitgang ---------- */
 const lengte=q=>om(q.e)===q.u?1:Math.PI/4;
 function beginStand(){const b=P.begin;segs=[];eind=false;for(const i of [2,1,0])segs.push({x:b.x-i,y:b.y,e:2,u:0});nummer();S=2.5;v=0;strek();if(P.vrij)S=Math.min(2.5+TUSSEN,totaal()-.4)}
 function nummer(){let a=0;for(const q of segs){q.a=a;q.l=lengte(q);a+=q.l}}
 function strek(){ // altijd een paar vakken vooruit kijken
-  for(;;){const q=segs[segs.length-1];if(q.a+q.l>S+3)return;const x=q.x+D[q.u][0],y=q.y+D[q.u][1],e=om(q.u),l=rail[sl(x,y)];if(!l||!l.includes(e)&&!(l.length===1&&om(l[0])===e)){eind=true;return}
-    const u=l.length>2||l.length===1?om(e):l.find(d=>d!==e);segs.push({x,y,e,u,a:q.a+q.l,l:0});segs[segs.length-1].l=lengte(segs[segs.length-1])}}
+  for(;;){const q=segs[segs.length-1];if(q.a+q.l>S+3)return;const x=q.x+D[q.u][0],y=q.y+D[q.u][1],e=om(q.u),l=rail[sl(x,y)];if(!mond(l,e)){eind=true;return}
+    const u=uitgang(l,e,sl(x,y));segs.push({x,y,e,u,a:q.a+q.l,l:0});segs[segs.length-1].l=lengte(segs[segs.length-1])}}
 const totaal=()=>{const q=segs[segs.length-1];return q.a+q.l};
 function plek(s){let i=segs.length-1;while(i>0&&segs[i].a>s)i--;const q=segs[i],t=Math.max(0,Math.min(1,(s-q.a)/q.l)),X=px(q.x),Y=pz(q.y),E=D[q.e],U=D[q.u];if(om(q.e)===q.u)return [X+E[0]*(.5-t),Y+E[1]*(.5-t),-E[0],-E[1],q,i];
   const h=t*Math.PI/2,c=Math.cos(h),n=Math.sin(h);return [X+(E[0]+U[0]-U[0]*c-E[0]*n)/2,Y+(E[1]+U[1]-U[1]*c-E[1]*n)/2,U[0]*n-E[0]*c,U[1]*n-E[1]*c,q,i]}
@@ -294,47 +364,49 @@ const halteBij=q=>haltes.find(h=>h.x===q.x&&h.y===q.y&&h.soort!=='A');
 const zaken=h=>h&&(h.soort==='Z'||h.mensen.length>0||aan.some(d=>d.naar===h.nr&&P.vrij));
 
 /* ---------- rijden ---------- */
-function vertrek(){if(staat!=='bouw')return;wek();beurt++;keuze=null;$('hand').hidden=true;mark.visible=false;fout=hintB=null;staat='rijdt';if(P.vrij){zoekBereik();mensen()}loc.s=rijtuig.s=undefined;beginStand();nu=P.begin;nuS=S;const h=P.begin;gas=true;if(P.vrij&&h.mensen.length){gas=false;staat='halte';}knopstand();kader();toeter();if(staat==='halte')wijsMensen()}
-function gasOfRem(){wek();if(staat==='halte'){if(nu?.mensen.length){schudT=.5;for(const d of nu.mensen)d.spring=.6;toon(260,0,.15,200);wijsMensen(true);return}staat='rijdt';gas=true;remdoel=null;toeter();knopstand();return}
-  if(staat!=='rijdt')return;if(!gas){gas=true;remdoel=null;knopstand();return}
-  gas=false;toon(900,0,.35,500,.03,'sawtooth');for(const q of segs){const h=halteBij(q),d=h?stopPlek(q,h)-S:9;if(h&&h!==nu&&d>-.6&&d<1.7){if(d<0)staat='terug';remdoel=stopPlek(q,h);nuDoel=h;break}}knopstand()}
+function vertrek(){if(staat!=='bouw')return;wek();beurt++;keuze=null;$('hand').hidden=true;mark.visible=false;fout=hintB=null;staat='rijdt';if(P.vrij){zoekBereik();mensen()}loc.s=rijtuig.s=undefined;beginStand();nu=P.begin;nuS=S;const h=P.begin;gas=1;if(P.vrij&&h.mensen.length){gas=0;staat='halte'}knopstand();kader();toeter();if(staat==='halte')wijsMensen()}
+function zetGas(n){if(!['rijdt','halte','terug'].includes(staat))return;wek();if(staat==='terug'||n===gas&&staat==='rijdt')return;
+  if(staat==='halte'){if(!n)return;puls(-1);if(nu?.mensen.length){schudT=.5;for(const d of nu.mensen)d.spring=.6;toon(260,0,.15,200);wijsMensen(true);return}staat='rijdt';gas=n;remdoel=null;toeter();knopstand();return}
+  puls(-1);toon(300+n*130,0,.06,360+n*130);
+  if(n){gas=n;if(nuDoel?.soort!=='Z')remdoel=null;knopstand();return}
+  gas=0;toon(900,0,.35,500,.03,'sawtooth');for(const q of segs){const h=halteBij(q),d=h?stopPlek(q,h)-S:9;if(h&&h!==nu&&d>-.6&&d<1.9){if(d<0)staat='terug';remdoel=stopPlek(q,h);nuDoel=h;break}}knopstand()}
 let nuDoel=null;
-async function aankomst(h){v=0;nuS=S;gas=false;remdoel=null;nu=h;dichtbij=null;const b=beurt;staat='halte';knopstand();toon(1175,0,.25,1175,.05,'sine');toon(880,.2,.4,880,.05,'sine');
-  const uit=aan.filter(d=>h.soort==='Z'||P.vrij&&d.naar===h.nr);for(const [i,d] of uit.entries()){if(b!==beurt)return;aan=aan.filter(q=>q!==d);d.vliegt=true;toon(523+i*70,0,.15);const p=perron(h,-.35+i*.17),a=d.position.clone();await wacht(.45,t=>d.position.set(a.x+(p[0]-a.x)*t,a.y+(.09-a.y)*t+Math.sin(t*3.14)*.35,a.z+(p[1]-a.z)*t));if(P.vrij)wacht(1.2,t=>{d.position.y=.09+Math.abs(Math.sin(t*12))*.12;if(t>.75)d.scale.setScalar(.27*(1-t)*4+.001)}).then(()=>mensG.remove(d))}
+async function aankomst(h){v=0;nuS=S;gas=0;remdoel=null;nu=h;dichtbij=null;puls(-1);const b=beurt;staat='halte';knopstand();toon(1175,0,.25,1175,.05,'sine');toon(880,.2,.4,880,.05,'sine');
+  const uit=aan.filter(d=>h.soort==='Z'||P.vrij&&d.naar===h.nr);for(const [i,d] of uit.entries()){if(b!==beurt)return;aan=aan.filter(q=>q!==d);d.vliegt=true;toon(523+i*70,0,.15);const p=perron(h,(h.as?-1:1)*(-.37+(i%3)*.185)),a=d.position.clone();await wacht(.45,t=>d.position.set(a.x+(p[0]-a.x)*t,a.y+(.09-a.y)*t+Math.sin(t*3.14)*.35,a.z+(p[1]-a.z)*t));if(P.vrij)wacht(1.2,t=>{d.position.y=.09+Math.abs(Math.sin(t*12))*.12;if(t>.75)d.scale.setScalar(.27*(1-t)*4+.001)}).then(()=>mensG.remove(d))}
   if(b!==beurt)return;if(uit.length&&P.vrij){confetti(h,14);woef()}
   if(h.soort==='Z'){if(haltes.some(q=>q.soort==='K'&&!q.klaar))return vergeten();return gelukt()}
   if(h.mensen.length)wijsMensen();
-  if(!h.mensen.length)$('start').classList.add('puls')}
+  if(!h.mensen.length)puls(1)}
 function wijsMensen(nuMeteen){const b=beurt,n=nu,f=()=>{if(b!==beurt||staat!=='halte'||nu!==n||!n?.mensen.length)return;const p=scherm(n.mensen[0].position,.2);$('hand').hidden=false;$('hand').style.transform=`translate(${p[0]-20}px,${p[1]}px)`};nuMeteen||!stand.stapte?wacht(.3).then(f):wacht(4).then(f)}
 async function instappen(d){const h=nu,b=beurt;h.mensen=h.mensen.filter(q=>q!==d);$('hand').hidden=true;stand.stapte=true;aan.push(d);d.vliegt=true;const n=aan.length,a=d.position.clone(),r=rijtuig.position;toon([523,587,659,698,784][(n-1)%5],0,.2);$('tel').textContent=n;$('tel').hidden=false;
-  await wacht(.45,t=>d.position.set(a.x+(r.x-a.x)*t,a.y+.2*t+Math.sin(t*3.14)*.4,a.z+(r.z-a.z)*t));d.vliegt=false;if(b!==beurt)return;wacht(.5).then(()=>{if(aan.length===n)$('tel').hidden=true});if(!h.mensen.length){h.klaar=true;knopstand();$('start').classList.add('puls');woef()}else wijsMensen()}
+  await wacht(.45,t=>d.position.set(a.x+(r.x-a.x)*t,a.y+.2*t+Math.sin(t*3.14)*.4,a.z+(r.z-a.z)*t));d.vliegt=false;if(b!==beurt)return;wacht(.5).then(()=>{if(aan.length===n)$('tel').hidden=true});if(!h.mensen.length){h.klaar=true;knopstand();puls(1);woef()}else wijsMensen()}
 function confetti(h,n){for(let i=0;i<n;i++){const o=bol(scene,['#e2a02f','#f0b3ad','#8f2340','#1d5558','#ffffff'][i%5],.035,.035,.035,px(h.x),.5,pz(h.y)),a=Math.random()*7;o.v=[Math.cos(a)*1.4*Math.random(),1.6+Math.random()*2,Math.sin(a)*1.4*Math.random()];o.l=1.2;snippers.push(o)}}
 async function gelukt(){const b=beurt;staat='feest';[523,659,784,659,1047].forEach((f,i)=>toon(f,i*.13,.22));woef(.7);confetti(haltes.find(h=>h.soort==='Z'),40);if(!stand.klaar.includes(nr)){stand.klaar.push(nr);bewaar()}await wacht(2.4);if(b!==beurt)return;$('verder').hidden=nr===PUZZELS.length-1;$('klaar').hidden=false}
-async function terugNaarBouw(){mis++;const b=beurt;staat='mis';gas=false;v=0;kader();knopstand();woef();await wacht(2);if(b!==beurt)return;const f=fout;bouwen();fout=f;if(mis>=3){mis=0;const k=Object.keys(P.opl).find(k=>!rail[k]||!gelijk(rail[k],P.opl[k]));hintB=k||null}}
-const gelijk=(a,b)=>a.length>2===b.length>2&&(a.length>2||[...a].sort().join()===[...b].sort().join());
+async function terugNaarBouw(){mis++;const b=beurt;staat='mis';gas=0;v=0;kader();knopstand();woef();await wacht(2);if(b!==beurt)return;const f=fout;bouwen();fout=f;if(mis>=3){mis=0;const k=Object.keys(P.opl).find(k=>!rail[k]||!gelijk(rail[k],P.opl[k]));hintB=k||null}}
+const gelijk=(a,b)=>a.length===b.length&&(a.length>3||[...a].sort().join()===[...b].sort().join());
 function vergeten(){const h=haltes.find(q=>q.soort==='K'&&!q.klaar);fout=h.k;for(const d of h.mensen)d.spring=2;return terugNaarBouw()}
 async function doodspoor(){const q=segs[segs.length-1];fout=sl(q.x+D[q.u][0],q.y+D[q.u][1]);v=0;
   if(!P.vrij)return terugNaarBouw();
   const b=beurt;staat='keert';woef();await wacht(1.1);if(b!==beurt)return;fout=null; // vrij bouwen: de trein keert om en rijdt terug
-  const t=totaal(),n=segs.map(q=>({...q,e:q.u,u:q.e})).reverse();segs=n;nummer();S=t-(S-TUSSEN);eind=false;loc.s=rijtuig.s=undefined;nu=null;nuS=S;strek();toeter();staat='rijdt';knopstand();kader()}
+  const t=totaal(),n=segs.map(q=>({...q,e:q.u,u:q.e})).reverse();segs=n;nummer();S=t-(S-TUSSEN);eind=false;loc.s=rijtuig.s=undefined;nu=null;nuS=S;strek();gas=1;toeter();staat='rijdt';knopstand();kader()}
 function rijStap(dt){
   if(staat==='terug'){S=Math.max(remdoel,S-dt*.45);if(S<=remdoel+.001)aankomst(nuDoel);return}
   if(P.vrij&&(vulT-=dt)<0){vulT=5;const druk=aan.length+haltes.reduce((n,h)=>n+h.mensen.length,0),v=bereik.filter(h=>h!==nu&&h!==dichtbij&&!h.mensen.length);if(druk<4&&v.length)nieuweMensen(v[rnd(v.length)],1+rnd(2))}
   if(staat!=='rijdt')return;strek();
-  let doel=gas?stand.tempo:0;const nm=plek(S)[5];let d2=null;
+  let doel=gas?stand.tempo*(gas>1?1.3:.75):0;const nm=plek(S)[5];let d2=null;
   for(let i=Math.max(0,nm-2);i<segs.length;i++){const h=halteBij(segs[i]),d=h?stopPlek(segs[i],h)-S:0;if(!h||h===nu||d<-1.1)continue;
     if(d>0&&d<2&&zaken(h)){d2=h;if(h.soort==='Z'&&d<1.2&&gas){remdoel=stopPlek(segs[i],h);nuDoel=h}}
-    if(!P.vrij&&d<-.4&&d>-1&&h.soort==='K'&&h.mensen.length&&remdoel===null){staat='terug';remdoel=stopPlek(segs[i],h);nuDoel=h;gas=false;v=0;schudT=.5;for(const q of h.mensen)q.spring=1;woef();for(const t of [.3,.7,1.1])toon(880,t,.15,880,.04,'square');knopstand();return}
+    if(!P.vrij&&d<-.4&&d>-1&&h.soort==='K'&&h.mensen.length&&remdoel===null){staat='terug';remdoel=stopPlek(segs[i],h);nuDoel=h;gas=0;v=0;schudT=.5;for(const q of h.mensen)q.spring=1;woef();for(const t of [.3,.7,1.1])toon(880,t,.15,880,.04,'square');knopstand();return}
     if(d>0)break}
-  if(d2!==dichtbij){dichtbij=d2;$('start').classList.toggle('puls',!!d2&&gas&&d2.soort!=='Z');if(d2){toon(1318,0,.3,1318,.05,'sine');toon(1318,.35,.3,1318,.05,'sine')}}
+  if(d2!==dichtbij){dichtbij=d2;puls(d2&&gas&&d2.soort!=='Z'?0:-1);if(d2){toon(1318,0,.3,1318,.05,'sine');toon(1318,.35,.3,1318,.05,'sine')}}
   if(nu&&S>nuS+.45)nu=null;
-  if(remdoel!==null){const d=remdoel-S;doel=Math.min(stand.tempo,Math.sqrt(2*1.1*Math.max(0,d))+.03);v=Math.min(v+dt*1.2,doel);if(d<=.012){S=remdoel;return aankomst(nuDoel)}}
+  if(remdoel!==null){const d=remdoel-S;doel=Math.min(stand.tempo*1.3,Math.sqrt(2*1.1*Math.max(0,d))+.03);v=Math.min(v+dt*1.2,doel);if(d<=.012){S=remdoel;return aankomst(nuDoel)}}
   else v+=Math.max(-dt*1.3,Math.min(dt*.8,doel-v));
   S+=v*dt;if(eind&&S>totaal()-.36){S=totaal()-.36;doodspoor()}}
 
 /* ---------- kaart en voordoen ---------- */
 function kaart(){beurt++;staat='kaart';tweens=[];$('hand').hidden=$('klaar').hidden=$('hud').hidden=$('tel').hidden=true;$('kaart').hidden=false;const e=PUZZELS.findIndex((_,i)=>!stand.klaar.includes(i));
-  $('stenen').innerHTML=PUZZELS.map((p,i)=>{const k=stand.klaar.includes(i);return `<button data-p="${i}" class="${i===e?'nu':''}" ${k||stand.open||i===e?'':'disabled'} aria-label="Puzzel ${i+1}">${i+1}${IC[['recht','bocht','bocht','poesje','poesje','kruis'][i]]}${k?IC.ster.replace('<svg','<svg class="st"'):''}</button>`}).join('')+`<button data-p="-1" class="vrij" aria-label="Vrij bouwen">${IC.baan}</button>`}
+  $('stenen').innerHTML=PUZZELS.map((p,i)=>{const k=stand.klaar.includes(i);return `<button data-p="${i}" class="${i===e?'nu':''}" ${k||stand.open||i===e?'':'disabled'} aria-label="Puzzel ${i+1}">${i+1}${IC[PLAATJE[i]]}${k?IC.ster.replace('<svg','<svg class="st"'):''}</button>`}).join('')+`<button data-p="-1" class="vrij" aria-label="Vrij bouwen">${IC.baan}</button>`}
 const scherm=(p,y=0)=>{const q=new THREE.Vector3(p.x,p.y+y,p.z).project(cam);return [(q.x+1)/2*innerWidth,(1-q.y)/2*innerHeight]};
 const vakS=(x,y)=>scherm({x:px(x),y:0,z:pz(y)});
 async function doeVoor(){const b=beurt;await wacht(.6);while(b===beurt&&staat==='bouw'){$('hand').hidden=sleep!==null;const zet=(p,q,t)=>{const s=Math.min(1,Math.max(0,t*1.5-.25));$('hand').style.transform=`translate(${p[0]+(q[0]-p[0])*s-20}px,${p[1]+(q[1]-p[1])*s}px)`};
@@ -343,29 +415,30 @@ async function doeVoor(){const b=beurt;await wacht(.6);while(b===beurt&&staat===
   if(b===beurt)$('hand').hidden=true}
 
 /* ---------- tekenlus ---------- */
-const cp=[0,0,0],ck=[0,0,0];let cabNu=false;
+const cp=[0,0,0],ck=[0,0,0];let cabNu=0;
 function lus(t){
   const dt=Math.min(.05,(t-vorig)/1000||0);vorig=t;tijd+=dt;requestAnimationFrame(lus);
   for(const w of [...tweens]){w.t+=dt/w.d;w.f(Math.min(1,w.t));if(w.t>=1){tweens=tweens.filter(x=>x!==w);w.k()}}
   for(const s of snippers){s.l-=dt;if(s.rook){s.scale.multiplyScalar(1+dt*1.1)}else s.v[1]-=5*dt;s.position.x+=s.v[0]*dt;s.position.y+=s.v[1]*dt;s.position.z+=s.v[2]*dt;if(s.l<=0)scene.remove(s)}snippers=snippers.filter(s=>s.l>0);
   if(staat==='kaart'||!P){$('wraf').hidden=true;return}
-  rijStap(dt);zetTrein();const rijdt=v>.05,f=Math.sin(tijd*13),c=Math.cos(loc.rotation.y),n=Math.sin(loc.rotation.y);
-  {const x=-.38*SCH,spring=staat==='feest'?Math.abs(Math.sin(tijd*8))*.14:0;hond.scale.setScalar(.34*SCH*(1));hond.position.set(loc.position.x+x*c,loc.position.y+.6*SCH+spring,loc.position.z-x*n);hond.rotation.set(0,loc.rotation.y+Math.PI/2-(cabineAan()&&staat!=='halte'&&staat!=='feest'?0:.6)+(schudT>0?Math.sin(schudT*26)*.5:0),0);if(schudT>0)schudT-=dt}
+  rijStap(dt);zetTrein();wisselKnop();for(const o of railG.children){const q=o.children[o.children.length-1];if(q?.name==='pijl'){const wijd=Math.hypot(o.position.x-loc.position.x,o.position.z-loc.position.z);q.visible=staat==='bouw'||wijd>.75;q.position.y=o.k===wisA?Math.abs(Math.sin(tijd*5))*.1:0}}const rijdt=v>.05,f=Math.sin(tijd*13),c=Math.cos(loc.rotation.y),n=Math.sin(loc.rotation.y);
+  {const x=-.38*SCH,spring=staat==='feest'?Math.abs(Math.sin(tijd*8))*.14:0;hond.scale.setScalar(.29*SCH);hond.visible=!(cabineAan()&&kijk===2);hond.position.set(loc.position.x+x*c,loc.position.y+.285*SCH+spring,loc.position.z-x*n);hond.rotation.set(0,loc.rotation.y+Math.PI/2,0);hond.kop.rotation.y=(cabineAan()&&staat!=='halte'&&staat!=='feest'?0:-.5)+(schudT>0?Math.sin(schudT*26)*.5:0);if(schudT>0)schudT-=dt}
   hond.oren.forEach(o=>o.zet(rijdt?.15+Math.abs(f)*.3:Math.sin(tijd*2)*.05));hond.staart.rotation.z=Math.sin(tijd*(rijdt||staat==='feest'?17:7))*.5;hond.ogen.forEach(o=>o.scale.y=tijd%3.6>3.45?.12:1);loc.oren.forEach(o=>o.rotation.x=o.z*-(.12+(rijdt?Math.abs(f)*.3:0)));loc.staart.rotation.x=Math.sin(tijd*(rijdt?16:6))*.5;
-  if(rijdt&&Math.random()<dt*6*Math.max(.5,v)){const o=bol(scene,'#ffffff',.04,.04,.04,loc.position.x+.2*SCH*c,loc.position.y+1.05*SCH,loc.position.z-.2*SCH*n);o.castShadow=false;o.rook=true;o.v=[-c*.15,cabineAan()?1:.4,n*.15];o.l=cabineAan()?.6:1;snippers.push(o);if(Math.random()<.7)toon(105,0,.08,70,.05,'square')}
+  if(rijdt&&Math.random()<dt*6*Math.max(.5,v)){const o=bol(scene,'#ffffff',.04,.04,.04,loc.position.x+.2*SCH*c,loc.position.y+1.05*SCH,loc.position.z-.2*SCH*n);o.castShadow=false;o.rook=true;o.visible=!(cabineAan()&&kijk===2);o.v=[-c*.15,cabineAan()?1:.4,n*.15];o.l=cabineAan()?.6:1;snippers.push(o);puf()}
   for(const h of haltes)h.mensen.forEach((d,i)=>{const wuif=dichtbij===h||d.spring>0||staat==='halte'&&nu===h;if(d.spring>0)d.spring-=dt;d.position.y=.09+(wuif?Math.abs(Math.sin(tijd*7+i))*.07:0)});
   if(fout&&(staat==='mis'||staat==='bouw'||staat==='keert')||hintB&&staat==='bouw'||sleep?.vak){const k=(sleep?.vak)||(staat==='bouw'&&hintB)||fout,[x,y]=k.split(',').map(Number);mark.visible=true;mark.position.set(px(x),.012,pz(y));mark.material.color.set(sleep?.vak?'#ffc94d':k===hintB?'#ffffff':'#e2241c');mark.material.opacity=sleep?.vak?.6:.35+Math.sin(tijd*7)*.25}else mark.visible=false;
-  if(cabineAan()){if(!cabNu){cabNu=true;kader();cp[0]=NaN}let A=[loc.position.x-1.75*c,1.42,loc.position.z+1.75*n],B=plek(Math.min(S+1.7,totaal()-.01)),C=[B[0],.12,B[1]];
+  if(cabineAan()){if(cabNu!==kijk){cabNu=kijk;kader();cp[0]=NaN}let A=[loc.position.x-1.75*c,1.42,loc.position.z+1.75*n],B=plek(Math.min(S+1.7,totaal()-.01)),C=[B[0],.12,B[1]];
     if((staat==='halte'||staat==='feest')&&nu){const q=nu.as?[-1,0]:[0,1],l=[px(nu.x)*.75+loc.position.x*.25,pz(nu.y)*.75+loc.position.z*.25];A=[l[0]+q[0]*1.45,1.75,l[1]+q[1]*1.45];C=[l[0]-q[0]*.18,.2,l[1]-q[1]*.18]} // op het station naar het perron kijken
-    const k=isNaN(cp[0])?1:Math.min(1,dt*3.2);for(let i=0;i<3;i++){cp[i]=isNaN(cp[i])?A[i]:cp[i]+(A[i]-cp[i])*k;const q=C[i];ck[i]=k===1?q:ck[i]+(q-ck[i])*k}if(k===1){cp[1]=A[1];cp[2]=A[2]}cam.position.set(...cp);cam.lookAt(...ck)}
-  else if(cabNu){cabNu=false;kader()}
+    if(kijk===2){const x=-.3*SCH,z=.21*SCH;A=[loc.position.x+x*c+z*n,loc.position.y+1.5*SCH,loc.position.z-x*n+z*c];B=plek(Math.min(S+1.55,totaal()-.01));C=[B[0],.16,B[1]];if((staat==='halte'||staat==='feest')&&nu&&nu!==P.begin||staat==='halte'&&nu===P.begin){const p=perron(nu,nu.as?.15:-.15),q=nu.as?[1,0]:[0,-1];A=[A[0]-q[0]*.1,A[1]+.08,A[2]-q[1]*.1];C=[p[0],.18,p[1]]}}
+    const k=isNaN(cp[0])?1:Math.min(1,dt*(kijk===2&&v>.05?14:3.2));for(let i=0;i<3;i++){cp[i]=isNaN(cp[i])?A[i]:cp[i]+(A[i]-cp[i])*k;const q=C[i];ck[i]=k===1?q:ck[i]+(q-ck[i])*k}if(k===1){cp[1]=A[1];cp[2]=A[2]}cam.position.set(...cp);cam.lookAt(...ck)}
+  else if(cabNu){cabNu=0;kader()}
   if((blafT-=dt)<0){blafT=16+Math.random()*14;woef()}
   const w=$('wraf'),b=tijd-wrafVan;w.hidden=!(b>0&&b<.8);if(!w.hidden){const [x,y]=scherm(hond.position,.3);w.style.transform=`translate(${Math.max(6,Math.min(innerWidth-96,x+14))}px,${Math.max(70,y-44)}px)`}
   R.render(scene,cam)}
 
 /* ---------- bouwen ---------- */
 let sleep=null,straal=null;
-function vakBij(e){straal??=new THREE.Raycaster();straal.setFromCamera({x:e.clientX/innerWidth*2-1,y:1-e.clientY/innerHeight*2},cam);const p=straal.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,1,0),0),new THREE.Vector3());if(!p)return null;const x=Math.round(p.x+(W-1)/2),y=Math.round(p.z+(H-1)/2);return x>=0&&y>=0&&x<W&&y<H?[x,y,Math.hypot(p.x-px(x),p.z-pz(y))]:null}
+function vakBij(e,punt){straal??=new THREE.Raycaster();straal.setFromCamera({x:e.clientX/innerWidth*2-1,y:1-e.clientY/innerHeight*2},cam);const p=straal.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,1,0),0),new THREE.Vector3());if(!p)return null;if(punt)return p;const x=Math.round(p.x+(W-1)/2),y=Math.round(p.z+(H-1)/2);return x>=0&&y>=0&&x<W&&y<H?[x,y,Math.hypot(p.x-px(x),p.z-pz(y))]:null}
 const mag=(x,y)=>x>=0&&y>=0&&x<W&&y<H&&!vast[sl(x,y)]&&(vakT(x,y)==='.'||P.vrij&&vakT(x,y)==='~');
 function passend(s,x,y){ // draai het stuk zo dat het op zoveel mogelijk buren aansluit
   if(s==='kruis')return [0,2,1,3];const o=s==='recht'?[[0,2],[1,3]]:[[0,1],[1,2],[2,3],[3,0]],p=l=>l.reduce((n,d)=>{const q=rail[sl(x+D[d][0],y+D[d][1])];return n+(q?q.includes(om(d))?2:-1:0)},0);return [...o.reduce((a,b)=>p(b)>p(a)?b:a)]}
@@ -373,35 +446,52 @@ function leg(s,x,y){if(!mag(x,y)||rail[sl(x,y)]||over()[s]<1)return false;rail[s
 const draai=l=>l.length>2?l:l.map(d=>(d+1)%4);
 // lijn trekken: van vak naar vak een verbinding maken
 const los=(x,y,d)=>!rail[sl(x+D[d][0],y+D[d][1])]?.includes(om(d));
+function reisIn(k){let x=P.begin.x,y=P.begin.y,u=0;for(let i=0;i<300;i++){x+=D[u][0];y+=D[u][1];const e=om(u),l=rail[sl(x,y)];if(!mond(l,e))return null;if(sl(x,y)===k)return e;u=uitgang(l,e,sl(x,y))}return null}
 function koppel(x,y,in_,uit){const k=sl(x,y),l=rail[k]||[];if(vast[k])return l.includes(in_??uit)&&l.includes(uit??in_);if(!mag(x,y))return false;
-  if(in_!=null&&uit!=null){if(l.includes(in_)&&l.includes(uit))return true;const dwars=l.length>=2&&l.includes((in_+1)%4)&&l.includes((in_+3)%4);rail[k]=om(in_)===uit&&dwars?[0,2,1,3]:[in_,uit];return true}
-  const d=in_??uit;if(l.includes(d))return true;if(l.length===0)rail[k]=[d];else if(l.length===1)rail[k]=[l[0],d];else if(l.length===2){const w=l.find(q=>los(x,y,q));if(w!=null)rail[k]=[l.find(q=>q!==w),d];else if(in_==null)rail[k]=[l[0],d]}return true}
+  if(in_!=null&&uit!=null){if(l.length===4)return true;const alle=[...new Set([...l,in_,uit])];
+    if(l.length===3||alle.length>2&&!l.some(d=>d!==in_&&d!==uit&&los(x,y,d))){if(om(in_)===uit&&l.includes((in_+1)%4)&&l.includes((in_+3)%4)||alle.length===4){rail[k]=[0,2,1,3];return true}
+      if(l.length===3&&l.includes(in_)&&l.includes(uit)){if(l[0]!==in_&&l[0]!==uit)rail[k]=maakW(l,om(in_)===l[0]||l[1]===in_?in_:uit);return true}
+      rail[k]=maakW(alle,in_);return true}
+    if(!(l.length===2&&l.includes(in_)&&l.includes(uit)))rail[k]=[in_,uit];return true}
+  const d=in_??uit;if(l.includes(d)||l.length===4)return true;if(l.length===0)rail[k]=[d];else if(l.length===1)rail[k]=[l[0],d];else if(l.length===3)rail[k]=[0,2,1,3];
+  else{const w=l.find(q=>los(x,y,q));if(w!=null)rail[k]=[l.find(q=>q!==w),d];else{const e=reisIn(k);let st=om(d);if(!l.includes(st))st=e==null||!l.includes(e)?l[0]:in_==null?e:om(e);rail[k]=maakW([...l,d],st)}}return true}
 function trekNaar(x,y){const [a,b]=sleep.cel,d=D.findIndex(q=>q[0]===x-a&&q[1]===y-b);if(d<0)return;if(d===sleep.in)return void(sleep.cel=[x,y],sleep.in=null);const vk=sl(x,y);if(!vast[vk]&&!mag(x,y)||vast[vk]&&!rail[vk].includes(om(d)))return;if(!koppel(a,b,sleep.in,d))return;koppel(x,y,om(d),null);sleep.cel=[x,y];sleep.in=om(d);sleep.getekend=true;toon(280+rnd(5)*40,0,.05,420,.05);tekenRail()}
-function wis(x,y){const k=sl(x,y);if(rail[k]&&!vast[k]){delete rail[k];toon(300,0,.1,160);tekenRail()}}
+function wis(x,y){const k=sl(x,y);if(rail[k]&&!vast[k]){delete rail[k];for(const d of [0,1,2,3]){const q=sl(x+D[d][0],y+D[d][1]),l=rail[q];if(l?.length===3&&!vast[q]&&l.includes(om(d)))rail[q]=l.filter(z=>z!==om(d))}toon(300,0,.1,160);tekenRail()}}
 const sleepBeeld=e=>{const g=$('sleepje');g.hidden=false;g.innerHTML=IC[sleep.s];g.style.transform=`translate(${e.clientX}px,${e.clientY}px)`};
 $('bak').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-s]');if(!b||b.disabled||staat!=='bouw')return;wek();e.preventDefault();b.releasePointerCapture?.(e.pointerId);sleep={s:b.dataset.s,bak:true,x:e.clientX,y:e.clientY}});
 veld.addEventListener('pointerdown',e=>{wek();
   if(staat==='halte'&&nu?.mensen.length){let b=null,n=95;for(const d of nu.mensen){const p=scherm(d.position,.14),q=Math.hypot(p[0]-e.clientX,p[1]-e.clientY);if(q<n){n=q;b=d}}if(b)instappen(b);return}
+  if(staat==='rijdt'||staat==='halte'){const c=vakBij(e,true);let b=null,n=.85;if(c)for(const k in rail)if(rail[k].length===3&&isKeuze(k)){const [x,y]=k.split(',').map(Number),q=Math.hypot(c.x-px(x),c.z-pz(y));if(q<n){n=q;b=k}}if(b){zetOm(b);return}}
   if(staat!=='bouw'){const p=scherm(hond.position,.15);if(Math.hypot(p[0]-e.clientX,p[1]-e.clientY)<70)woef();return}
   const c=vakBij(e);if(!c)return;const [x,y]=c,k=sl(x,y);
-  if(P.vrij){sleep={cel:[x,y],in:null,lijn:true};if(gum)wis(x,y);return}
+  if(P.vrij){sleep={cel:[x,y],in:null,lijn:true,k};if(gum)wis(x,y);return}
+  if(rail[k]?.length===3){zetOm(k);return}
   if(keuze){leg(keuze,x,y);return}
   if(rail[k]&&!vast[k])sleep={s:soort(rail[k]),van:k,l:rail[k],x:e.clientX,y:e.clientY};else if(k===sl(P.begin.x,P.begin.y))woef()});
 addEventListener('pointermove',e=>{if(!sleep||staat!=='bouw')return;const c=vakBij(e);
   if(sleep.lijn){if(!c)return;if(gum)return wis(c[0],c[1]);const [a,b]=sleep.cel;if((c[0]!==a||c[1]!==b)&&c[2]<.42){let [x,y]=sleep.cel,n=0;while((x!==c[0]||y!==c[1])&&n++<12){if(x!==c[0]&&(Math.abs(c[0]-x)>=Math.abs(c[1]-y)))x+=Math.sign(c[0]-x);else y+=Math.sign(c[1]-y);trekNaar(x,y);if(sleep.cel[0]!==x||sleep.cel[1]!==y)break}}return}
-  if(!sleep.weg&&Math.hypot(e.clientX-sleep.x,e.clientY-sleep.y)<12)return;if(!sleep.weg){sleep.weg=true;if(sleep.van){delete rail[sleep.van];tekenRail()}}
+  if(!sleep.weg&&Math.hypot(e.clientX-sleep.x,e.clientY-sleep.y)<18)return;if(!sleep.weg){sleep.weg=true;if(sleep.van){delete rail[sleep.van];tekenRail()}}
   sleepBeeld(e);sleep.vak=c&&mag(c[0],c[1])&&!rail[sl(c[0],c[1])]?sl(c[0],c[1]):null});
-addEventListener('pointerup',()=>{const s=sleep;sleep=null;$('sleepje').hidden=true;if(!s||staat!=='bouw')return;
-  if(s.lijn){if(s.getekend||gum)opslaan();return}
-  if(s.bak&&!s.weg){keuze=keuze===s.s?null:s.s;toon(520,0,.06);bakje();return}
+addEventListener('pointerup',e=>{const s=sleep;sleep=null;$('sleepje').hidden=true;if(!s||staat!=='bouw')return;
+  if(s.lijn){if(s.getekend||gum)opslaan();else zetOm(s.k);return}
+  const d=Math.hypot(e.clientX-s.x,e.clientY-s.y); // een tik waarbij de vinger wat schuift telt ook als tik
+  if(s.van&&s.weg&&(s.vak===s.van||d<34)){rail[s.van]=s.l;s.weg=false}
+  if(s.bak&&(!s.weg||!s.vak&&d<70)){keuze=keuze===s.s?null:s.s;toon(520,0,.06);bakje();return}
   if(s.van&&!s.weg){rail[s.van]=draai(rail[s.van]);toon(440,0,.06,600);tekenRail();opslaan();return}
   if(s.vak){const [x,y]=s.vak.split(',').map(Number);leg(s.s,x,y)}else{toon(300,0,.1,180);tekenRail();opslaan()}});
 addEventListener('pointercancel',()=>{if(sleep?.van&&sleep.weg)rail[sleep.van]=sleep.l;sleep=null;$('sleepje').hidden=true;if(staat==='bouw')tekenRail()});
-$('start').onclick=()=>{$('start').classList.remove('puls');staat==='bouw'?vertrek():gasOfRem()};$('hamer').onclick=()=>{beurt++;tweens=[];$('hand').hidden=true;bouwen()};$('toet').onclick=()=>{wek();toeter()};
-$('kijk').onclick=()=>{wek();cabine=!cabine;stand.cabine=cabine;bewaar();knopstand();kader();if(staat==='halte'&&!nu?.mensen.length)$('start').classList.add('puls')};
+$('start').onclick=vertrek;$('hamer').onclick=()=>{beurt++;tweens=[];$('hand').hidden=true;bouwen()};$('toet').onclick=()=>{wek();toeter()};$('wissel').onclick=()=>{wek();if(wisA)zetOm(wisA)};
+// hendel: overal tikken of slepen mag, alleen links, midden of rechts telt
+{const h=$('hendel');let vast=null;const doe=e=>{const r=h.getBoundingClientRect();zetGas(Math.max(0,Math.min(2,Math.floor((e.clientX-r.left)/r.width*3))))};
+h.addEventListener('pointerdown',e=>{e.preventDefault();vast=e.pointerId;try{h.setPointerCapture(vast)}catch(q){}doe(e)});h.addEventListener('pointermove',e=>{if(e.pointerId===vast)doe(e)});for(const q of ['pointerup','pointercancel'])h.addEventListener(q,()=>vast=null);h.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b&&e.detail===0)zetGas(+b.dataset.g)})}
+$('kijk').onclick=()=>{wek();kijk=(kijk+1)%3;stand.kijk=kijk;bewaar();knopstand();kader()};
 $('gum').onclick=()=>{gum=!gum;toon(420,0,.06);knopstand()};$('leeg').onclick=()=>{if(staat!=='bouw')return;wek();for(const k in rail)if(!vast[k])delete rail[k];gum=false;toon(420,0,.3,140);tekenRail();knopstand();opslaan()};
 $('thuis').onclick=$('kaartknop').onclick=kaart;$('verder').onclick=()=>open(nr+1);
 $('stenen').onclick=e=>{const b=e.target.closest('[data-p]');if(b&&!b.disabled){wek();woef();open(+b.dataset.p)}};
+// kleine vingers schuiven vaak iets tijdens het drukken; de browser ziet dat niet als klik, wij wel
+{let d=null,zelf=null,tz=0;addEventListener('pointerdown',e=>{const b=e.target.closest?.('button,a[href]');d=b&&e.pointerType!=='mouse'&&!b.closest('#bak,#hendel,dialog')?{b,x:e.clientX,y:e.clientY,id:e.pointerId}:null},true);
+addEventListener('pointerup',e=>{const q=d;if(!q||e.pointerId!==q.id)return;d=null;if(q.b.disabled||Math.hypot(e.clientX-q.x,e.clientY-q.y)>90)return;let raak=false;const f=()=>raak=true;addEventListener('click',f,true);setTimeout(()=>{removeEventListener('click',f,true);if(!raak&&q.b.isConnected){q.b.click();zelf=q.b;tz=performance.now()}},70)},true);
+addEventListener('click',e=>{if(e.isTrusted&&zelf&&performance.now()-tz<400&&zelf.contains(e.target)){e.stopPropagation();e.preventDefault()}},true)}
 addEventListener('contextmenu',e=>e.preventDefault());
 const knoppen=()=>{for(const r of document.querySelectorAll('[data-k]'))for(const b of r.children)b.setAttribute('aria-pressed',r.dataset.k==='geluid'?!!b.dataset.v===!!stand.geluid:+b.dataset.v===stand[r.dataset.k])};let zeker=0;
 $('ouder').onclick=()=>{knoppen();zeker=0;$('opnieuw').textContent='Opnieuw beginnen';$('menu').showModal()};$('dicht').onclick=()=>$('menu').close();
